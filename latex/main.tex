@@ -1,0 +1,158 @@
+\documentclass[10pt,letterpaper]{article}
+
+\usepackage[margin=0.78in,top=0.76in,bottom=0.78in,headheight=19pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{colortbl}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{caption}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage[most]{tcolorbox}
+\usepackage{xurl}
+\usepackage[
+  colorlinks=true,
+  linkcolor=NavyAccent,
+  citecolor=TealAccent,
+  urlcolor=NavyAccent,
+  pdftitle={A sharp 41/128 threshold for the vertex-nullity interlace polynomial},
+  pdfauthor={Keven Crick},
+  pdfsubject={Interlace Polynomial, Principal Minors, Binary Matrices, Graph Nullity, Jacobsthal Numbers, Lean 4}
+]{hyperref}
+\emergencystretch=2.4em
+
+% Cohesive colorblind-safe palette
+\definecolor{NavyAccent}{HTML}{1B3B6F}
+\definecolor{TealAccent}{HTML}{0F766E}
+\definecolor{SlateText}{HTML}{334155}
+\definecolor{TintBlue}{HTML}{F0F5FA}
+\definecolor{RowShade}{HTML}{F8FAFC}
+
+% Section formatting
+\titleformat{\section}{\large\bfseries\color{NavyAccent}}{\thesection}{0.7em}{}
+\titleformat{\subsection}{\normalsize\bfseries\color{SlateText}}{\thesubsection}{0.6em}{}
+\titlespacing*{\section}{0pt}{8.5pt plus 2pt minus 1pt}{3pt plus 1pt}
+\titlespacing*{\subsection}{0pt}{6pt plus 1.5pt minus 1pt}{2.5pt plus 1pt}
+
+% Captions
+\captionsetup{font=small,labelfont={bf,color=NavyAccent},skip=4.5pt}
+
+% Header & footer
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\color{SlateText}\textit{A Sharp $41/128$ Threshold for the Vertex-Nullity Interlace Polynomial}}
+\fancyhead[R]{\footnotesize\color{SlateText}v1.0.0 --- December 2026}
+\fancyfoot[C]{\footnotesize\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{NavyAccent!35}\leaders\hrule height \headrulewidth\hfill}}
+
+% Theorem environments
+\theoremstyle{definition}
+\newtheorem{theorem}{Theorem}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+% Callout box
+\newtcolorbox{scopebox}[1]{
+  colback=TintBlue,
+  colframe=NavyAccent!70,
+  fonttitle=\bfseries\small,
+  title={#1},
+  left=8pt,right=8pt,top=5pt,bottom=5pt,
+  boxrule=0.6pt,arc=2pt
+}
+
+\begin{document}
+
+% Title block
+\thispagestyle{plain}
+\begin{center}
+  {\Large\bfseries\color{NavyAccent} A Sharp $41/128$ Threshold for the Vertex-Nullity Interlace Polynomial}\\[9pt]
+  {\large\bfseries Keven Crick}\\[3pt]
+  {\small Independent Researcher \quad $\cdot$ \quad \texttt{kevencrick@icloud.com} \quad $\cdot$ \quad ORCID: \href{https://orcid.org/0009-0005-1705-5205}{\texttt{0009-0005-1705-5205}}}\\[4pt]
+  {\footnotesize Version \texttt{1.0.0} \quad $\cdot$ \quad December 18, 2026 \quad $\cdot$ \quad License: Apache-2.0 \quad $\cdot$ \quad Pure \texttt{Lean~4.37.0} (\texttt{Init} only)}
+\end{center}
+\vspace{3pt}
+
+\begin{abstract}
+\noindent
+For a simple graph $G$ on $n \ge 1$ vertices with binary adjacency matrix $A$, let $f(S) = \dim \ker_{\mathbb{F}_2} A[S]$ denote the principal-submatrix nullity, let $c_j = |\{S : f(S) = j\}|$, and let $q_N(G; x) = \sum_S (x - 1)^{f(S)}$ so that $q_N(G; 1) = c_0$. Set $r = \dim \ker_{\mathbb{F}_2}(I + A)$, $B(n, r) = (2^n - (-1)^n (-2)^r)/3$, and $J_n = B(n, 0)$. This paper establishes and formalizes in pure-core \texttt{Lean~4.37.0} (\texttt{Init} only, zero \texttt{Mathlib}, zero \texttt{sorry}, zero \texttt{native\_decide}; $18$ modules, $2{,}219$ lines, $180$ theorems, $19$ canonical declarations) that: (1)~$c_3 > 0$ forces $128\,c_0 \le 41 \cdot 2^n$ at every order, and this ceiling is sharp for every $n \ge 7$ ($c_0 = 41 \cdot 2^{n-7}$, $c_3 = 2^{n-7}$, no principal nullity $\ge 4$); (2)~for every $n \ge 7$, the values of $c_0$ strictly between $41 \cdot 2^{n-7}$ and $2^n / 3$ are precisely $(2^n - 2^t)/3$ for $0 \le t \le n - 6$ with $t \equiv n \pmod 2$ (yielding $\lfloor n/2 \rfloor - 2$ distinct values as a two-line written consequence); and (3)~further formal theorems give multiplicity bounds at maximum nullity~$k$, the exponential deficit $2^n \le 64(B(n,r) - c_0)$, and the absence of $J_n - 2$, $J_n - 4$, and $J_n - 6$ for every $n \ge 9$. All $19$ canonical declarations pass \texttt{lake build} ($0$ warnings) and \texttt{leanchecker -{}-fresh} identically on \texttt{x86\_64} and \texttt{aarch64} using strictly standard axioms, with $21/21$ false-statement, $14/14$ false-definition, and $104/104$ automated mutation kills ($0$ survivors).
+\end{abstract}
+
+\begin{scopebox}{Prior-Work Attribution, Scope, and Search Scope}
+\small
+\textbf{Prior Work:} Li and Yan~\cite{LiYan2026} (rank parameter $n - r$) determine the spectrum above $1/3$ and the rank-dependent gap (Theorems~2 and~4), with $c_0 = B(n, r)$ when no principal nullity reaches $3$ (Theorem~4 equality), largest sub-$1/3$ value (Corollary~12), and the parity criterion as a corollary of Lemma~6 and Proposition~7. True-twin doubling is the clique-replacement identity of Arratia, Bollob\'as, and Sorkin~\cite[Proposition~38]{ABS2004} (see also Ellis-Monaghan and Sarmiento~\cite[Corollary~4.14]{EMS2007}). The evaluation at $-1$ is due to Balister, Bollob\'as, Cutler, and Pebody~\cite{BBCP2002}. The hole $J_n - 2$ for $n \ge 8$ was proved in the author's separate Lean development~\cite{Crick2026spectrum} (zero shared code). \\
+\textbf{Scope \& Search Scope:} The $41/128$ ceiling and sharpness, the sub-$1/3$ band classification, the multiplicity and exponential-deficit bounds, and the holes $J_n - 4, J_n - 6$ ($n \ge 9$) are \textbf{not stated in \texttt{arXiv:2612.28130}; priority unassessed}. No prior Lean~4 formalization of the $41/128$ threshold or band classification for the vertex-nullity interlace polynomial was found in dated searches of GitHub and Palomar (December~18, 2026); absence of a hit does not establish global priority.
+\end{scopebox}
+
+\section{Main Formalized Theorems (\texorpdfstring{\texttt{InterlaceDesert/Solution.lean}}{InterlaceDesert/Solution.lean})}
+\label{sec:results}
+
+In \texttt{InterlaceDesert/Defs.lean}, a finite simple graph is encoded by a duplicate-free list $V$ of natural-number vertices and an $\mathbb{F}_2$-linear map $A$ whose quadratic form vanishes on vectors supported on $V$. All $19$ canonical declarations live in namespace \texttt{InterlaceDesert} inside \texttt{InterlaceDesert/Solution.lean}:
+
+\begin{theorem}[Sharp $41/128$ Ceiling, \texttt{spectral\_desert\_41\_128} \& \texttt{sharp\_41\_128}]
+\label{thm:ceiling}
+If $c_3 > 0$, then $128\,c_0 \le 41 \cdot 2^n$ (with no lower restriction on $n$). Conversely, for every $d \ge 7$, there exists a graph of order $d$ with $c_0 = 41 \cdot 2^{d-7}$, $c_3 = 2^{d-7}$, and no principal nullity $\ge 4$ (built by true-twin doubling from the $7$-vertex seed \texttt{sevenA} with histogram $(41, 63, 23, 1)$, verified by \texttt{seven\_vertex}).
+\end{theorem}
+\begin{remark}
+Because toggling one vertex changes principal nullity by at most~$1$, $c_3 > 0$ is equivalent to the existence of some principal nullity $\ge 3$; this equivalence is a written step and not one of the formal statements.
+\end{remark}
+
+\begin{theorem}[Exact Open-Band Classification, \texttt{desert\_candidates} \& \texttt{desert\_attainment}]
+\label{thm:band}
+Let $n \ge 7$. If $41 \cdot 2^n < 128\,c_0$ and $3c_0 < 2^n$, then $\neg \texttt{High } G\ 3$, $c_0 = B(n, r)$, $r \equiv n \pmod 2$, and $r + 6 \le n$. Conversely, for all $d, t \in \mathbb{N}$ with $t \equiv d \pmod 2$ and $t + 6 \le d$, there exists a graph of order $d$ with $r = t$, $c_0 = B(d, t)$, $41 \cdot 2^d < 128\,c_0$, and $3c_0 < 2^d$.
+\end{theorem}
+\begin{remark}
+Hence the values of $c_0$ in $(41 \cdot 2^{n-7},\, 2^n/3)$ are precisely $(2^n - 2^t)/3$ for $0 \le t \le n - 6$ with $t \equiv n \pmod 2$. Distinct $t$ give distinct values, yielding $\lfloor n/2 \rfloor - 2$ values (written step, not formalized separately; e.g., only $42$ at $n=7$, and $1344 = B(12,6), 1360, 1364, 1365$ at $n=12$).
+\end{remark}
+
+\begin{theorem}[Three Holes, Exponential Deficit, and Multiplicities]
+\label{thm:holes}
+\mbox{}
+\begin{enumerate}[leftmargin=1.6em,itemsep=1pt,topsep=1.5pt]
+  \item \textbf{Holes \& Deficit} (\texttt{three\_holes}, \texttt{exponential\_deficit}, and \nolinkurl{second_hole_unconditional}): For all $n \ge 9$, $c_0 \notin \{J_n - 2, J_n - 4, J_n - 6\}$ ($J_n - 2$ already missing for $n \ge 8$ in~\cite{Crick2026spectrum}). Any principal nullity $\ge 3$ forces $2^n \le 64(B(n, r) - c_0)$, and for $n \ge 9$ any principal nullity $\ge 4$ forces $B(n, r) - c_0 \ge 8$.
+  \item \textbf{Multiplicities} (\texttt{kernel\_mult}, \texttt{exact\_multiplicity}, \texttt{four\_triples}): At maximum nullity $k \ge 1$, $c_k \ge 2^{\max(0, n+1-2^k)}$ and $c_k \ge 2^{\lfloor (n-1)/(2^k - 1)\rfloor}$; at maximum $3$, $c_3 \ge 2^{n-7}$ and ($n \ge 9$) $c_3 \ge 4$.
+  \item \textbf{Structural Identities:} Also formalized are \texttt{nullity\_counts}, \texttt{signed\_evaluation} ($q_N(G;-1)=(-1)^n(-2)^r$), \texttt{parity\_balance}, \texttt{master\_identity} ($c_0 = B(n,r) - \sum_{j\ge 3}\alpha_j c_j$), \texttt{parity\_nullity} ($c_0 \equiv J_n \pmod 2 \iff r = 0$), \texttt{true\_twin\_double}, \texttt{kernel\_functionals}, and \texttt{even\_count}.
+\end{enumerate}
+\end{theorem}
+
+\section{Dual-ISA Verification and Zero-Survivor Anti-Vacuity Audit}
+\label{sec:verify}
+
+The $18$ unmodified modules ($2{,}219$ lines, $180$ theorems, \texttt{Init} only) prove the $7$-vertex ceiling combinatorially (the only kernel evaluations are five \texttt{decide +kernel} checks on the $128$ subsets of \texttt{sevenA}) and were verified identically on \texttt{x86\_64} and \texttt{aarch64} under official \texttt{Lean~4.37.0}~\cite{moura2021lean4} (Table~\ref{tab:verify}), with an additional independent bundle cross-check via $2^{21}$ enumeration of $7$-vertex graphs. Running \texttt{python3 -IB repro/verify\_all.py} verifies all $18$ module hashes, static token hygiene, and $3/3$ failing negative controls; passing \texttt{-{}-lake <path>} replays live.
+
+\begin{table}[htbp]
+\centering
+\caption{Dual-ISA \texttt{Lean~4.37.0} kernel verification and specification-mutation audit for \texttt{InterlaceDesert} ($0$ survivors).}
+\label{tab:verify}
+\scriptsize
+\setlength{\tabcolsep}{4.5pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\textwidth}{@{}lrrX@{}}
+\toprule
+\textbf{Verification Layer} & \textbf{Scope} & \textbf{Result} & \textbf{Details} \\
+\midrule
+\texttt{lake build} + \texttt{leanchecker} & $18$ mods, $2{,}219$\,L & \texttt{PASS} ($0$/$0$) & Identical on \texttt{x86\_64} \& \texttt{aarch64}; $19/19$ std.\ axioms, $51/51$ stmt match \\
+\rowcolor{RowShade}
+False statement variants & $21$ variants & $21/21$ killed & $40$ vs.\ $41$, $c_2>0$, $t+4\le d$, parity dropped, holes at $n=8$ \\
+Altered definition variants & $14$ variants & $14/14$ killed & Swapped kernel test, closed kernel without $I$, wrong sign in $B$/$J$, altered \texttt{sevenA} \\
+\rowcolor{RowShade}
+Automated mutation sweep & $104$ mutants & $104/104$ killed & Across \texttt{Solution}, \texttt{Stairs}, \texttt{Master}, \texttt{Seven}, \texttt{Induction}, \texttt{Deficit}; $0$ survivors \\
+Definitions cross-check & $240$ + $30$ graphs & Exact match & Direct $\mathbb{F}_2$ re-implementation on $n \le 6$ graphs + $30$ true-twin extensions \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+{\footnotesize
+\bibliographystyle{plain}
+\bibliography{references}
+}
+
+\end{document}

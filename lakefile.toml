@@ -1,0 +1,7 @@
+name = "InterlaceDesert"
+version = "0.1.0"
+defaultTargets = ["InterlaceDesert"]
+
+[[lean_lib]]
+name = "InterlaceDesert"
+globs = ["InterlaceDesert.+"]

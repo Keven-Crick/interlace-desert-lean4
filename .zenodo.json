@@ -1,0 +1,24 @@
+{
+  "title": "A sharp 41/128 threshold for the vertex-nullity interlace polynomial",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "description": "Version 1.0.0. Pure-core Lean 4.37.0 formalization (Init only, zero Mathlib, zero sorry, zero native_decide; 18 modules, 2,219 lines, 180 theorems) of a sharp threshold for the vertex-nullity interlace polynomial q_N of a simple graph G on n vertices, with c_j the number of principal submatrices of nullity j over F_2 and r = dim ker(I+A). If c_3 > 0 then 128 c_0 <= 41 * 2^n, at every order; for every order d >= 7 a graph with c_0 = 41 * 2^(d-7), c_3 = 2^(d-7) and no nullity four attains it. For n >= 7 the values of c_0 strictly between 41 * 2^(n-7) and 2^n/3 are exactly (2^n - 2^t)/3 with 0 <= t <= n-6 and t of the parity of n; necessity (desert_candidates) and realization (desert_attainment) are formal, and the resulting count of floor(n/2) - 2 values is a written step. The package also proves the multiplicity bound c_k >= 2^max(0, n+1-2^k) at a maximum nullity k, the deficit bound 2^n <= 64 (B(n,r) - c_0) whenever some nullity is at least three, the absence of J_n - 2, J_n - 4 and J_n - 6 for n >= 9, the evaluation at -1, the master and parity identities, and true-twin doubling. Prior work: the spectrum above one third, the rank-dependent gap and its equality case are due to D. Li and Q. Yan (arXiv:2612.28130v1, Theorems 2 and 4, Corollary 12), and the parity criterion is a corollary of their Lemma 6 and Proposition 7; true-twin doubling is the clique-replacement identity of R. Arratia, B. Bollobas and G. B. Sorkin (arXiv:math/0209045, Proposition 38; see also Ellis-Monaghan and Sarmiento, arXiv:math/0604088, Corollary 4.14); the evaluation at -1 is due to Balister, Bollobas, Cutler and Pebody (doi:10.1006/eujc.2002.0602); the hole J_n - 2 for n >= 8 is in the author's earlier record doi:10.5281/zenodo.25390478 (concept doi:10.5281/zenodo.25390477), a separate Lean development of arXiv:2612.28130. The 41/128 ceiling and its sharpness, the band characterization, the multiplicity and deficit bounds and the holes J_n - 4 and J_n - 6 are not stated in arXiv:2612.28130; priority unassessed. No prior Lean 4 formalization of the 41/128 threshold or the band classification for the vertex-nullity interlace polynomial was found in dated searches of GitHub and Palomar (December 18, 2026); absence of a hit does not establish global priority. Verified identically on x86_64 and aarch64 (lake build 0 warnings, leanchecker --fresh exit 0, 19/19 standard axiom reports {propext, Classical.choice, Quot.sound}, all 51 declarations of a separate statement file matching verbatim) with 21/21 false-statement kills, 14/14 false-definition kills and 104/104 automated mutation kills (0 untriaged falsifying alarms).",
+  "creators": [
+    {
+      "name": "Crick, Keven",
+      "affiliation": "Independent Researcher",
+      "orcid": "0009-0005-1705-5205"
+    }
+  ],
+  "keywords": [
+    "interlace polynomial",
+    "principal minors",
+    "binary matrices",
+    "graph nullity",
+    "Jacobsthal numbers",
+    "Lean 4",
+    "formal verification"
+  ],
+  "license": "apache-2.0",
+  "access_right": "open"
+}

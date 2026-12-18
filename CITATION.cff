@@ -1,0 +1,77 @@
+cff-version: 1.2.0
+message: "If you use this manuscript or Lean 4 formalization, please cite it as below, and cite Li and Yan (arXiv:2612.28130), Arratia, Bollobás and Sorkin (arXiv:math/0209045) and Balister, Bollobás, Cutler and Pebody (2002)."
+type: software
+title: "A sharp 41/128 threshold for the vertex-nullity interlace polynomial"
+version: "1.0.0"
+date-released: "2026-12-18"
+license: Apache-2.0
+authors:
+  - family-names: "Crick"
+    given-names: "Keven"
+    email: "kevencrick@icloud.com"
+    orcid: "https://orcid.org/0009-0005-1705-5205"
+    affiliation: "Independent Researcher"
+keywords:
+  - "interlace polynomial"
+  - "principal minors"
+  - "binary matrices"
+  - "graph nullity"
+  - "Jacobsthal numbers"
+  - "Lean 4"
+  - "formal verification"
+references:
+  - type: article
+    title: "A proof of the Arratia–Bollobás–Sorkin conjecture on the interlace polynomial"
+    authors:
+      - family-names: "Li"
+        given-names: "Dongxu"
+      - family-names: "Yan"
+        given-names: "Qi"
+    identifiers:
+      - type: other
+        value: "arXiv:2612.28130"
+    year: 2026
+  - type: article
+    title: "The interlace polynomial of a graph"
+    authors:
+      - family-names: "Arratia"
+        given-names: "Richard"
+      - family-names: "Bollobás"
+        given-names: "Béla"
+      - family-names: "Sorkin"
+        given-names: "Gregory B."
+    identifiers:
+      - type: other
+        value: "arXiv:math/0209045"
+    year: 2004
+  - type: article
+    title: "The interlace polynomial of graphs at −1"
+    authors:
+      - family-names: "Balister"
+        given-names: "P. N."
+      - family-names: "Bollobás"
+        given-names: "B."
+      - family-names: "Cutler"
+        given-names: "J."
+      - family-names: "Pebody"
+        given-names: "L."
+    doi: "10.1006/eujc.2002.0602"
+    year: 2002
+  - type: article
+    title: "Distance hereditary graphs and the interlace polynomial"
+    authors:
+      - family-names: "Ellis-Monaghan"
+        given-names: "Joanna A."
+      - family-names: "Sarmiento"
+        given-names: "Irasema"
+    identifiers:
+      - type: other
+        value: "arXiv:math/0604088"
+    year: 2006
+  - type: software
+    title: "The Arratia-Bollobás-Sorkin Interlace Spectrum and the Largest Missing Value Below One Third"
+    authors:
+      - family-names: "Crick"
+        given-names: "Keven"
+    doi: "10.5281/zenodo.25390478"
+    year: 2026

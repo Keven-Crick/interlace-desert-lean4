@@ -1,0 +1,39 @@
+\begin{thebibliography}{1}
+
+\bibitem{ABS2004}
+Richard Arratia, B{\'e}la Bollob{\'a}s, and Gregory~B. Sorkin.
+\newblock The interlace polynomial of a graph.
+\newblock {\em Journal of Combinatorial Theory, Series B}, 92(2):199--233,
+  2004.
+
+\bibitem{BBCP2002}
+P.~N. Balister, B.~Bollob{\'a}s, J.~Cutler, and L.~Pebody.
+\newblock The interlace polynomial of graphs at $-1$.
+\newblock {\em European Journal of Combinatorics}, 23(7):761--767, 2002.
+
+\bibitem{Crick2026spectrum}
+Keven Crick.
+\newblock The {Arratia--Bollob\'as--Sorkin} interlace spectrum and the largest
+  missing value below one third.
+\newblock Zenodo v1.0.0, \url{https://doi.org/10.5281/zenodo.25390478} (Concept
+  DOI \texttt{10.5281/zenodo.25390477}), December 2026.
+
+\bibitem{moura2021lean4}
+Leonardo de~Moura and Sebastian Ullrich.
+\newblock The {Lean~4} theorem prover and programming language.
+\newblock In {\em Automated Deduction -- CADE 28}, Lecture Notes in Computer
+  Science, pages 625--635. Springer, 2021.
+
+\bibitem{EMS2007}
+Joanna~A. Ellis-Monaghan and Irasema Sarmiento.
+\newblock Distance hereditary graphs and the interlace polynomial.
+\newblock {\em Combinatorics, Probability and Computing}, 16(6):947--973, 2007.
+
+\bibitem{LiYan2026}
+Dongxu Li and Qi~Yan.
+\newblock A proof of the {Arratia--Bollob\'as--Sorkin} conjecture on the
+  interlace polynomial.
+\newblock arXiv:2612.28130v1, \url{https://arxiv.org/abs/2612.28130}, December
+  2026.
+
+\end{thebibliography}

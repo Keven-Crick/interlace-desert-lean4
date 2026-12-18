@@ -1,0 +1,120 @@
+{
+  "schema": "interlace_desert.lean_verification_receipt.v1",
+  "verdict": "PASS",
+  "exit_code": 0,
+  "lean_version": "4.37.0",
+  "lean_commit": "8ace68f13a4e75a6379035dc8cb6366221ca8c1d",
+  "allowed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "forbidden_tokens_in_code": [],
+  "nonstandard_axioms": [],
+  "audited_declarations": 19,
+  "total_modules": 18,
+  "total_lines": 2219,
+  "total_theorems": 180,
+  "modules": [
+    {
+      "path": "InterlaceDesert/Basic.lean",
+      "sha256": "19a42f807847f1b1e1e5536d1491c343821e5a0057dd8f25e04d8cc17dc4d610"
+    },
+    {
+      "path": "InterlaceDesert/Colors.lean",
+      "sha256": "a7acd431833fbdd43789597fd184000357f8d229f424e67de8be075ad9a7f49b"
+    },
+    {
+      "path": "InterlaceDesert/Deficit.lean",
+      "sha256": "03907fe3449d11909fb179c4b3ac054fe4fcce28778c94d6c08028eab1b13b92"
+    },
+    {
+      "path": "InterlaceDesert/Defs.lean",
+      "sha256": "ba55dd5f77c577cf1ea6763e3463cd7b37e9ed6347471d5fba35cde52d631689"
+    },
+    {
+      "path": "InterlaceDesert/Dual.lean",
+      "sha256": "4bb08fb1c410120b75aa9915d4c19c037b6c8f8e1949eea7e30e809e151f99f7"
+    },
+    {
+      "path": "InterlaceDesert/Face.lean",
+      "sha256": "b343bda9697a11afee431009e77b9f28ffc21bcbe7f378c9914731e63e4e2fb7"
+    },
+    {
+      "path": "InterlaceDesert/Family.lean",
+      "sha256": "a55b703f602f6abf3225329d3e1bd13efa0e925b47d2a5960f7b925a717a7b56"
+    },
+    {
+      "path": "InterlaceDesert/Flip.lean",
+      "sha256": "c442d360d870ffde30745fccdbaf268698ce6e1d6d45ea22a276fc2d8cc96d32"
+    },
+    {
+      "path": "InterlaceDesert/Geometry.lean",
+      "sha256": "5ea7bea45957ed8ede00af646f61d881f9b5a61440d0e31b40ac55e127d5a4df"
+    },
+    {
+      "path": "InterlaceDesert/Induction.lean",
+      "sha256": "c4dfe4125efa6b49df1521c5b3d4c2c0c16fc0ff3cfe03476efe208873d7120f"
+    },
+    {
+      "path": "InterlaceDesert/Linear.lean",
+      "sha256": "180232af3e15d4e3b3706e8e6aea440cdfd88452506f4923e5352de1e3e6cbaa"
+    },
+    {
+      "path": "InterlaceDesert/Master.lean",
+      "sha256": "5a3f6ecc50ab19646b92252dac259d39ef8a282af4a62275ca1c65a03da5f19d"
+    },
+    {
+      "path": "InterlaceDesert/Seed.lean",
+      "sha256": "07e616515ad72cbaa85cb9477c26615a51592dc6c17934e07bb298649c0e5fd0"
+    },
+    {
+      "path": "InterlaceDesert/Seven.lean",
+      "sha256": "cd9878a74edcfbbf00b6113f0aafafd6c996dcb132a13e217e55498aa2e19478"
+    },
+    {
+      "path": "InterlaceDesert/Signed.lean",
+      "sha256": "b287770935ad2f5a9a746631aea3f02a09cd90998b4cf1f5dba489f43acabb76"
+    },
+    {
+      "path": "InterlaceDesert/Solution.lean",
+      "sha256": "458185377d31e553403af6ef186f23898969d0ea333c4727e129b9948e67efbd"
+    },
+    {
+      "path": "InterlaceDesert/Stairs.lean",
+      "sha256": "9d79f2dd21e6f1b20a9c2d54cfcb469a012f30aa8c58baf805ac70c539fd1043"
+    },
+    {
+      "path": "InterlaceDesert/Twin.lean",
+      "sha256": "ed224630d6820aca5ef8e4023a9ee8f0e4218d6821cbe0e7c8314801f0ee3873"
+    }
+  ],
+  "architecture_confirmations": [
+    {
+      "arch": "x86_64-unknown-linux-gnu",
+      "lake_build_exit": 0,
+      "leanchecker_fresh_exit": 0,
+      "errors": 0,
+      "warnings": 0,
+      "verdict": "PASS"
+    },
+    {
+      "arch": "aarch64-unknown-linux-gnu",
+      "lake_build_exit": 0,
+      "leanchecker_fresh_exit": 0,
+      "errors": 0,
+      "warnings": 0,
+      "verdict": "PASS"
+    }
+  ],
+  "anti_vacuity_audit": {
+    "statement_variants_killed": 21,
+    "statement_variants_total": 21,
+    "definition_variants_killed": 14,
+    "definition_variants_total": 14,
+    "automated_mutants_killed": 104,
+    "automated_mutants_total": 104,
+    "survivors": 0,
+    "untriaged_falsifying_alarms": 0
+  }
+}
