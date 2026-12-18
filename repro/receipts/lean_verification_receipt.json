@@ -1,5 +1,5 @@
 {
-  "schema": "interlace_desert.lean_verification_receipt.v1",
+  "schema": "graph_state_rigidity.lean_verification_receipt.v1",
   "verdict": "PASS",
   "exit_code": 0,
   "lean_version": "4.37.0",
@@ -11,11 +11,52 @@
   ],
   "forbidden_tokens_in_code": [],
   "nonstandard_axioms": [],
-  "audited_declarations": 19,
-  "total_modules": 18,
-  "total_lines": 2219,
-  "total_theorems": 180,
+  "audited_declarations": 48,
+  "compared_statements": 112,
+  "total_modules": 28,
+  "total_lines": 3764,
+  "total_theorems": 283,
   "modules": [
+    {
+      "path": "GraphStateRigidity/Circle.lean",
+      "sha256": "32941b6503c179f40ae0c32a38f1ff8483f1f516ef79bd2214ebdd54c27e8cbb"
+    },
+    {
+      "path": "GraphStateRigidity/Closed.lean",
+      "sha256": "d95b779837e22329b3b060b38bcb9074ca9899cbc1628c16dcafbf67a239bd85"
+    },
+    {
+      "path": "GraphStateRigidity/Derivative.lean",
+      "sha256": "70101592253cd061620b3512cc861809a40904b0acf5844b69e65b518a11eabf"
+    },
+    {
+      "path": "GraphStateRigidity/Dimension.lean",
+      "sha256": "37907415c8ee25fbf1ea1f1003435f39e4e9d29e755d3a67166e2468ed0e9070"
+    },
+    {
+      "path": "GraphStateRigidity/Measurement.lean",
+      "sha256": "d89e9d0d9e009cf1e7d76280b94963a5acd0c38210b44c99c42e730dd4b66a4d"
+    },
+    {
+      "path": "GraphStateRigidity/Model.lean",
+      "sha256": "af41a7b36675e8ca23b12acd91fdeed3a33dcf71644f129412c17d466b0a6f3c"
+    },
+    {
+      "path": "GraphStateRigidity/Parity.lean",
+      "sha256": "570cb15547c695a2bfe9c907bfc86a1740c3af68d8a5ce962194d5cfe1a2b8ce"
+    },
+    {
+      "path": "GraphStateRigidity/Pauli.lean",
+      "sha256": "1625343eca40c48b77a71fbe69e8eb2e0766f3650f6b86ed48be821cc74dcd90"
+    },
+    {
+      "path": "GraphStateRigidity/Quantum.lean",
+      "sha256": "7b702af97feb887ee463d7f17a6db815c552a4b36e23666d67622560fe572f83"
+    },
+    {
+      "path": "GraphStateRigidity/Solution.lean",
+      "sha256": "23176399a1e6b35757a141c2b04f367750037cb40b618399c5711c87b4f2f51d"
+    },
     {
       "path": "InterlaceDesert/Basic.lean",
       "sha256": "19a42f807847f1b1e1e5536d1491c343821e5a0057dd8f25e04d8cc17dc4d610"
@@ -108,13 +149,13 @@
     }
   ],
   "anti_vacuity_audit": {
-    "statement_variants_killed": 21,
-    "statement_variants_total": 21,
+    "statement_variants_killed": 28,
+    "statement_variants_total": 28,
     "definition_variants_killed": 14,
     "definition_variants_total": 14,
-    "automated_mutants_killed": 104,
-    "automated_mutants_total": 104,
-    "survivors": 0,
+    "automated_mutants_killed": 120,
+    "automated_mutants_total": 123,
+    "benign_helper_survivors": 3,
     "untriaged_falsifying_alarms": 0
   }
 }

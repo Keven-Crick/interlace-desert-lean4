@@ -1,22 +1,50 @@
-\begin{thebibliography}{1}
+\begin{thebibliography}{10}
 
-\bibitem{ABS2004}
+\bibitem{R05}
+Martin Aigner and Hein van~der Holst.
+\newblock Interlace polynomials.
+\newblock {\em Linear Algebra and its Applications}, 377:11--30, 2004.
+
+\bibitem{R10}
 Richard Arratia, B{\'e}la Bollob{\'a}s, and Gregory~B. Sorkin.
 \newblock The interlace polynomial of a graph.
 \newblock {\em Journal of Combinatorial Theory, Series B}, 92(2):199--233,
   2004.
 
-\bibitem{BBCP2002}
+\bibitem{R12}
 P.~N. Balister, B.~Bollob{\'a}s, J.~Cutler, and L.~Pebody.
 \newblock The interlace polynomial of graphs at $-1$.
 \newblock {\em European Journal of Combinatorics}, 23(7):761--767, 2002.
 
-\bibitem{Crick2026spectrum}
+\bibitem{R06}
+Andr{\'e} Bouchet.
+\newblock Isotropic systems.
+\newblock {\em European Journal of Combinatorics}, 8(3):231--244, 1987.
+
+\bibitem{R07}
+Andr{\'e} Bouchet.
+\newblock Graphic presentations of isotropic systems.
+\newblock {\em Journal of Combinatorial Theory, Series B}, 45(1):58--76, 1988.
+
+\bibitem{R14}
 Keven Crick.
 \newblock The {Arratia--Bollob\'as--Sorkin} interlace spectrum and the largest
   missing value below one third.
 \newblock Zenodo v1.0.0, \url{https://doi.org/10.5281/zenodo.25390478} (Concept
   DOI \texttt{10.5281/zenodo.25390477}), December 2026.
+
+\bibitem{R13}
+Keven Crick.
+\newblock A sharp $41/128$ threshold for the vertex-nullity interlace
+  polynomial.
+\newblock Zenodo v1.0.0, \url{https://doi.org/10.5281/zenodo.25393743} (Concept
+  DOI \texttt{10.5281/zenodo.25393742}), December 2026.
+
+\bibitem{R01}
+Lars~Eirik Danielsen and Matthew~G. Parker.
+\newblock Interlace polynomials: Enumeration, unimodality, and connections to
+  codes.
+\newblock arXiv:0804.2576, \url{https://arxiv.org/abs/0804.2576}, April 2008.
 
 \bibitem{moura2021lean4}
 Leonardo de~Moura and Sebastian Ullrich.
@@ -24,16 +52,48 @@ Leonardo de~Moura and Sebastian Ullrich.
 \newblock In {\em Automated Deduction -- CADE 28}, Lecture Notes in Computer
   Science, pages 625--635. Springer, 2021.
 
-\bibitem{EMS2007}
+\bibitem{R08}
+Joanna~A. Ellis-Monaghan and Irasema Sarmiento.
+\newblock Isotropic systems and the interlace polynomial.
+\newblock arXiv:math/0606641, \url{https://arxiv.org/abs/math/0606641}, 2006.
+
+\bibitem{R09}
 Joanna~A. Ellis-Monaghan and Irasema Sarmiento.
 \newblock Distance hereditary graphs and the interlace polynomial.
 \newblock {\em Combinatorics, Probability and Computing}, 16(6):947--973, 2007.
 
-\bibitem{LiYan2026}
+\bibitem{R03}
+M.~Hein, W.~D{\"u}r, J.~Eisert, R.~Raussendorf, M.~Van~den Nest, and H.-J.
+  Briegel.
+\newblock Entanglement in graph states and its applications.
+\newblock arXiv:quant-ph/0602096, \url{https://arxiv.org/abs/quant-ph/0602096},
+  2006.
+
+\bibitem{R02}
+M.~Hein, J.~Eisert, and H.~J. Briegel.
+\newblock Multi-party entanglement in graph states.
+\newblock arXiv:quant-ph/0307130, \url{https://arxiv.org/abs/quant-ph/0307130},
+  2003.
+
+\bibitem{R11}
 Dongxu Li and Qi~Yan.
 \newblock A proof of the {Arratia--Bollob\'as--Sorkin} conjecture on the
   interlace polynomial.
 \newblock arXiv:2612.28130v1, \url{https://arxiv.org/abs/2612.28130}, December
   2026.
+
+\bibitem{R00}
+Constanza Riera and Matthew~G. Parker.
+\newblock One and two-variable interlace polynomials: A spectral
+  interpretation.
+\newblock In {\em Coding and Cryptography -- WCC 2005}, Lecture Notes in
+  Computer Science, pages 397--411. Springer, 2006.
+
+\bibitem{R04}
+Maarten Van~den Nest, Jeroen Dehaene, and Bart De~Moor.
+\newblock Graphical description of the action of local {Clifford}
+  transformations on graph states.
+\newblock arXiv:quant-ph/0308151, \url{https://arxiv.org/abs/quant-ph/0308151},
+  2003.
 
 \end{thebibliography}

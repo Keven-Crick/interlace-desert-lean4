@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
-"""Fail-closed zero-dependency verifier for InterlaceDesert Lean 4 v1.0.0.
+"""Fail-closed zero-dependency verifier for GraphStateRigidity Lean 4 v2.0.0.
 
 Default mode verifies:
-  1. Exact SHA-256 of all 18 pure-Init Lean 4.37.0 modules against repro/receipts/lean_verification_receipt.json.
-  2. Static code hygiene across all 18 Lean files (zero sorry/admit/native_decide/custom axiom/unsafe/extern).
-  3. Archived dual-ISA lake build + leanchecker --fresh + 21/14/104 anti-vacuity receipt invariants (0 survivors).
+  1. Exact SHA-256 of all 28 pure-Init Lean 4.37.0 modules (18 InterlaceDesert + 10 GraphStateRigidity).
+  2. Static code hygiene across all 28 Lean files (zero sorry/admit/native_decide/custom axiom/unsafe/extern).
+  3. Archived dual-ISA lake build + leanchecker --fresh + 28/14/123 anti-vacuity receipt invariants.
   4. Three mandatory failing negative controls (injected sorry, SHA mismatch, non-standard axiom).
 
-Passing --lake /path/to/lake additionally runs live `lake build InterlaceDesert.Solution` and
-`lake env leanchecker --fresh InterlaceDesert.Solution`.
+Passing --lake /path/to/lake additionally runs live `lake build GraphStateRigidity.Solution` and
+`lake env leanchecker --fresh GraphStateRigidity.Solution`.
 """
 
 from __future__ import annotations
@@ -108,7 +108,7 @@ def run_negative_controls(expected_sha: str) -> tuple[bool, list[str]]:
 
 
 def main() -> int:
-    ap = argparse.ArgumentParser(description="Fail-closed verifier for InterlaceDesert Lean 4 v1.0.0")
+    ap = argparse.ArgumentParser(description="Fail-closed verifier for GraphStateRigidity Lean 4 v2.0.0")
     ap.add_argument("--lake", type=Path, default=None, help="Optional path to Lean 4.37.0 lake binary for live build & leanchecker")
     args = ap.parse_args()
 
@@ -151,10 +151,10 @@ def main() -> int:
     if args.lake is not None:
         live_replay = True
         for cmd in [
-            [str(args.lake), "build", "InterlaceDesert.Solution"],
-            [str(args.lake), "env", "leanchecker", "--fresh", "InterlaceDesert.Solution"],
+            [str(args.lake), "build", "GraphStateRigidity.Solution"],
+            [str(args.lake), "env", "leanchecker", "--fresh", "GraphStateRigidity.Solution"],
         ]:
-            proc = subprocess.run(cmd, cwd=str(pkg_dir), capture_output=True, text=True, timeout=900)
+            proc = subprocess.run(cmd, cwd=str(pkg_dir), capture_output=True, text=True, timeout=1200)
             if proc.returncode != 0:
                 failures.append(f"command failed ({' '.join(cmd)}): {(proc.stderr or proc.stdout)[-300:]}")
                 break

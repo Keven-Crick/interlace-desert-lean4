@@ -1,7 +1,11 @@
-name = "InterlaceDesert"
-version = "0.1.0"
-defaultTargets = ["InterlaceDesert"]
+name = "GraphStateRigidity"
+version = "2.0.0"
+defaultTargets = ["GraphStateRigidity"]
 
 [[lean_lib]]
 name = "InterlaceDesert"
 globs = ["InterlaceDesert.+"]
+
+[[lean_lib]]
+name = "GraphStateRigidity"
+globs = ["GraphStateRigidity.Model", "GraphStateRigidity.Circle", "GraphStateRigidity.Parity", "GraphStateRigidity.Derivative", "GraphStateRigidity.Closed", "GraphStateRigidity.Pauli", "GraphStateRigidity.Quantum", "GraphStateRigidity.Dimension", "GraphStateRigidity.Measurement", "GraphStateRigidity.Solution"]

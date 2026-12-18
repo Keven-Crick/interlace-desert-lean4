@@ -22,9 +22,9 @@
   linkcolor=NavyAccent,
   citecolor=TealAccent,
   urlcolor=NavyAccent,
-  pdftitle={A sharp 41/128 threshold for the vertex-nullity interlace polynomial},
+  pdftitle={Graph-state parity checks, circle graphs and closed adjacency},
   pdfauthor={Keven Crick},
-  pdfsubject={Interlace Polynomial, Principal Minors, Binary Matrices, Graph Nullity, Jacobsthal Numbers, Lean 4}
+  pdfsubject={Graph States, Stabilizer Formalism, Pauli Measurements, Interlace Polynomial, Circle Graphs, Lean 4}
 ]{hyperref}
 \emergencystretch=2.4em
 
@@ -47,8 +47,8 @@
 % Header & footer
 \pagestyle{fancy}
 \fancyhf{}
-\fancyhead[L]{\footnotesize\color{SlateText}\textit{A Sharp $41/128$ Threshold for the Vertex-Nullity Interlace Polynomial}}
-\fancyhead[R]{\footnotesize\color{SlateText}v1.0.0 --- December 2026}
+\fancyhead[L]{\footnotesize\color{SlateText}\textit{Graph-State Parity Checks, Circle Graphs, and Closed Adjacency}}
+\fancyhead[R]{\footnotesize\color{SlateText}v2.0.0 --- December 2026}
 \fancyfoot[C]{\footnotesize\thepage}
 \renewcommand{\headrulewidth}{0.4pt}
 \renewcommand{\headrule}{\hbox to\headwidth{\color{NavyAccent!35}\leaders\hrule height \headrulewidth\hfill}}
@@ -74,63 +74,66 @@
 % Title block
 \thispagestyle{plain}
 \begin{center}
-  {\Large\bfseries\color{NavyAccent} A Sharp $41/128$ Threshold for the Vertex-Nullity Interlace Polynomial}\\[9pt]
+  {\Large\bfseries\color{NavyAccent} Graph-State Parity Checks, Circle Graphs,\\[3pt]
+  and Closed Adjacency}\\[9pt]
   {\large\bfseries Keven Crick}\\[3pt]
   {\small Independent Researcher \quad $\cdot$ \quad \texttt{kevencrick@icloud.com} \quad $\cdot$ \quad ORCID: \href{https://orcid.org/0009-0005-1705-5205}{\texttt{0009-0005-1705-5205}}}\\[4pt]
-  {\footnotesize Version \texttt{1.0.0} \quad $\cdot$ \quad December 18, 2026 \quad $\cdot$ \quad License: Apache-2.0 \quad $\cdot$ \quad Pure \texttt{Lean~4.37.0} (\texttt{Init} only)}
+  {\footnotesize Version \texttt{2.0.0} \quad $\cdot$ \quad December 18, 2026 \quad $\cdot$ \quad Concept DOI: \href{https://doi.org/10.5281/zenodo.25393742}{\texttt{10.5281/zenodo.25393742}} \quad $\cdot$ \quad License: Apache-2.0}
 \end{center}
 \vspace{3pt}
 
 \begin{abstract}
 \noindent
-For a simple graph $G$ on $n \ge 1$ vertices with binary adjacency matrix $A$, let $f(S) = \dim \ker_{\mathbb{F}_2} A[S]$ denote the principal-submatrix nullity, let $c_j = |\{S : f(S) = j\}|$, and let $q_N(G; x) = \sum_S (x - 1)^{f(S)}$ so that $q_N(G; 1) = c_0$. Set $r = \dim \ker_{\mathbb{F}_2}(I + A)$, $B(n, r) = (2^n - (-1)^n (-2)^r)/3$, and $J_n = B(n, 0)$. This paper establishes and formalizes in pure-core \texttt{Lean~4.37.0} (\texttt{Init} only, zero \texttt{Mathlib}, zero \texttt{sorry}, zero \texttt{native\_decide}; $18$ modules, $2{,}219$ lines, $180$ theorems, $19$ canonical declarations) that: (1)~$c_3 > 0$ forces $128\,c_0 \le 41 \cdot 2^n$ at every order, and this ceiling is sharp for every $n \ge 7$ ($c_0 = 41 \cdot 2^{n-7}$, $c_3 = 2^{n-7}$, no principal nullity $\ge 4$); (2)~for every $n \ge 7$, the values of $c_0$ strictly between $41 \cdot 2^{n-7}$ and $2^n / 3$ are precisely $(2^n - 2^t)/3$ for $0 \le t \le n - 6$ with $t \equiv n \pmod 2$ (yielding $\lfloor n/2 \rfloor - 2$ distinct values as a two-line written consequence); and (3)~further formal theorems give multiplicity bounds at maximum nullity~$k$, the exponential deficit $2^n \le 64(B(n,r) - c_0)$, and the absence of $J_n - 2$, $J_n - 4$, and $J_n - 6$ for every $n \ge 9$. All $19$ canonical declarations pass \texttt{lake build} ($0$ warnings) and \texttt{leanchecker -{}-fresh} identically on \texttt{x86\_64} and \texttt{aarch64} using strictly standard axioms, with $21/21$ false-statement, $14/14$ false-definition, and $104/104$ automated mutation kills ($0$ survivors).
+Superseding version \texttt{1.0.0} (\href{https://doi.org/10.5281/zenodo.25393743}{\texttt{10.5281/zenodo.25393743}}, whose $18$ \texttt{InterlaceDesert} modules are preserved byte-identically), this paper presents an expanded pure-core \texttt{Lean~4.37.0} formalization (\texttt{Init} only, zero \texttt{Mathlib}, zero \texttt{sorry}, zero \texttt{native\_decide}; $28$ modules, $3{,}764$ lines, $283$ theorems, $48$ main declarations) of deterministic parity checks under local $X/Z$ Pauli measurements of the graph state of a simple graph $G$ on $n$ vertices. For the setting measuring $X$ on $S$ and $Z$ elsewhere, the signed deterministic parities correspond bijectively to the binary principal kernel $\ker_{\mathbb{F}_2} A[S]$, so the correlation-free settings are counted by $c_0 = q_N(G; 1)$ (in substance due to Riera and Parker). If some setting supports three independent checks, at most $41 \cdot 2^{n-7}$ settings are correlation-free, sharp at every $n \ge 7$; the counts strictly between $41 \cdot 2^{n-7}$ and $2^n/3$ are formally classified as the exact $\lfloor n/2 \rfloor - 2$ values $(2^n - 2^t)/3$ ($0 \le t \le n - 6$, $t \equiv n \pmod 2$). Circle graphs satisfy the strictly tighter ceiling $40 \cdot 2^{n-7} = \frac{5}{16} \cdot 2^n$ (sharpness computational at $n = 7$ only), and every $41/128$-attaining graph is non-circle. Further formal theorems give the general multiplicity bound $2^{\max(0, n - (2^k - 1))}$ and parity and modulo-$4$ rules for nonsingular principal submatrices of $A + I$ (excluding $2 \bmod 4$ at even order). All $48$ declarations pass \texttt{lake build} ($0$ warnings) and \texttt{leanchecker -{}-fresh} identically on \texttt{x86\_64} and \texttt{aarch64} using strictly standard axioms, with $28/28$ false-statement, $14/14$ false-definition, and $120/123$ automated mutation kills ($3$ benign internal-helper survivors, $0$ untriaged falsifying alarms).
 \end{abstract}
 
-\begin{scopebox}{Prior-Work Attribution, Scope, and Search Scope}
+\begin{scopebox}{Version \texttt{2.0.0} Lineage, Prior-Work Attribution, and Search Scope}
 \small
-\textbf{Prior Work:} Li and Yan~\cite{LiYan2026} (rank parameter $n - r$) determine the spectrum above $1/3$ and the rank-dependent gap (Theorems~2 and~4), with $c_0 = B(n, r)$ when no principal nullity reaches $3$ (Theorem~4 equality), largest sub-$1/3$ value (Corollary~12), and the parity criterion as a corollary of Lemma~6 and Proposition~7. True-twin doubling is the clique-replacement identity of Arratia, Bollob\'as, and Sorkin~\cite[Proposition~38]{ABS2004} (see also Ellis-Monaghan and Sarmiento~\cite[Corollary~4.14]{EMS2007}). The evaluation at $-1$ is due to Balister, Bollob\'as, Cutler, and Pebody~\cite{BBCP2002}. The hole $J_n - 2$ for $n \ge 8$ was proved in the author's separate Lean development~\cite{Crick2026spectrum} (zero shared code). \\
-\textbf{Scope \& Search Scope:} The $41/128$ ceiling and sharpness, the sub-$1/3$ band classification, the multiplicity and exponential-deficit bounds, and the holes $J_n - 4, J_n - 6$ ($n \ge 9$) are \textbf{not stated in \texttt{arXiv:2612.28130}; priority unassessed}. No prior Lean~4 formalization of the $41/128$ threshold or band classification for the vertex-nullity interlace polynomial was found in dated searches of GitHub and Palomar (December~18, 2026); absence of a hit does not establish global priority.
+\textbf{Relation to \texttt{v1.0.0}:} Version \texttt{2.0.0} supersedes \texttt{v1.0.0}~\cite{R13} under the same Concept DOI (\texttt{10.5281/zenodo.25393742}). All $18$ modules of \texttt{InterlaceDesert/} remain byte-identical, while \texttt{GraphStateRigidity/} adds $10$ modules and $48$ main declarations (promoting the $41/128$ hypothesis from $c_3 > 0$ to any principal nullity $\ge 3$ and formalizing the $\lfloor d/2 \rfloor - 2$ band count in \texttt{exact\_desert}). \\
+\textbf{Prior Work:} Identifying $q_N(G; 1)$ with flat spectra / correlation-free $X/Z$ settings is in substance due to Riera and Parker~\cite{R00} (see also Danielsen and Parker~\cite{R01}). The graph-state stabilizer framework follows Hein, Eisert, Briegel, and coauthors~\cite{R02,R03} and Van den Nest, Dehaene, and De Moor~\cite{R04}. Nullity-form interlace polynomials and isotropic systems are due to Aigner and van der Holst~\cite{R05}, Bouchet~\cite{R06,R07}, and Ellis-Monaghan and Sarmiento~\cite{R08,R09}; true-twin doubling is~\cite[Proposition~38]{R10}; the above-$1/3$ spectrum and rank gap are due to Li and Yan~\cite{R11}; the $-1$ evaluation is~\cite{R12}; $J_n - 2$ is~\cite{R14}; and \texttt{closed\_parity} follows from the classical principal-minor expansion of $\det(I + M)$. \\
+\textbf{Scope \& Search Scope:} The $41/128$ ceiling and sharpness in setting form, the $5/16$ circle ceiling and separation, the band classification, the multiplicity bound, and \texttt{closed\_even} are \textbf{not stated in \texttt{arXiv:2612.28130}, \texttt{arXiv:0804.2576}, or \texttt{doi:10.1007/11779360\_31}; priority unassessed}. No prior Lean~4 formalization of the correlation-free Pauli-setting count of graph states, its $41/128$ and $5/16$ ceilings, or the band classification was found in dated searches of GitHub and Palomar (December~18, 2026; other Lean graph-state developments address different questions); absence of a hit does not establish global priority.
 \end{scopebox}
 
-\section{Main Formalized Theorems (\texorpdfstring{\texttt{InterlaceDesert/Solution.lean}}{InterlaceDesert/Solution.lean})}
+\section{Main Formalized Theorems (\texorpdfstring{\texttt{GraphStateRigidity/Solution.lean}}{GraphStateRigidity/Solution.lean})}
 \label{sec:results}
 
-In \texttt{InterlaceDesert/Defs.lean}, a finite simple graph is encoded by a duplicate-free list $V$ of natural-number vertices and an $\mathbb{F}_2$-linear map $A$ whose quadratic form vanishes on vectors supported on $V$. All $19$ canonical declarations live in namespace \texttt{InterlaceDesert} inside \texttt{InterlaceDesert/Solution.lean}:
+Write $d(S) = \dim \ker_{\mathbb{F}_2} A[S]$, $c_j = |\{S : d(S) = j\}|$, $q_N(G; x) = \sum_S (x - 1)^{d(S)}$, $r = \dim \ker_{\mathbb{F}_2}(I + A)$, and $B(n, r) = (2^n - (-1)^n (-2)^r)/3$. The graph state of $G$ has computational-basis amplitudes $(-1)^{e(b)}$ up to normalization, where $e(b)$ is the parity of edges induced by $b$.
 
-\begin{theorem}[Sharp $41/128$ Ceiling, \texttt{spectral\_desert\_41\_128} \& \texttt{sharp\_41\_128}]
-\label{thm:ceiling}
-If $c_3 > 0$, then $128\,c_0 \le 41 \cdot 2^n$ (with no lower restriction on $n$). Conversely, for every $d \ge 7$, there exists a graph of order $d$ with $c_0 = 41 \cdot 2^{d-7}$, $c_3 = 2^{d-7}$, and no principal nullity $\ge 4$ (built by true-twin doubling from the $7$-vertex seed \texttt{sevenA} with histogram $(41, 63, 23, 1)$, verified by \texttt{seven\_vertex}).
+\begin{theorem}[Pauli Parity Checks, \texttt{check\_count}, \texttt{deterministic\_iff}, \texttt{independent\_iff}, \texttt{free\_eq}]
+\label{thm:pauli}
+In the local measurement setting applying $X$ on $S$ and $Z$ elsewhere, the signed deterministic parities correspond bijectively to $\ker_{\mathbb{F}_2} A[S]$ (yielding $2^{d(S)}$ signed checks). A setting supports $k$ independent checks iff $k \le d(S)$, and the number of correlation-free settings is exactly $c_0 = q_N(G; 1)$~\cite{R00,R01}.
 \end{theorem}
-\begin{remark}
-Because toggling one vertex changes principal nullity by at most~$1$, $c_3 > 0$ is equivalent to the existence of some principal nullity $\ge 3$; this equivalence is a written step and not one of the formal statements.
-\end{remark}
 
-\begin{theorem}[Exact Open-Band Classification, \texttt{desert\_candidates} \& \texttt{desert\_attainment}]
-\label{thm:band}
-Let $n \ge 7$. If $41 \cdot 2^n < 128\,c_0$ and $3c_0 < 2^n$, then $\neg \texttt{High } G\ 3$, $c_0 = B(n, r)$, $r \equiv n \pmod 2$, and $r + 6 \le n$. Conversely, for all $d, t \in \mathbb{N}$ with $t \equiv d \pmod 2$ and $t + 6 \le d$, there exists a graph of order $d$ with $r = t$, $c_0 = B(d, t)$, $41 \cdot 2^d < 128\,c_0$, and $3c_0 < 2^d$.
-\end{theorem}
-\begin{remark}
-Hence the values of $c_0$ in $(41 \cdot 2^{n-7},\, 2^n/3)$ are precisely $(2^n - 2^t)/3$ for $0 \le t \le n - 6$ with $t \equiv n \pmod 2$. Distinct $t$ give distinct values, yielding $\lfloor n/2 \rfloor - 2$ values (written step, not formalized separately; e.g., only $42$ at $n=7$, and $1344 = B(12,6), 1360, 1364, 1365$ at $n=12$).
-\end{remark}
-
-\begin{theorem}[Three Holes, Exponential Deficit, and Multiplicities]
-\label{thm:holes}
+\begin{theorem}[Multiplicity, Sharp $41/128$ Ceiling, and Formal Band Count]
+\label{thm:desert}
 \mbox{}
 \begin{enumerate}[leftmargin=1.6em,itemsep=1pt,topsep=1.5pt]
-  \item \textbf{Holes \& Deficit} (\texttt{three\_holes}, \texttt{exponential\_deficit}, and \nolinkurl{second_hole_unconditional}): For all $n \ge 9$, $c_0 \notin \{J_n - 2, J_n - 4, J_n - 6\}$ ($J_n - 2$ already missing for $n \ge 8$ in~\cite{Crick2026spectrum}). Any principal nullity $\ge 3$ forces $2^n \le 64(B(n, r) - c_0)$, and for $n \ge 9$ any principal nullity $\ge 4$ forces $B(n, r) - c_0 \ge 8$.
-  \item \textbf{Multiplicities} (\texttt{kernel\_mult}, \texttt{exact\_multiplicity}, \texttt{four\_triples}): At maximum nullity $k \ge 1$, $c_k \ge 2^{\max(0, n+1-2^k)}$ and $c_k \ge 2^{\lfloor (n-1)/(2^k - 1)\rfloor}$; at maximum $3$, $c_3 \ge 2^{n-7}$ and ($n \ge 9$) $c_3 \ge 4$.
-  \item \textbf{Structural Identities:} Also formalized are \texttt{nullity\_counts}, \texttt{signed\_evaluation} ($q_N(G;-1)=(-1)^n(-2)^r$), \texttt{parity\_balance}, \texttt{master\_identity} ($c_0 = B(n,r) - \sum_{j\ge 3}\alpha_j c_j$), \texttt{parity\_nullity} ($c_0 \equiv J_n \pmod 2 \iff r = 0$), \texttt{true\_twin\_double}, \texttt{kernel\_functionals}, and \texttt{even\_count}.
+  \item \textbf{Multiplicity \& $41/128$ Ceiling} (\texttt{multiplicity}, \texttt{ceiling}, \texttt{sharp}): If some setting supports $k$ independent checks, at least $2^{\max(0, n - (2^k - 1))}$ settings do. If some setting supports $3$ independent checks, at most $41 \cdot 2^n / 128$ settings are correlation-free; for every $d \ge 7$, some $d$-vertex graph attains $41 \cdot 2^{d-7}$.
+  \item \textbf{Formal Band Count} (\texttt{exact\_desert}, \texttt{candidate\_formula}): For every $d \ge 7$, the attainable correlation-free counts strictly between $41 \cdot 2^{d-7}$ and $2^d / 3$ are precisely the $\lfloor d/2 \rfloor - 2$ distinct integers $(2^d - 2^t)/3$ with $0 \le t \le d - 6$ and $t \equiv d \pmod 2$.
 \end{enumerate}
 \end{theorem}
 
-\section{Dual-ISA Verification and Zero-Survivor Anti-Vacuity Audit}
+\begin{theorem}[Circle-Graph $5/16$ Ceiling and Separation, \texttt{circle\_separation}, \texttt{circle\_state}, \texttt{sharp\_non\_circle}]
+\label{thm:circle}
+Let $G$ be a circle graph (the interlace graph of a double-occurrence word). If some setting supports $3$ independent checks, then $16\,c_0 \le 5 \cdot 2^n$ (i.e., at most $40 \cdot 2^{n-7}$ correlation-free settings). Moreover, for every $d \ge 7$ there exists a non-circle graph of order $d$ attaining $41 \cdot 2^{d-7}$.
+\end{theorem}
+\begin{remark}
+Sharpness of $5/16$ is \textbf{computational at $n = 7$ only}: the $7$-chord diagram $(0,3)$, $(1,5)$, $(2,9)$, $(4,11)$, $(6,10)$, $(7,12)$, $(8,13)$ has histogram $(40, 62, 24, 2)$. No circle-graph sharpness theorem is included among the formal Lean statements.
+\end{remark}
+
+\begin{theorem}[Closed-Adjacency Parity and Modulo-$4$ Rules, \texttt{closed\_parity}, \texttt{closed\_odd}, \texttt{closed\_even}]
+\label{thm:closed}
+Let $\operatorname{ns}(G)$ count the nonsingular principal submatrices of $A + I$ over $\mathbb{F}_2$. Then $\operatorname{ns}(G)$ is even iff $A$ is singular (classical via $\det(I+M)$), $\operatorname{ns}(G)$ is even whenever $n$ is odd, and whenever $n$ is even $\operatorname{ns}(G) \not\equiv 2 \pmod 4$.
+\end{theorem}
+
+\section{Dual-ISA Verification and Anti-Vacuity Audit}
 \label{sec:verify}
 
-The $18$ unmodified modules ($2{,}219$ lines, $180$ theorems, \texttt{Init} only) prove the $7$-vertex ceiling combinatorially (the only kernel evaluations are five \texttt{decide +kernel} checks on the $128$ subsets of \texttt{sevenA}) and were verified identically on \texttt{x86\_64} and \texttt{aarch64} under official \texttt{Lean~4.37.0}~\cite{moura2021lean4} (Table~\ref{tab:verify}), with an additional independent bundle cross-check via $2^{21}$ enumeration of $7$-vertex graphs. Running \texttt{python3 -IB repro/verify\_all.py} verifies all $18$ module hashes, static token hygiene, and $3/3$ failing negative controls; passing \texttt{-{}-lake <path>} replays live.
+All $28$ unmodified pure-core \texttt{Lean~4.37.0}~\cite{moura2021lean4} modules ($18$ \texttt{InterlaceDesert} + $10$ \texttt{GraphStateRigidity}; $3{,}764$ lines, $283$ theorems) were verified identically on \texttt{x86\_64} and \texttt{aarch64} (Table~\ref{tab:verify}). Running \texttt{python3 -IB repro/verify\_all.py} verifies exact SHA-256 digests of all $28$ modules, static token hygiene, and $3/3$ mandatory failing negative controls; passing \texttt{-{}-lake <path>} executes the live build and \texttt{leanchecker -{}-fresh}.
 
 \begin{table}[htbp]
 \centering
-\caption{Dual-ISA \texttt{Lean~4.37.0} kernel verification and specification-mutation audit for \texttt{InterlaceDesert} ($0$ survivors).}
+\caption{Dual-ISA \texttt{Lean~4.37.0} kernel verification and specification-mutation audit for \texttt{GraphStateRigidity} \texttt{v2.0.0} ($0$ untriaged falsifying alarms).}
 \label{tab:verify}
 \scriptsize
 \setlength{\tabcolsep}{4.5pt}
@@ -139,13 +142,12 @@ The $18$ unmodified modules ($2{,}219$ lines, $180$ theorems, \texttt{Init} only
 \toprule
 \textbf{Verification Layer} & \textbf{Scope} & \textbf{Result} & \textbf{Details} \\
 \midrule
-\texttt{lake build} + \texttt{leanchecker} & $18$ mods, $2{,}219$\,L & \texttt{PASS} ($0$/$0$) & Identical on \texttt{x86\_64} \& \texttt{aarch64}; $19/19$ std.\ axioms, $51/51$ stmt match \\
+\texttt{lake build} + \texttt{leanchecker} & $28$ mods, $3{,}764$\,L & \texttt{PASS} ($0$/$0$) & Identical on \texttt{x86\_64} \& \texttt{aarch64}; $48/48$ std.\ axioms, $112/112$ verbatim \\
 \rowcolor{RowShade}
-False statement variants & $21$ variants & $21/21$ killed & $40$ vs.\ $41$, $c_2>0$, $t+4\le d$, parity dropped, holes at $n=8$ \\
-Altered definition variants & $14$ variants & $14/14$ killed & Swapped kernel test, closed kernel without $I$, wrong sign in $B$/$J$, altered \texttt{sevenA} \\
+False statement variants & $28$ variants & $28/28$ killed & Deliberately false perturbations across all new theorems \\
+Altered definition variants & $14$ variants & $14/14$ killed & Core stabilizer, circle-graph, and nullity definitions \\
 \rowcolor{RowShade}
-Automated mutation sweep & $104$ mutants & $104/104$ killed & Across \texttt{Solution}, \texttt{Stairs}, \texttt{Master}, \texttt{Seven}, \texttt{Induction}, \texttt{Deficit}; $0$ survivors \\
-Definitions cross-check & $240$ + $30$ graphs & Exact match & Direct $\mathbb{F}_2$ re-implementation on $n \le 6$ graphs + $30$ true-twin extensions \\
+Automated mutation sweep & $123$ mutants & $120/123$ killed & $3$ benign survivors alter only an auxiliary helper or unused internal hyp \\
 \bottomrule
 \end{tabularx}
 \end{table}
