@@ -4,6 +4,7 @@ type: software
 title: "Graph-state parity checks, circle graphs and closed adjacency"
 version: "2.0.0"
 date-released: "2026-12-18"
+doi: "10.5281/zenodo.25394269"
 license: Apache-2.0
 authors:
   - family-names: "Crick"
