@@ -1,5 +1,7 @@
 # A sharp 41/128 threshold for the vertex-nullity interlace polynomial
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25393743.svg)](https://doi.org/10.5281/zenodo.25393743) · **Zenodo (PDF + archive):** [10.5281/zenodo.25393743](https://zenodo.org/records/25393743) (Concept DOI: [10.5281/zenodo.25393742](https://doi.org/10.5281/zenodo.25393742)) · **Writeup:** [kevencrick.com/p/interlace-desert-lean4/](https://kevencrick.com/p/interlace-desert-lean4/)
+
 **Keven Crick** · [ORCID 0009-0005-1705-5205](https://orcid.org/0009-0005-1705-5205)
 Lean 4.37.0 · core library only (`Init`) · Apache-2.0 · version 1.0.0
 
