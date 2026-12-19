@@ -1,0 +1,37 @@
+{
+  "challenge_module": "StabilizerRigidity.Challenge",
+  "solution_module": "StabilizerRigidity.Solution",
+  "theorem_names": [
+    "StabilizerRigidity.border_bijection",
+    "StabilizerRigidity.border_pair",
+    "StabilizerRigidity.border_polynomial",
+    "StabilizerRigidity.delta_matroid_41_64",
+    "StabilizerRigidity.delta_sharp",
+    "StabilizerRigidity.delta_open_band",
+    "StabilizerRigidity.seven_maximum",
+    "StabilizerRigidity.one_step_four",
+    "StabilizerRigidity.split_above_fifteen",
+    "StabilizerRigidity.seven_deficit",
+    "StabilizerRigidity.second_cliff_c4",
+    "StabilizerRigidity.empty_face_cliff",
+    "StabilizerRigidity.witness_604",
+    "StabilizerRigidity.ternary_settings",
+    "StabilizerRigidity.graph_state_pauli",
+    "StabilizerRigidity.frame_rank",
+    "StabilizerRigidity.local_invariance",
+    "StabilizerRigidity.local_complementation",
+    "StabilizerRigidity.graph_normal_form",
+    "StabilizerRigidity.three_axis_law",
+    "StabilizerRigidity.signed_cancellation",
+    "StabilizerRigidity.check_multiplicity",
+    "StabilizerRigidity.ternary_ceiling",
+    "StabilizerRigidity.ceiling_sharp",
+    "StabilizerRigidity.three_check_cliff",
+    "StabilizerRigidity.ternary_reduction"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

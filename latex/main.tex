@@ -1,6 +1,6 @@
 \documentclass[10pt,letterpaper]{article}
 
-\usepackage[margin=0.78in,top=0.76in,bottom=0.78in,headheight=19pt]{geometry}
+\usepackage[margin=0.90in,top=0.88in,bottom=0.90in,headheight=19pt]{geometry}
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
 \usepackage{lmodern}
@@ -9,149 +9,745 @@
 \usepackage{booktabs}
 \usepackage{tabularx}
 \usepackage{colortbl}
-\usepackage{graphicx}
 \usepackage{xcolor}
 \usepackage{enumitem}
 \usepackage{caption}
 \usepackage{fancyhdr}
 \usepackage{titlesec}
 \usepackage[most]{tcolorbox}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc,decorations.pathreplacing,shapes.geometric}
 \usepackage{xurl}
 \usepackage[
   colorlinks=true,
   linkcolor=NavyAccent,
   citecolor=TealAccent,
   urlcolor=NavyAccent,
-  pdftitle={Graph-state parity checks, circle graphs and closed adjacency},
+  pdftitle={Parity Checks, Spectral Deserts, and Stabilizer Rigidity for Graph States and Binary Delta-Matroids},
   pdfauthor={Keven Crick},
-  pdfsubject={Graph States, Stabilizer Formalism, Pauli Measurements, Interlace Polynomial, Circle Graphs, Lean 4}
+  pdfsubject={Graph States, Stabilizer Formalism, Interlace Polynomial, Circle Graphs, Binary Delta-Matroids, Lean 4}
 ]{hyperref}
-\emergencystretch=2.4em
+\emergencystretch=2.6em
 
-% Cohesive colorblind-safe palette
+% Colorblind-safe cohesive palette
 \definecolor{NavyAccent}{HTML}{1B3B6F}
 \definecolor{TealAccent}{HTML}{0F766E}
+\definecolor{AmberAccent}{HTML}{B45309}
+\definecolor{CrimsonAccent}{HTML}{991B1B}
 \definecolor{SlateText}{HTML}{334155}
 \definecolor{TintBlue}{HTML}{F0F5FA}
+\definecolor{TintAmber}{HTML}{FEF7EC}
 \definecolor{RowShade}{HTML}{F8FAFC}
 
 % Section formatting
 \titleformat{\section}{\large\bfseries\color{NavyAccent}}{\thesection}{0.7em}{}
 \titleformat{\subsection}{\normalsize\bfseries\color{SlateText}}{\thesubsection}{0.6em}{}
-\titlespacing*{\section}{0pt}{8.5pt plus 2pt minus 1pt}{3pt plus 1pt}
-\titlespacing*{\subsection}{0pt}{6pt plus 1.5pt minus 1pt}{2.5pt plus 1pt}
+\titlespacing*{\section}{0pt}{12pt plus 3pt minus 2pt}{5pt plus 1pt}
+\titlespacing*{\subsection}{0pt}{9pt plus 2pt minus 1pt}{3.5pt plus 1pt}
 
 % Captions
-\captionsetup{font=small,labelfont={bf,color=NavyAccent},skip=4.5pt}
+\captionsetup{font=small,labelfont={bf,color=NavyAccent},skip=6pt}
 
 % Header & footer
 \pagestyle{fancy}
 \fancyhf{}
-\fancyhead[L]{\footnotesize\color{SlateText}\textit{Graph-State Parity Checks, Circle Graphs, and Closed Adjacency}}
-\fancyhead[R]{\footnotesize\color{SlateText}v2.0.0 --- December 2026}
+\fancyhead[L]{\footnotesize\color{SlateText}\textit{Parity Checks, Spectral Deserts, and Stabilizer Rigidity}}
+\fancyhead[R]{\footnotesize\color{SlateText}v3.0.0 (Internal RC) --- December 2026}
 \fancyfoot[C]{\footnotesize\thepage}
 \renewcommand{\headrulewidth}{0.4pt}
 \renewcommand{\headrule}{\hbox to\headwidth{\color{NavyAccent!35}\leaders\hrule height \headrulewidth\hfill}}
 
-% Theorem environments
+% Theorem environments (upright definition style for clean monospace identifiers)
 \theoremstyle{definition}
-\newtheorem{theorem}{Theorem}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
 \theoremstyle{remark}
 \newtheorem{remark}[theorem]{Remark}
 
-% Callout box
+% Callout boxes
 \newtcolorbox{scopebox}[1]{
   colback=TintBlue,
   colframe=NavyAccent!70,
   fonttitle=\bfseries\small,
   title={#1},
-  left=8pt,right=8pt,top=5pt,bottom=5pt,
+  left=9pt,right=9pt,top=6pt,bottom=6pt,
+  boxrule=0.6pt,arc=2pt
+}
+\newtcolorbox{epistemicbox}[1]{
+  colback=TintAmber,
+  colframe=AmberAccent!75,
+  fonttitle=\bfseries\small,
+  title={#1},
+  left=9pt,right=9pt,top=6pt,bottom=6pt,
   boxrule=0.6pt,arc=2pt
 }
 
+\newcommand{\Ftwo}{\mathbb{F}_2}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\nul}{\operatorname{null}}
+\newcommand{\ns}{\operatorname{ns}}
+\newcommand{\LeanTag}{\textsf{\scriptsize\color{NavyAccent}[Lean-Proved]}}
+\newcommand{\EnumTag}{\textsf{\scriptsize\color{AmberAccent}[External Finite Enum.]}}
+\newcommand{\WrittenTag}{\textsf{\scriptsize\color{TealAccent}[Written Step]}}
+
 \begin{document}
 
-% Title block
 \thispagestyle{plain}
 \begin{center}
-  {\Large\bfseries\color{NavyAccent} Graph-State Parity Checks, Circle Graphs,\\[3pt]
-  and Closed Adjacency}\\[9pt]
-  {\large\bfseries Keven Crick}\\[3pt]
-  {\small Independent Researcher \quad $\cdot$ \quad \texttt{kevencrick@icloud.com} \quad $\cdot$ \quad ORCID: \href{https://orcid.org/0009-0005-1705-5205}{\texttt{0009-0005-1705-5205}}}\\[4pt]
-  {\footnotesize Version \texttt{2.0.0} \quad $\cdot$ \quad December 18, 2026 \quad $\cdot$ \quad Concept DOI: \href{https://doi.org/10.5281/zenodo.25393742}{\texttt{10.5281/zenodo.25393742}} \quad $\cdot$ \quad License: Apache-2.0}
+  {\LARGE\bfseries\color{NavyAccent} Parity Checks, Spectral Deserts, and Stabilizer Rigidity\\[4pt]
+  for Graph States and Binary Delta-Matroids}\\[11pt]
+  {\large\bfseries Keven Crick}\\[4pt]
+  {\small Independent Researcher \quad $\cdot$ \quad \texttt{kevencrick@icloud.com} \quad $\cdot$ \quad ORCID: \href{https://orcid.org/0009-0005-1705-5205}{\texttt{0009-0005-1705-5205}}}\\[5pt]
+  {\footnotesize Version \texttt{3.0.0} (Unified Manuscript) \quad $\cdot$ \quad December 18, 2026 \quad $\cdot$ \quad Concept DOI: \href{https://doi.org/10.5281/zenodo.25393742}{\texttt{10.5281/zenodo.25393742}} \quad $\cdot$ \quad License: Apache-2.0}
 \end{center}
-\vspace{3pt}
+\vspace{6pt}
 
 \begin{abstract}
 \noindent
-Superseding version \texttt{1.0.0} (\href{https://doi.org/10.5281/zenodo.25393743}{\texttt{10.5281/zenodo.25393743}}, whose $18$ \texttt{InterlaceDesert} modules are preserved byte-identically), this paper presents an expanded pure-core \texttt{Lean~4.37.0} formalization (\texttt{Init} only, zero \texttt{Mathlib}, zero \texttt{sorry}, zero \texttt{native\_decide}; $28$ modules, $3{,}764$ lines, $283$ theorems, $48$ main declarations) of deterministic parity checks under local $X/Z$ Pauli measurements of the graph state of a simple graph $G$ on $n$ vertices. For the setting measuring $X$ on $S$ and $Z$ elsewhere, the signed deterministic parities correspond bijectively to the binary principal kernel $\ker_{\mathbb{F}_2} A[S]$, so the correlation-free settings are counted by $c_0 = q_N(G; 1)$ (in substance due to Riera and Parker). If some setting supports three independent checks, at most $41 \cdot 2^{n-7}$ settings are correlation-free, sharp at every $n \ge 7$; the counts strictly between $41 \cdot 2^{n-7}$ and $2^n/3$ are formally classified as the exact $\lfloor n/2 \rfloor - 2$ values $(2^n - 2^t)/3$ ($0 \le t \le n - 6$, $t \equiv n \pmod 2$). Circle graphs satisfy the strictly tighter ceiling $40 \cdot 2^{n-7} = \frac{5}{16} \cdot 2^n$ (sharpness computational at $n = 7$ only), and every $41/128$-attaining graph is non-circle. Further formal theorems give the general multiplicity bound $2^{\max(0, n - (2^k - 1))}$ and parity and modulo-$4$ rules for nonsingular principal submatrices of $A + I$ (excluding $2 \bmod 4$ at even order). All $48$ declarations pass \texttt{lake build} ($0$ warnings) and \texttt{leanchecker -{}-fresh} identically on \texttt{x86\_64} and \texttt{aarch64} using strictly standard axioms, with $28/28$ false-statement, $14/14$ false-definition, and $120/123$ automated mutation kills ($3$ benign internal-helper survivors, $0$ untriaged falsifying alarms).
+Consider an $n$-qubit graph state $|\Psi_G\rangle$ associated with a finite simple graph $G$ having binary adjacency matrix $A \in \Ftwo^{n \times n}$, and more generally an arbitrary pure $n$-qubit stabilizer state specified by a full-rank isotropic binary frame $x \mapsto (X x, Z x)$. Under a local Pauli measurement setting assigning $X$ to a subset $S \subseteq V(G)$ and $Z$ to its complement, the signed deterministic outcome parities correspond bijectively to the binary principal kernel $\ker_{\Ftwo} A[S]$; consequently, the number $c_0(G)$ of correlation-free $\{X, Z\}$ settings equals the evaluation $q_N(G; 1)$ of the vertex-nullity interlace polynomial $q_N(G; x) = \sum_{S \subseteq V} (x - 1)^{\dim \ker A[S]}$ (an identification in substance due to Riera and Parker). While Li and Yan (\texttt{arXiv:2612.28130v1}) recently determined the entire spectrum of $c_0(G)/2^n$ strictly above $1/3$, the structure of the spectrum \emph{below} $1/3$, the behaviour under circle-graph and higher-nullity restrictions, and the full $3^n$-setting $\{X, Y, Z\}$ stabilizer problem exhibit rigid algebraic thresholds governed by a single common mechanism: coordinate-slice face descent coupled with character orthogonality and finite kernel functionals.
+
+Unifying and expanding versions \texttt{1.0.0} (\nolinkurl{doi:10.5281/zenodo.25393743}) and \texttt{2.0.0} (\nolinkurl{doi:10.5281/zenodo.25394269}) under Concept DOI \nolinkurl{10.5281/zenodo.25393742}, this paper establishes and formalizes in pure-core \texttt{Lean~4.37.0} (\texttt{Init} only, zero \texttt{Mathlib}, zero \texttt{sorry}, zero \texttt{native\_decide}; six independent Lake packages plus an auxiliary $\mathbb{F}_3$ target shipped side by side, $120$ audited declarations) seven interlocking theorem groups:
+\begin{enumerate}[leftmargin=1.5em,itemsep=1.5pt,topsep=3pt]
+  \item \textbf{Sharp $41/128$ Spectral Desert and Open-Band Classification \LeanTag:} Whenever some $\{X, Z\}$ setting supports at least three independent parity checks ($\max_S \dim \ker A[S] \ge 3$), at most $41 \cdot 2^{n-7}$ settings are correlation-free; this ceiling is attained at every order $n \ge 7$. Strictly between $41 \cdot 2^{n-7}$ and $2^n/3$, the attainable counts are precisely the $\lfloor n/2 \rfloor - 2$ integers $(2^n - 2^t)/3$ with $0 \le t \le n - 6$ and $t \equiv n \pmod 2$. For $n \ge 9$, the three values $J_n - 2, J_n - 4, J_n - 6$ are excluded.
+  \item \textbf{Circle-Graph $5/16$ Separation, Formal All-Orders Sharpness ($\forall n \ge 7$), and Closed-Adjacency Modulo-$4$ Rules \LeanTag:} Every circle graph with a three-check setting satisfies $16\,c_0 \le 5 \cdot 2^n$ (strictly below $41/128$), while non-circle graphs attain $41/128$ at every order $n \ge 7$. Sharpness of $5/16$ is formally proved at \emph{every} order $n \ge 7$ (\nolinkurl{CircleSharp.circle_sharp_seven} and \nolinkurl{CircleSharp.circle_sharp_all}, a companion package depending on the unmodified \texttt{v2.0.0} package). For the closed adjacency $A + I$, the nonsingular principal-submatrix count is even iff $A$ is singular (classical), even at all odd orders, and never $2 \bmod 4$ at even orders.
+  \item \textbf{Binary Delta-Matroid / Looped Symmetric Matrix Lift \LeanTag:} Via an exact bordering bijection $A \leftrightarrow M = B + d d^\top$, every binary symmetric matrix $M \in \Ftwo^{m \times m}$ with a principal nullity $\ge 2$ satisfies $64\,c_0(M) \le 41 \cdot 2^m$ (sharp for all $m \ge 6$), with complete classification of the open band below $2^{m+1}/3$.
+  \item \textbf{Second Cliff at Four Independent Checks and Parametric Chain Reduction (\LeanTag{}; Exhaustive Census \& GPU Computations \EnumTag{}):} For any simple graph with a principal nullity $\ge 4$, the exact $7$-site maximum is $M_4(7) = 32$, and at every order the correlation-free density obeys $c_0(G)/2^n \le \frac{41}{128}(1 - 2^{-8}) = 10{,}455 / 32{,}768$ (while an explicit $11$-site witness attains $604/2048 = 151/512 = 9{,}664/32{,}768$). A verified companion package (\texttt{ChainCeiling}, depending on unmodified \texttt{StabilizerRigidity}) proves the parametric conditional reduction \texttt{chain\_ceiling} \LeanTag{}: $(M_4(11) \le 604) \implies T_4 \le 10{,}444/32{,}768$ (\nolinkurl{ceiling_from_eleven}) and $(M_4(12) \le 1{,}208) \implies T_4 \le 10{,}392/32{,}768$ (\nolinkurl{ceiling_from_twelve}). The unconditional formal Lean bracket remains $[9{,}664,\, 10{,}455]/32{,}768$ \LeanTag{}. Separately, $M_4(11) = 604$ by an exhaustive census of all $1{,}018{,}997{,}864$ graphs on $11$ vertices, outside Lean \EnumTag{} (discharging the upper hypothesis $M_4(11) \le 604$, while attainment of $604$ is kernel-checked separately); hence, conditional on that census, $T_4 \le 10{,}444/32{,}768$ via the kernel-checked implication \nolinkurl{ceiling_from_eleven} (removing Lemma-R dependence at order $11$ only). Exhaustive GPU terminal computations outside Lean \EnumTag{} independently find $\mathrm{Term}_4(11) = 604$ and $\mathrm{Term}_4(12) = 1{,}208$, with $T_4 \le 10{,}392/32{,}768$ remaining conditional on both the written unformalized terminal-reduction lemma (Lemma~R) and the $12$-vertex GPU computation.
+  \item \textbf{Full $3^n$ $\{X, Y, Z\}$ Stabilizer Frame Rigidity \LeanTag:} Every full-rank isotropic binary frame is transformed into graph normal form with local-complementation-invariant check histogram; for every $n \ge 4$, at most $44/81$ of all $3^n$ local Pauli settings are correlation-free (sharp on the $4$-vertex path $P_4$), tightening to $1{,}184/2{,}187$ whenever some setting supports three checks, with multiplicity at least $3^{\max(0, n + 1 - 2^k)}$ for threshold $k \ge 1$.
+  \item \textbf{Kernel-Checked Sub-$1/2$ Half-Law ($\forall n \ge 8$), Nine-Site Ceiling ($\forall n \ge 9$), Optimal Distance, and Equal-Enumerator Separation \LeanTag:} For every pure binary stabilizer frame on $n \ge 8$ qubits (modulo phases, with no hidden hypotheses), at most $3{,}256 / 6{,}561 < 1/2$ of all $3^n$ local Pauli settings are correlation-free (\texttt{half\_law}: $6561\,Q_0(F) \le 3256 \cdot 3^n$ and $2\,Q_0(F) < 3^n$, kernel-checked via $319$ extension cases and $58$ value rows across $475$ \texttt{decide +kernel} sites in \texttt{Table.lean}), sharp at $n = 8$ (\texttt{sharp}, with an independent exhaustive $2^{28}$ recount of $M_8 = 3{,}256$ outside Lean as cross-check). One order higher, the companion package \texttt{NineCeiling} ($7$ declarations, depending on unmodified \texttt{StabilizerHalfLaw}) proves by kernel-checked certificate rows ($1{,}792$ order-$9$ extensions; generator untrusted and not part of the proof) that for every $n \ge 9$, $19{,}683\,Q_0(F) \le 9{,}432 \cdot 3^n$ (\texttt{nine\_law}, i.e.\ $Q_0(F)/3^n \le 1{,}048/2{,}187 \approx 0.47920$, improving $3256/6561$ for $n \ge 9$), attained at $n = 9$ (\texttt{nine\_sharp}, \texttt{nineValue}; value $9{,}432$ credited to Riera--Petrides--Parker~\cite[Table~II]{RieraPetridesParker2005}), not lowerable to $9{,}431$ (\texttt{nine\_not\_lower}), alongside an independent re-derivation of $M_8 \le 3{,}256$ (\nolinkurl{graph_eight_again}). Every $8$-site frame has minimum Pauli weight $\le 4$ (\texttt{optimal\_distance}), and two explicit distance-$4$ $8$-qubit graph frames with identical weight enumerators $[1,0,0,0,26,64,72,64,29]$ attain $Q_0 = 3{,}248$ vs.\ $3{,}256$ (\texttt{pair}), answering the ``optimal distance implies optimal count'' direction negatively at $8$ sites. An external finite census \EnumTag{} gives the sharper exact maximum $M_{10} = 27{,}744$ ($27744/59049$).
+  \item \textbf{$\mathbb{F}_3$ $5 \times 5$ Principal-Determinant Contrast (\texttt{Extras/Ternary.lean}) \LeanTag:} Over $\mathbb{F}_3$, every $5 \times 5$ symmetric zero-diagonal $\{0, 1\}$ matrix other than $K_5$ has nonsingular principal-submatrix count $\le 17$, while $K_5$ attains $22$ (including the empty submatrix, \texttt{binary\_gap}); allowing weight-$2$ off-diagonal labels fills $18\text{--}21$ and also attains $25, 26$ (\texttt{signed\_examples}), and parameter-one weighted local complementation at vertex~$0$ maps an explicit $\{0, 1\}$ matrix of count~$3$ to one of count~$5$ (\nolinkurl{lc_changes_two_axes}, with no $\mathbb{F}_3$ three-axis invariance stated). This is a pure $\mathbb{F}_3$ matrix-count contrast with no qutrit-state claim.
+\end{enumerate}
 \end{abstract}
 
-\begin{scopebox}{Version \texttt{2.0.0} Lineage, Prior-Work Attribution, and Search Scope}
+\begin{epistemicbox}{Epistemic Boundary: Lean Kernel Proofs vs.\ External Finite Enumerations}
 \small
-\textbf{Relation to \texttt{v1.0.0}:} Version \texttt{2.0.0} supersedes \texttt{v1.0.0}~\cite{R13} under the same Concept DOI (\texttt{10.5281/zenodo.25393742}). All $18$ modules of \texttt{InterlaceDesert/} remain byte-identical, while \texttt{GraphStateRigidity/} adds $10$ modules and $48$ main declarations (promoting the $41/128$ hypothesis from $c_3 > 0$ to any principal nullity $\ge 3$ and formalizing the $\lfloor d/2 \rfloor - 2$ band count in \texttt{exact\_desert}). \\
-\textbf{Prior Work:} Identifying $q_N(G; 1)$ with flat spectra / correlation-free $X/Z$ settings is in substance due to Riera and Parker~\cite{R00} (see also Danielsen and Parker~\cite{R01}). The graph-state stabilizer framework follows Hein, Eisert, Briegel, and coauthors~\cite{R02,R03} and Van den Nest, Dehaene, and De Moor~\cite{R04}. Nullity-form interlace polynomials and isotropic systems are due to Aigner and van der Holst~\cite{R05}, Bouchet~\cite{R06,R07}, and Ellis-Monaghan and Sarmiento~\cite{R08,R09}; true-twin doubling is~\cite[Proposition~38]{R10}; the above-$1/3$ spectrum and rank gap are due to Li and Yan~\cite{R11}; the $-1$ evaluation is~\cite{R12}; $J_n - 2$ is~\cite{R14}; and \texttt{closed\_parity} follows from the classical principal-minor expansion of $\det(I + M)$. \\
-\textbf{Scope \& Search Scope:} The $41/128$ ceiling and sharpness in setting form, the $5/16$ circle ceiling and separation, the band classification, the multiplicity bound, and \texttt{closed\_even} are \textbf{not stated in \texttt{arXiv:2612.28130}, \texttt{arXiv:0804.2576}, or \texttt{doi:10.1007/11779360\_31}; priority unassessed}. No prior Lean~4 formalization of the correlation-free Pauli-setting count of graph states, its $41/128$ and $5/16$ ceilings, or the band classification was found in dated searches of GitHub and Palomar (December~18, 2026; other Lean graph-state developments address different questions); absence of a hit does not establish global priority.
+Throughout this paper, every mathematical claim carries an explicit epistemic tag:
+\begin{itemize}[leftmargin=1.4em,itemsep=1.5pt,topsep=2pt]
+  \item \LeanTag{} denotes theorems formally proved inside pure-core \texttt{Lean~4.37.0} (\texttt{Init} only, zero \texttt{Mathlib}, zero \texttt{sorry}, zero \texttt{native\_decide}, strictly standard axioms $\{\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}\}$).
+  \item \EnumTag{} denotes claims that depend on finite external computations outside Lean---specifically: (i)~the independent $2^{28}$ recount of $M_8 = 3{,}256$ cross-checking the kernel-checked theorem \texttt{sharp}; (ii)~the external desk check of the $n \le 6$ maxima ($1, 4, 9, 20$) and the two \texttt{pair} check histograms; (iii)~the census maxima for $n \in \{1,2,3,5,6,7\}$ and the sharper exact maximum $M_{10} = 27{,}744$ ($27744/59049$) in Table~\ref{tab:ternary-enum}; (iv)~the exhaustive census of all $1{,}018{,}997{,}864$ graphs on $11$ vertices yielding $M_4(11) = 604$ (hence, conditional on that census, $T_4 \le 10{,}444/32{,}768$ via the kernel-checked implication \nolinkurl{ceiling_from_eleven}, removing Lemma-R dependence at order $11$ only), together with the exhaustive GPU terminal computations $\mathrm{Term}_4(11) = 604$ ($692{,}060{,}160$ labelled $11$-vertex normal terminals) and $\mathrm{Term}_4(12) = 1{,}208$ ($44{,}291{,}850{,}240$ labelled $12$-vertex terminals, giving $T_4 \le 10{,}392/32{,}768$ conditionally on the written unformalized terminal-reduction lemma, Lemma~R) in Remark~\ref{rem:gpu-term4}; and (v)~the $79$ concrete-state benchmarks (\S\ref{subsec:bench-concrete}) and $2{,}800$ seeded random stabilizer-state samples (\S\ref{subsec:bench-random}, empirical, outside Lean, sampled (seeded)) of \S\ref{sec:benchmarks} (whereas $M_4 = 44$, $M_8 = 3{,}256$, $M_9 = 9{,}432$, $5/16$ circle-graph sharpness at every order $n \ge 7$, the formal bracket $[9{,}664,\, 10{,}455]/32{,}768$, and the uniform bounds $6561\,Q_0(F) \le 3256 \cdot 3^n$ for all $n \ge 8$ and $19{,}683\,Q_0(F) \le 9{,}432 \cdot 3^n$ for all $n \ge 9$ are \LeanTag{}).
+  \item \WrittenTag{} denotes elementary prose consequences connecting formal statements (for example, that single-vertex toggling changes principal nullity by at most $1$, so $c_3 > 0 \iff \max_S d(S) \ge 3$).
+\end{itemize}
+\end{epistemicbox}
+
+\tableofcontents
+\vspace{4pt}
+
+%======================================================================
+\section{Introduction and Motivation}
+\label{sec:intro}
+%======================================================================
+
+Two lines of research---one in structural graph theory and one in quantum information theory---converge on the same integer invariant of a binary symmetric matrix.
+
+In combinatorics, Arratia, Bollob\'as, and Sorkin~\cite{ABS2004jctb,ABS2004comb} introduced the vertex-nullity interlace polynomial $q_N(G; x)$ of a finite simple graph $G = (V, E)$ via local pivoting, and established its closed-form expansion over principal submatrices of the binary adjacency matrix $A \in \Ftwo^{n \times n}$:
+\begin{equation}
+  q_N(G; 1 + t) \;=\; \sum_{S \subseteq V} t^{\dim \ker_{\Ftwo} A[S]} \;=\; \sum_{j = 0}^{n} c_j(G)\, t^j,
+  \label{eq:qN-def}
+\end{equation}
+where $c_j(G)$ counts vertex subsets $S \subseteq V$ whose principal submatrix $A[S]$ has nullity $j$ over $\Ftwo$ (with the empty submatrix counted as nonsingular, contributing to $c_0(G) = q_N(G; 1)$). Aigner and van der Holst~\cite{AignerVanDerHolst2004} developed the linear-algebraic nullity formulation and connected it to Bouchet's theory of isotropic systems~\cite{Bouchet1987,Bouchet1988} (see also Ellis-Monaghan and Sarmiento~\cite{EMS2006iso,EMS2007dh} and Brijder and Hoogeboom~\cite{BrijderHoogeboom2009,BrijderHoogeboom2010,BrijderHoogeboom2011laa} and Traldi~\cite{Traldi2011ejc}). Arratia, Bollob\'as, and Sorkin proved that the two largest values of the normalized evaluation $p(G) = 2^{-n} c_0(G)$ are $1/2$ and $3/8$, and conjectured a stabilizing sequence of top values above $1/3$. Recently, Li and Yan~\cite{LiYan2026} resolved this conjecture completely, proving that the values of $p(G)$ strictly above $1/3$ are precisely $(1 + 2^{-(2k-1)})/3$ for odd rank $r_{\mathrm{LY}} = \rk_{\Ftwo}(I + A) = 2k - 1$, attained from $n = 2k - 1$, while establishing the rank-dependent bound $c_0(G) \le 2^{n - r_{\mathrm{LY}}} J_{r_{\mathrm{LY}}}$ with equality iff $\max_S \nul A[S] \le 2$.
+
+In quantum information, Hein, Eisert, and Briegel~\cite{HeinEisertBriegel2003,HeinEtAl2006} and Van den Nest, Dehaene, and De Moor~\cite{VanDenNest2003} showed that every pure $n$-qubit stabilizer state is locally Clifford-equivalent to a graph state $|\Psi_G\rangle = 2^{-n/2} \sum_{b \in \Ftwo^n} (-1)^{e_G(b)} |b\rangle$, where $e_G(b)$ is the parity of edges induced by the support of $b$. Measuring qubit $i$ in the Pauli-$X$ basis for $i \in S$ and in the Pauli-$Z$ basis for $i \notin S$ produces a deterministic parity constraint $\prod_{i \in u} m_i = \pm 1$ on measurement outcomes $m \in \{\pm 1\}^n$ precisely when the indicator vector $u$ belongs to $\ker_{\Ftwo} A[S]$ (extended by zero off $S$). Riera and Parker~\cite{RieraParker2006PartI,RieraParker2006} (see also Riera, Petrides, and Parker~\cite{RieraPetridesParker2005} and Danielsen and Parker~\cite{DanielsenParker2008}) observed that the evaluation $q_N(G; 1) = c_0(G)$ therefore counts the \emph{correlation-free} $\{X, Z\}$ measurement settings (equivalently, flat spectra under local $\{I, H\}^n$ transforms), while the three-axis evaluation $Q_0(G)$ counts correlation-free settings across all $3^n$ local $\{X, Y, Z\}^n$ Pauli measurement bases.
+
+\subsection*{What Happens Below $1/3$---and Across All $3^n$ Pauli Axes?}
+
+Li and Yan's Theorem~4~\cite{LiYan2026} leaves a striking dichotomy right below the accumulation point $1/3$:
+\begin{itemize}[leftmargin=1.6em,itemsep=2pt,topsep=3pt]
+  \item If a graph has \emph{no} $\{X, Z\}$ setting supporting three independent parity checks ($\max_S \nul A[S] \le 2$), then $c_0(G)$ is locked rigidly to the discrete Jacobsthal-type formula $B(n, r) = (2^n - (-1)^n (-2)^r)/3$, where $r = \dim \ker_{\Ftwo}(I + A)$.
+  \item The moment \emph{even a single} $\{X, Z\}$ setting supports three independent parity checks ($\max_S \nul A[S] \ge 3$), does $c_0(G)/2^n$ drop continuously below $1/3$, or is there a sharp, order-independent \emph{spectral desert} separating the low-nullity band from all high-nullity graphs?
+\end{itemize}
+
+This paper shows that a sharp spectral desert indeed exists---at exact density \textbf{$41/128 = 0.3203125$} for general graphs, tightening to \textbf{$5/16 = 40/128 = 0.3125$} for circle graphs, lifting to \textbf{$41/64$} for binary symmetric matrices (binary delta-matroids), dropping further to a second cliff $\le \mathbf{10{,}455 / 32{,}768 \approx 0.319061}$ at four independent checks, and extending to an unconditional sharp \textbf{$44/81$} ceiling (and \textbf{$1{,}184/2{,}187$} at three checks) across all $3^n$ $\{X, Y, Z\}$ local Pauli settings of arbitrary full-rank stabilizer frames.
+
+\begin{scopebox}{Lineage Under Concept DOI \texttt{10.5281/zenodo.25393742} and Explicit Prior-Work Credit}
+\small
+\textbf{Version Lineage \& Packaging:} Version \texttt{3.0.0} unifies \texttt{v1.0.0}~\cite{Crick2026desertv1} (\texttt{InterlaceDesert}, $18$ modules, $19$ theorems, preserved byte-identically), \texttt{v2.0.0}~\cite{Crick2026gsrv2} (\texttt{GraphStateRigidity}, $10$ modules, $48$ declarations), the canonical standalone \texttt{StabilizerRigidity} package ($26$ declarations), the \texttt{StabilizerHalfLaw} package ($9$ main declarations plus its independently verified auxiliary target \texttt{Extras/Ternary.lean}, $3$ $\mathbb{F}_3$ matrix-count declarations with no qutrit-state claim), the \texttt{CircleSharp} companion package ($2$ declarations, depending on the unmodified \texttt{v2.0.0} package), the \texttt{ChainCeiling} companion package ($6$ declarations, depending on the unmodified \texttt{StabilizerRigidity} package), and the \texttt{NineCeiling} companion package ($7$ declarations, depending on the unmodified \texttt{StabilizerHalfLaw} package) into one archive containing \textbf{six independent Lake packages plus the \texttt{Extras} target shipped side by side, each independently built and kernel-verified} ($120$ total audited declarations, never merged into a single Lean environment). The author's earlier record~\cite{Crick2026spectrum} (\texttt{doi:10.5281/zenodo.25390478}) is a separate Lean formalization of~\cite{LiYan2026} proving $J_n - 2$ is missing for $n \ge 8$ (zero code shared). \\
+\textbf{Prior-Work Attribution:} Above-$1/3$ spectrum, rank-dependent gap, and equality case are due to Li and Yan~\cite{LiYan2026} (Theorems~2 and~4, Corollary~12; parity criterion from Lemma~6 and Proposition~7); true-twin doubling is Arratia--Bollob\'as--Sorkin~\cite[Proposition~38]{ABS2004jctb} (see also~\cite[Corollary~4.14]{EMS2007dh}); $q_N(G; -1) = (-1)^n (-2)^r$ is Balister--Bollob\'as--Cutler--Pebody~\cite{BBCP2002}; $q_N(G; 1)$ as flat spectra / correlation-free settings is Riera--Parker~\cite{RieraParker2006} and Danielsen--Parker~\cite{DanielsenParker2008}; the modified-diagonal full-rank reduction is Riera--Parker Part~I~\cite{RieraParker2006PartI}; $4$--$9$-qubit $3^n$ maxima were enumerated in Riera--Petrides--Parker~\cite[Table~II]{RieraPetridesParker2005} and~\cite{DanielsenParker2008}; optimal distance $4$ for $8$-qubit self-dual stabilizer codes follows Calderbank--Rains--Shor--Sloane~\cite{CRSS1998} and~\cite[Table~II]{RieraPetridesParker2005}; the one-vertex bordering lift $q(G^+; y) = y\,q(G; y)$ appears in Deng--Yan~\cite{DengYan2026} (attributed to Ding--Kim~\cite{DingKim2027}); graph-state stabilizers and LC rules follow~\cite{HeinEisertBriegel2003,HeinEtAl2006,VanDenNest2003}; isotropic systems, symmetric matroids, and delta-matroid interlace polynomials follow~\cite{AignerVanDerHolst2004,Bouchet1987,Bouchet1987mp,Bouchet1988,BrijderHoogeboom2009,BrijderHoogeboom2010,EMS2006iso}; and \texttt{closed\_parity} is classical via $\det(I + M)$. \\
+\textbf{Priority and Search Scope:} The $41/128$ ceiling and sharpness, open-band classification, $5/16$ circle-graph ceiling and non-circle separation, $41/64$ binary delta-matroid ceiling and band (for Bouchet's $D(M)$ with the empty twist; a short consequence of $41/128$ and the one-vertex lift~\cite{DengYan2026}), the $10{,}455/32{,}768$ (\texttt{empty\_face\_cliff}) and $10{,}487/32{,}768$ (\texttt{second\_cliff\_c4}) bounds together with $M_4(7)=32$ (\texttt{seven\_maximum}) and the $604$ witness (\texttt{witness\_604}), the $1{,}184/2{,}187$ three-check bound (\texttt{three\_check\_cliff}), multiplicity bounds, the equal-enumerator distance-$4$ pair ($Q_0 = 3{,}248$ vs.\ $3{,}256$, \texttt{pair}), computer-assisted $M_{10} = 27{,}744$, and \texttt{closed\_even} are \textbf{not stated in \texttt{arXiv:cs/0502050}, \texttt{arXiv:cs/0502049}, \texttt{arXiv:0804.2576}, \texttt{arXiv:cs/0504102}, \texttt{arXiv:quant-ph/0503236}, \texttt{arXiv:2611.05961}, \texttt{arXiv:2612.28130}, or \texttt{doi:10.1007/11779360\_31}; priority is unassessed}. The $3^n$ graph cases of $44/81$, \texttt{ternary\_reduction}, and the $3256/6561 < 1/2$ half-law (\texttt{half\_law}) follow for graphs from the Aigner--van der Holst recursion~\cite{AignerVanDerHolst2004,DanielsenParker2008} combined with~\cite[Table~II]{RieraPetridesParker2005} and are formalized here in kernel-checked pure-core Lean~4 for all binary stabilizer frames. For the \texttt{v1.0.0}/\texttt{v2.0.0} $\{X, Z\}$ desert and circle-graph theorems, no prior Lean~4 formalization was found in dated searches of GitHub and Palomar (December~18, 2026); for the \texttt{v3.0.0} stabilizer-rigidity and half-law results above, a search of arXiv, Crossref, GitHub, and the Palomar registry on December~18, 2026 (20:02--20:04~UTC) found no prior statement or Lean formalization (other Lean graph-state developments address different questions). Absence of a hit does not establish global priority, which has not been assessed.
 \end{scopebox}
 
-\section{Main Formalized Theorems (\texorpdfstring{\texttt{GraphStateRigidity/Solution.lean}}{GraphStateRigidity/Solution.lean})}
-\label{sec:results}
+%======================================================================
+\section{Notation, Algebraic Preliminaries, and Worked Examples}
+\label{sec:prelim}
+%======================================================================
 
-Write $d(S) = \dim \ker_{\mathbb{F}_2} A[S]$, $c_j = |\{S : d(S) = j\}|$, $q_N(G; x) = \sum_S (x - 1)^{d(S)}$, $r = \dim \ker_{\mathbb{F}_2}(I + A)$, and $B(n, r) = (2^n - (-1)^n (-2)^r)/3$. The graph state of $G$ has computational-basis amplitudes $(-1)^{e(b)}$ up to normalization, where $e(b)$ is the parity of edges induced by $b$.
+\subsection{Graphs, Principal Nullities, and Fundamental Identities}
 
-\begin{theorem}[Pauli Parity Checks, \texttt{check\_count}, \texttt{deterministic\_iff}, \texttt{independent\_iff}, \texttt{free\_eq}]
+Let $G = (V, A)$ be a finite simple graph on $n = |V| \ge 1$ vertices with symmetric, zero-diagonal binary adjacency matrix $A \in \Ftwo^{n \times n}$. In \texttt{InterlaceDesert/Defs.lean}, $G$ is represented by a duplicate-free list $V : \mathrm{List}\,\mathbb{N}$ together with an $\Ftwo$-linear map $A$ whose quadratic form $x^\top A x$ vanishes on vectors supported on $V$ (which is equivalent to symmetry and zero diagonal on $V$, with ambient entries outside $V$ never read).
+
+For any subset $S \subseteq V$, define:
+\begin{align*}
+  \ker_G(S) &\;=\; \{ x \in \Ftwo^V : \operatorname{supp}(x) \subseteq S \text{ and } (A x)_i = 0 \text{ for all } i \in S \}, \\
+  d(S) &\;=\; \dim_{\Ftwo} \ker_G(S) \;=\; \nul_{\Ftwo} A[S], \\
+  c_j(G) &\;=\; |\{ S \subseteq V : d(S) = j \}|, \qquad q_N(G; x) \;=\; \sum_{j = 0}^n c_j(G)\,(x - 1)^j.
+\end{align*}
+Let $\operatorname{rad}(G) = \ker_{\Ftwo}(I + A)$ denote the closed-adjacency kernel and set $r(G) = \dim_{\Ftwo} \operatorname{rad}(G)$. Notice that the rank parameter of Li and Yan~\cite{LiYan2026} is $\rk_{\Ftwo}(I + A) = n - r(G)$. Define the Jacobsthal-type baseline and Jacobsthal numbers by
+\begin{equation}
+  B(n, r) \;=\; \frac{2^n - (-1)^n (-2)^r}{3}, \qquad J_n \;=\; B(n, 0) \;=\; \frac{2^n - (-1)^n}{3}.
+  \label{eq:B-def}
+\end{equation}
+We write $\texttt{High } G\ k$ for the predicate $\exists S \subseteq V,\; d(S) \ge k$.
+
+\begin{proposition}[Foundational Structural Identities \LeanTag{}]
+\label{prop:identities}
+In \texttt{InterlaceDesert/Solution.lean}, for every finite simple graph $G$ on $n$ vertices:
+\begin{enumerate}[leftmargin=1.6em,itemsep=2pt,topsep=3pt]
+  \item \textbf{Power-of-Two Kernel Sizes (\texttt{nullity\_counts}):} $|\ker_G(S)| = 2^{d(S)}$ and $|\operatorname{rad}(G)| = 2^{r(G)}$.
+  \item \textbf{BBCP Evaluation at $-1$ (\texttt{signed\_evaluation}~\cite{BBCP2002}):} $q_N(G; -1) = \sum_{j \ge 0} (-2)^j c_j(G) = (-1)^n (-2)^{r(G)}$.
+  \item \textbf{Parity Balance (\texttt{parity\_balance}):} $\sum_{j \text{ even}} c_j(G) = \sum_{j \text{ odd}} c_j(G) = 2^{n-1}$ for all $n \ge 1$ (equivalently $q_N(G; 0) = 0$).
+  \item \textbf{Master Penalty Identity (\texttt{master\_identity}):} Eliminating $c_1$ and $c_2$ between $\sum c_j = 2^n$, $\sum (-1)^j c_j = 0$, and $\sum (-2)^j c_j = (-1)^n (-2)^r$ yields
+  \begin{equation}
+    c_0(G) \;=\; B(n, r) \;-\; \sum_{j \ge 3} \alpha_j\, c_j(G), \qquad \alpha_j \;=\; \frac{1 + 3(-1)^j - (-2)^j}{3}
+    \label{eq:master}
+  \end{equation}
+  so that $\alpha_3 = 2$, $\alpha_4 = -4$, $\alpha_5 = 10$, $\alpha_6 = -20$, $\dots$ (in the Lean development, the exact positive/signed integer penalty weights $\alpha_j$ are encoded without division).
+  \item \textbf{Parity Criterion (\texttt{parity\_nullity}, corollary of~\cite[Lemma~6, Prop.~7]{LiYan2026}):} $c_0(G) \equiv J_n \pmod 2 \iff r(G) = 0$.
+  \item \textbf{True-Twin Doubling (\texttt{true\_twin\_double}~\cite[Prop.~38]{ABS2004jctb}):} Adjoining a true twin $v'$ to any vertex $v$ (adjacent to $v$ and to $N_G(v)$) doubles every histogram entry: $c_j(G') = 2\,c_j(G)$ for all $j \ge 0$, hence $q_N(G'; x) = 2\,q_N(G; x)$ and $c_0(G') / 2^{n+1} = c_0(G) / 2^n$.
+\end{enumerate}
+\end{proposition}
+
+\subsection{Worked Example: The Extremal \texorpdfstring{$7$}{7}-Vertex Seed \texorpdfstring{\texttt{sevenA}}{sevenA}}
+
+\begin{example}[The Order-$7$ Extremal Seed \texttt{sevenA} \LeanTag{}]
+\label{ex:sevenA}
+Let \texttt{sevenA} be the $7$-vertex graph obtained from $K_7$ on $\{0, 1, 2, 3, 4, 5, 6\}$ by deleting the six edges $\{03, 04, 16, 23, 26, 46\}$ (Figure~\ref{fig:sevenA}). Verified in the Lean kernel by five \texttt{decide +kernel} checks (\texttt{seven\_vertex}), it satisfies $c_0 = 41$, $c_3 = 1$, and $c_j = 0$ for $j \ge 4$; from \texttt{parity\_nullity} ($41$ and $J_7 = 43$ both odd) and \texttt{parity\_balance} plus the $2^7 = 128$ total \WrittenTag{}, it follows that $r = 0$ ($B(7,0) = J_7 = 43$) and the full histogram is
+\[
+  (c_0, c_1, c_2, c_3, c_4, \dots) \;=\; (41,\, 63,\, 23,\, 1,\, 0, \dots).
+\]
+Notice how the Master Identity~\eqref{eq:master} matches with zero slack: $c_0 = J_7 - 2 c_3 = 43 - 2(1) = 41$, giving density $41/128$. Iterated true-twin doubling (\texttt{true\_twin\_double}) from \texttt{sevenA} immediately constructs, at every order $d \ge 7$, a graph with $c_0 = 41 \cdot 2^{d-7}$, $c_3 = 2^{d-7}$, and $c_j = 0$ for all $j \ge 4$ (\texttt{sharp\_41\_128}).
+\end{example}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=0.95, every node/.style={font=\small}]
+  % Left panel: Complement graph of sevenA (6 non-edges)
+  \begin{scope}[xshift=-3.6cm]
+    \node[font=\bfseries\small, color=NavyAccent] at (0, 2.35) {(a) Complement $\overline{\texttt{sevenA}}$ (6 missing edges)};
+    \foreach \i/\ang in {0/90, 1/38.57, 2/-12.86, 3/-64.29, 4/-115.71, 5/-167.14, 6/141.43} {
+      \node[circle, draw=NavyAccent, fill=TintBlue, thick, inner sep=2.2pt, minimum size=18pt] (v\i) at (\ang:1.65cm) {\textbf{\i}};
+    }
+    % Non-edges of sevenA: 03, 04, 16, 23, 26, 46
+    \draw[CrimsonAccent, very thick, dashed] (v0) -- (v3);
+    \draw[CrimsonAccent, very thick, dashed] (v0) -- (v4);
+    \draw[CrimsonAccent, very thick, dashed] (v1) -- (v6);
+    \draw[CrimsonAccent, very thick, dashed] (v2) -- (v3);
+    \draw[CrimsonAccent, very thick, dashed] (v2) -- (v6);
+    \draw[CrimsonAccent, very thick, dashed] (v4) -- (v6);
+    \node[font=\scriptsize, color=SlateText, align=center] at (0, -2.25) {Histogram $(c_0, c_1, c_2, c_3) = (41, 63, 23, 1)$\\$r = 0$, $J_7 = 43$, $c_0 = 43 - 2(1) = 41$};
+  \end{scope}
+
+  % Right panel: True-twin doubling tower
+  \begin{scope}[xshift=3.4cm]
+    \node[font=\bfseries\small, color=NavyAccent] at (0, 2.35) {(b) True-Twin Doubling Tower ($d \ge 7$)};
+    \node[rectangle, draw=NavyAccent, fill=TintBlue, rounded corners=2pt, thick, minimum width=3.9cm, minimum height=0.72cm, align=center] (b7) at (0, 1.35) {\textbf{Order $d=7$:} \texttt{sevenA}\\ \scriptsize $c_0 = 41,\; c_3 = 1,\; p = 41/128$};
+    \node[rectangle, draw=TealAccent, fill=RowShade, rounded corners=2pt, thick, minimum width=3.9cm, minimum height=0.72cm, align=center] (b8) at (0, 0.0) {\textbf{Order $d=8$:} twin of $v$\\ \scriptsize $c_0 = 82,\; c_3 = 2,\; p = 41/128$};
+    \node[rectangle, draw=TealAccent, fill=RowShade, rounded corners=2pt, thick, minimum width=3.9cm, minimum height=0.72cm, align=center] (bd) at (0, -1.45) {\textbf{Order $d \ge 7$:} $(d-7)$ twins\\ \scriptsize $c_0 = 41 \cdot 2^{d-7},\; c_3 = 2^{d-7},\; c_{\ge 4} = 0$};
+    \draw[-{Stealth[length=6pt]}, thick, NavyAccent] (b7) -- node[right, font=\scriptsize, color=SlateText] {\texttt{true\_twin\_double}} (b8);
+    \draw[-{Stealth[length=6pt]}, thick, NavyAccent, dashed] (b8) -- node[right, font=\scriptsize, color=SlateText] {induction on $d$} (bd);
+    \node[font=\scriptsize, color=SlateText, align=center] at (0, -2.25) {Non-circle at every $d \ge 7$ (\texttt{sharp\_non\_circle})};
+  \end{scope}
+\end{tikzpicture}
+\caption{\LeanTag{} (a)~Complement of the $7$-vertex extremal seed \texttt{sevenA} ($K_7$ minus the six dashed edges $03, 04, 16, 23, 26, 46$), whose principal-nullity histogram $(41, 63, 23, 1)$ attains $41/128$ (\texttt{seven\_vertex}). (b)~Iterated true-twin doubling (\texttt{true\_twin\_double}) lifts \texttt{sevenA} to every order $d \ge 7$ while preserving $c_0/2^d = 41/128$ and remaining outside the circle-graph class (\texttt{sharp\_41\_128}, \texttt{sharp\_non\_circle}).}
+\label{fig:sevenA}
+\end{figure}
+
+%======================================================================
+\section{Graph-State Parity Checks, Stabilizer Frames, and Local Complementation}
+\label{sec:quantum}
+%======================================================================
+
+\subsection{Deterministic \texorpdfstring{$\{X, Z\}$}{\{X, Z\}} Parity Checks on Graph States}
+
+For a simple graph $G$ on $n$ vertices, the computational-basis amplitudes of its graph state are $(-1)^{e_G(b)}$ up to the global factor $2^{-n/2}$, where $e_G(b) = \sum_{\{i,j\} \in E} b_i b_j \bmod 2$ (\texttt{GraphStateRigidity/Quantum.lean}). Consider a local Pauli measurement setting $S \subseteq V$ that measures Pauli $X$ on every vertex $i \in S$ and Pauli $Z$ on every vertex $i \notin S$. A \emph{deterministic parity check} is a signed Pauli product supported on the chosen local axes whose expectation value on $|\Psi_G\rangle$ is identically $+1$ or $-1$.
+
+\begin{theorem}[Pauli Parity Check Bijection and Correlation-Free Count \LeanTag{}]
 \label{thm:pauli}
-In the local measurement setting applying $X$ on $S$ and $Z$ elsewhere, the signed deterministic parities correspond bijectively to $\ker_{\mathbb{F}_2} A[S]$ (yielding $2^{d(S)}$ signed checks). A setting supports $k$ independent checks iff $k \le d(S)$, and the number of correlation-free settings is exactly $c_0 = q_N(G; 1)$~\cite{R00,R01}.
-\end{theorem}
-
-\begin{theorem}[Multiplicity, Sharp $41/128$ Ceiling, and Formal Band Count]
-\label{thm:desert}
-\mbox{}
-\begin{enumerate}[leftmargin=1.6em,itemsep=1pt,topsep=1.5pt]
-  \item \textbf{Multiplicity \& $41/128$ Ceiling} (\texttt{multiplicity}, \texttt{ceiling}, \texttt{sharp}): If some setting supports $k$ independent checks, at least $2^{\max(0, n - (2^k - 1))}$ settings do. If some setting supports $3$ independent checks, at most $41 \cdot 2^n / 128$ settings are correlation-free; for every $d \ge 7$, some $d$-vertex graph attains $41 \cdot 2^{d-7}$.
-  \item \textbf{Formal Band Count} (\texttt{exact\_desert}, \texttt{candidate\_formula}): For every $d \ge 7$, the attainable correlation-free counts strictly between $41 \cdot 2^{d-7}$ and $2^d / 3$ are precisely the $\lfloor d/2 \rfloor - 2$ distinct integers $(2^d - 2^t)/3$ with $0 \le t \le d - 6$ and $t \equiv d \pmod 2$.
+In \nolinkurl{GraphStateRigidity/Solution.lean} (\texttt{check\_count}, \nolinkurl{deterministic_iff}, \nolinkurl{independent_iff}, \nolinkurl{correlation_free}, \texttt{free\_iff}, \texttt{free\_eq}):
+\begin{enumerate}[leftmargin=1.6em,itemsep=2pt,topsep=3pt]
+  \item For each setting $S \subseteq V$, the signed deterministic outcome parities are in exact bijection with $\ker_G(S)$; in particular, setting $S$ admits exactly $2^{d(S)}$ signed deterministic parity checks.
+  \item Setting $S$ supports $k$ linearly independent deterministic parity checks if and only if $k \le d(S)$.
+  \item A setting $S$ is \emph{correlation-free} (supports only the trivial parity check) iff $d(S) = 0$; hence the total number of correlation-free $\{X, Z\}$ settings equals $c_0(G) = q_N(G; 1)$.
 \end{enumerate}
 \end{theorem}
 
-\begin{theorem}[Circle-Graph $5/16$ Ceiling and Separation, \texttt{circle\_separation}, \texttt{circle\_state}, \texttt{sharp\_non\_circle}]
-\label{thm:circle}
-Let $G$ be a circle graph (the interlace graph of a double-occurrence word). If some setting supports $3$ independent checks, then $16\,c_0 \le 5 \cdot 2^n$ (i.e., at most $40 \cdot 2^{n-7}$ correlation-free settings). Moreover, for every $d \ge 7$ there exists a non-circle graph of order $d$ attaining $41 \cdot 2^{d-7}$.
+\begin{proof}[Proof architecture]
+A stabilizer generator $K_v = X_v \prod_{u \sim v} Z_u$ multiplies into a product $\prod_{v \in w} K_v$ whose $X$-support is $w$ and whose $Z$-support is $A w$ (up to phases tracking $Y$ overlaps). This product is compatible with the local setting $(X\text{ on }S,\, Z\text{ on }S^c)$ precisely when $\operatorname{supp}(w) \subseteq S$ (no $X$ outside $S$) and $(A w)_i = 0$ for all $i \in S$ (no $Z$ or $Y$ inside $S$), which is literally the defining condition $w \in \ker_G(S)$. Independence of parity checks over $\Ftwo$ therefore coincides with linear independence in $\ker_G(S)$, and the count of $d(S) = 0$ settings is $c_0(G)$ (consistent with the flat-spectrum interpretation of Riera and Parker~\cite{RieraParker2006} and Danielsen and Parker~\cite{DanielsenParker2008}).
+\end{proof}
+
+\subsection{Full-Rank Stabilizer Frames, Graph Normal Form, and LC Invariance}
+
+To extend from $\{X, Z\}$ measurements on graph states to all $3^n$ local $\{X, Y, Z\}^n$ Pauli measurements on arbitrary pure $n$-qubit stabilizer states, \texttt{StabilizerRigidity} defines a \emph{full binary stabilizer frame} on $n$ sites as an injective $\Ftwo$-linear map $x \mapsto (X x, Z x) \in \Ftwo^n \times \Ftwo^n$ whose image is isotropic under the binary symplectic form $X^\top Z + Z^\top X = 0$. Signs of stabilizer generators shift the deterministic outcomes between $+1$ and $-1$ without changing the dimension $h(b)$ of independent checks at a ternary setting $b \in \{X, Y, Z\}^n$. At site $i$ with generator Pauli label $(u_i, v_i)$, compatibility with local axis $X, Y, Z$ imposes the linear constraint $v_i = 0$, $u_i + v_i = 0$, or $u_i = 0$, respectively.
+
+\begin{theorem}[Graph Normal Form and Local-Complementation Invariance \LeanTag{}]
+\label{thm:normal-form}
+In \texttt{StabilizerRigidity} (\texttt{Local.lean}, \texttt{Chart.lean}, \texttt{Reduce.lean}):
+\begin{enumerate}[leftmargin=1.6em,itemsep=2pt,topsep=3pt]
+  \item Every full binary stabilizer frame on $n$ sites is equivalent, via site-wise local axis permutations and invertible generator basis changes, to the graph-state frame $(I, A)$ of a simple graph $G$ on $n$ sites (matching the classical result of Van den Nest, Dehaene, and De Moor~\cite{VanDenNest2003} in pure binary frame form; general complex measurement dynamics are not formalized).
+  \item Local complementation on a graph vertex induces an exact permutation of $\{X, Y, Z\}^n$ preserving the check-dimension histogram $h(b)$ identically.
+\end{enumerate}
 \end{theorem}
-\begin{remark}
-Sharpness of $5/16$ is \textbf{computational at $n = 7$ only}: the $7$-chord diagram $(0,3)$, $(1,5)$, $(2,9)$, $(4,11)$, $(6,10)$, $(7,12)$, $(8,13)$ has histogram $(40, 62, 24, 2)$. No circle-graph sharpness theorem is included among the formal Lean statements.
+
+%======================================================================
+\section{The Sharp \texorpdfstring{$41/128$}{41/128} Spectral Desert and Exact Open-Band Classification}
+\label{sec:desert}
+%======================================================================
+
+\subsection{Kernel Functionals, Face Splitting, and Multiplicity}
+
+The engine driving all thresholds in this paper is the interaction between a high-nullity subset $S$ ($d(S) = k$) and single-vertex toggles $S \mapsto S \triangle \{v\}$. Fix a subset $S$ with $K = \ker_G(S)$ of dimension $k$. Every vertex $v \in V$ defines a linear functional $\varphi_v : K \to \Ftwo$: for $v \in S$, $\varphi_v(x) = x_v$; for $v \notin S$, $\varphi_v(x) = (A x)_v$.
+
+\begin{lemma}[Kernel-Functional Dichotomy and Multiplicity \LeanTag{}]
+\label{lem:func}
+In \texttt{InterlaceDesert} (\nolinkurl{kernel_functionals}, \texttt{even\_count}, \texttt{kernel\_mult}, \nolinkurl{exact_multiplicity}, \texttt{four\_triples}) and \texttt{GraphStateRigidity} (\texttt{multiplicity}):
+\begin{enumerate}[leftmargin=1.6em,itemsep=2pt,topsep=3pt]
+  \item Toggling a vertex $v$ with $\varphi_v \equiv 0$ raises nullity by~$1$ ($d(S \triangle \{v\}) = k + 1$) \WrittenTag{}; toggling two distinct vertices $u, v$ with identical functionals $\varphi_u = \varphi_v$ preserves $K \cap \ker \varphi_u$ and, by parity of principal nullity, keeps nullity $\ge k$ ($d(S \triangle \{u, v\}) \ge k$).
+  \item Consequently, any graph on $n$ vertices with a unique subset of nullity $\ge k$ must have all $n$ functionals $\varphi_v$ nonzero and pairwise distinct on a $k$-dimensional $\Ftwo$-space, forcing $n \le 2^k - 1$ \WrittenTag{}.
+  \item Whenever $n \ge 2^k$, a repeated or zero functional produces a second subset of nullity $\ge k$ differing in at most two coordinates, so splitting the Boolean cube along a distinguishing coordinate yields high-nullity subsets in both half-cubes. Induction gives the unconditional multiplicity bounds:
+  \begin{equation}
+    c_k(G) \;\ge\; 2^{\max(0,\, n + 1 - 2^k)} \quad (\text{and } c_k(G) \ge 2^{\lfloor (n-1)/(2^k - 1) \rfloor})
+    \label{eq:mult}
+  \end{equation}
+  at maximum nullity $k \ge 1$ (\texttt{kernel\_mult}), and at least $2^{\max(0, n - (2^k - 1))}$ settings supporting $\ge k$ independent checks without assuming $k$ is maximal (\texttt{multiplicity}). Under the hypotheses $0 < c_3(G)$ and $\neg \texttt{High } G\ 4$, $c_3(G) \ge 2^{n-7}$ (\texttt{exact\_multiplicity}), and $c_3(G) \ge 4$ for every $n \ge 9$ (\texttt{four\_triples}).
+\end{enumerate}
+\end{lemma}
+
+\subsection{The Sharp \texorpdfstring{$41/128$}{41/128} Ceiling, Open Band, and Three Holes}
+
+\begin{theorem}[Sharp $41/128$ Spectral Desert \LeanTag{}]
+\label{thm:desert41}
+In \texttt{InterlaceDesert} (\texttt{spectral\_desert\_41\_128}, \texttt{sharp\_41\_128}) and \texttt{GraphStateRigidity} (\texttt{ceiling}, \texttt{sharp}):
+\begin{enumerate}[leftmargin=1.6em,itemsep=2pt,topsep=3pt]
+  \item For every simple graph $G$ on $n \ge 1$ vertices admitting some subset $S$ with $d(S) \ge 3$ (equivalently, some $\{X, Z\}$ setting supporting at least $3$ independent parity checks; in \texttt{v1.0.0} stated as $c_3 > 0$, equivalent via single-vertex toggle continuity \WrittenTag{}),
+  \begin{equation}
+    128\, c_0(G) \;\le\; 41 \cdot 2^n.
+    \label{eq:desert41}
+  \end{equation}
+  \item For every $d \ge 7$, there exists a $d$-vertex graph attaining $c_0 = 41 \cdot 2^{d-7}$ with $c_3 = 2^{d-7}$ and no principal nullity $\ge 4$ (Example~\ref{ex:sevenA}, Figure~\ref{fig:sevenA}).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}[Proof architecture]
+Every face of the Boolean hypercube $\{0, 1\}^V$ containing at least one nonsingular subset realizes the exact principal-nullity histogram of a smaller \emph{face graph} obtained by principal pivot transformation (cf.~\cite{BrijderHoogeboom2009}). Given a graph $G$ with $\max_S d(S) \ge 3$, we recursively split the hypercube along a coordinate separating two high-nullity subsets whenever $n \ge 8$ (guaranteed by Lemma~\ref{lem:func}(2), since $2^3 - 1 = 7$). Because $c_0$ is additive over disjoint faces, the density $c_0(G)/2^n$ is bounded above by the maximum density across terminal faces of dimension $\le 7$. At dimension $n \le 6$, every graph with a nullity-$\ge 3$ subset satisfies $c_0 / 2^n \le 20 / 64 = 5/16 < 41/128$ (maximum $c_0 = 1, 4, 9, 20$ at $n = 3, 4, 5, 6$, finite check outside Lean \EnumTag{}; inside Lean this range is covered directly by \nolinkurl{spectral_desert_41_128}). At dimension $n = 7$, a terminal face with a unique nullity-$3$ point has all $7$ nonzero functionals of $\Ftwo^3$ appearing once each; combinatorial case analysis on the induced $7$-vertex face graph (\texttt{Seven.lean}, requiring no exhaustive enumeration of $2^{21}$ graphs) rules out $c_0 = 42$ and establishes $c_0 \le 41$.
+\end{proof}
+
+\begin{theorem}[Complete Sub-$1/3$ Open-Band Classification and Three Holes \LeanTag{}]
+\label{thm:band}
+In \texttt{InterlaceDesert} (\nolinkurl{desert_candidates}, \nolinkurl{desert_attainment}, \texttt{three\_holes}, \nolinkurl{exponential_deficit}, \nolinkurl{second_hole_unconditional}) and \texttt{GraphStateRigidity} (\texttt{exact\_desert}, \nolinkurl{candidate_formula}):
+\begin{enumerate}[leftmargin=1.6em,itemsep=2pt,topsep=3pt]
+  \item \textbf{Exact Open Band:} For every $n \ge 7$, a positive integer $m$ strictly between $41 \cdot 2^{n-7}$ and $2^n / 3$ occurs as $c_0(G)$ for an $n$-vertex simple graph if and only if
+  \begin{equation}
+    m \;=\; B(n, t) \;=\; \frac{2^n - 2^t}{3}, \qquad 0 \le t \le n - 6, \quad t \equiv n \pmod 2.
+    \label{eq:band}
+  \end{equation}
+  In \texttt{exact\_desert}, the exact count of distinct attainable values in this open band is formally proved to equal $\lfloor n/2 \rfloor - 2$ (for example, only $42$ at $n = 7$, and $\{1344, 1360, 1364, 1365\}$ at $n = 12$). Every graph attaining a value in this band satisfies $\neg \texttt{High } G\ 3$ and $r(G) = t$.
+  \item \textbf{Exponential Deficit and Three Holes:} Whenever $\texttt{High } G\ 3$ holds, $2^n \le 64\,(B(n, r) - c_0(G))$; for $n \ge 9$, $\texttt{High } G\ 4$ forces $B(n, r) - c_0(G) \ge 8$. Combining \texttt{four\_triples} ($c_3 \ge 4$ for $n \ge 9$) with~\eqref{eq:master} excludes all three odd gaps immediately below $J_n$: for every $n \ge 9$,
+  \[
+    c_0(G) \;\notin\; \{ J_n - 2,\; J_n - 4,\; J_n - 6 \}
+  \]
+  (with $J_n - 2$ already excluded for $n \ge 8$ in~\cite{Crick2026spectrum}).
+\end{enumerate}
+\end{theorem}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[xscale=1.0, yscale=1.0]
+  % Horizontal number line representing normalized density p(G) = c_0(G) / 2^n around [0.305, 0.505]
+  % Map x_coord: 0.305 -> 0cm, 0.335 -> 9.0cm (zoomed left), break, 0.335..0.505 -> 9.6..14.0cm
+  \draw[thick, SlateText] (0, 0) -- (8.8, 0);
+  \draw[thick, SlateText, dashed] (8.8, 0) -- (9.6, 0);
+  \draw[thick, SlateText, -{Stealth[length=6pt]}] (9.6, 0) -- (14.2, 0) node[right, font=\footnotesize] {$c_0 / 2^n$};
+
+  % Shaded zones
+  % Circle ceiling 5/16 = 0.3125 -> (0.3125-0.305)/0.030 * 8.8 = 2.20cm
+  % Second cliff 10455/32768 = 0.31906 -> (0.01406/0.030)*8.8 = 4.12cm
+  % Desert 41/128 = 0.3203125 -> (0.0153125/0.030)*8.8 = 4.49cm
+  % 1/3 = 0.33333 -> (0.028333/0.030)*8.8 = 8.31cm
+  \fill[NavyAccent!10] (0, 0.05) rectangle (4.49, 1.55);
+  \fill[AmberAccent!14] (4.49, 0.05) rectangle (8.31, 1.55);
+  \fill[TealAccent!10] (9.6, 0.05) rectangle (13.8, 1.55);
+
+  % Key vertical threshold lines
+  \draw[TealAccent, very thick] (2.20, -0.18) -- (2.20, 1.75);
+  \node[above, font=\scriptsize\bfseries, color=TealAccent, align=center] at (2.20, 1.75) {Circle ceiling\\$5/16 = 0.3125$};
+
+  \draw[CrimsonAccent, thick, dashed] (4.12, -0.18) -- (4.12, 1.25);
+  \node[below, font=\scriptsize, color=CrimsonAccent, align=center] at (3.65, -0.22) {Second cliff ($\text{High}_4$)\\$\le 10455/32768$};
+
+  \draw[NavyAccent, very thick] (4.49, -0.18) -- (4.49, 1.75);
+  \node[above, font=\scriptsize\bfseries, color=NavyAccent, align=center] at (5.05, 1.75) {Sharp desert\\$41/128 \approx 0.3203$};
+
+  \draw[SlateText, very thick] (8.31, -0.18) -- (8.31, 1.75);
+  \node[above, font=\scriptsize\bfseries, color=SlateText] at (8.31, 1.75) {$1/3 \approx 0.3333$};
+
+  % Discrete open band points in (41/128, 1/3): (1 - 2^{-(n-t)})/3 for n-t = 6, 8, 10, 12
+  % 1/3 - 1/(3*64) = 0.328125 -> (0.023125/0.030)*8.8 = 6.78cm
+  % 1/3 - 1/(3*256) = 0.33203 -> 7.93cm
+  % 1/3 - 1/(3*1024) = 0.33301 -> 8.21cm
+  \foreach \px in {6.78, 7.93, 8.21} {
+    \fill[AmberAccent] (\px, 0) circle (2.6pt);
+  }
+  \node[font=\scriptsize, color=AmberAccent!90!black, align=center] at (6.45, 0.85) {\textbf{Open Band \LeanTag}\\$\lfloor n/2 \rfloor - 2$ discrete\\points $(2^n - 2^t)/3$};
+  \node[font=\scriptsize, color=NavyAccent, align=center] at (1.10, 0.85) {High-nullity\\($\max d \ge 3$)};
+
+  % Above 1/3 Li-Yan staircase: 3/8 = 0.375 -> 10.6cm, 1/2 = 0.5 -> 13.7cm, 11/32 = 0.34375 -> 9.9cm
+  \foreach \px/\lbl in {9.9/{\scriptsize $\frac{11}{32}$}, 10.9/{\scriptsize $\frac{3}{8}$}, 13.6/{\scriptsize $\frac{1}{2}$}} {
+    \fill[TealAccent] (\px, 0) circle (2.6pt);
+    \node[below, font=\scriptsize, color=TealAccent] at (\px, -0.15) {\lbl};
+  }
+  \node[font=\scriptsize, color=TealAccent!90!black, align=center] at (11.8, 0.90) {\textbf{Li--Yan Staircase~\cite{LiYan2026}}\\$(1 + 2^{-(2k-1)})/3$ (odd $r$)};
+
+  % 151/512 = 0.2949 note at far left
+  \node[below, font=\scriptsize, color=SlateText] at (0.95, -0.22) {$\leftarrow 151/512$ ($n=11$ witness)};
+\end{tikzpicture}
+\caption{Global phase diagram of the normalized correlation-free $\{X, Z\}$ density $c_0(G)/2^n$. Above $1/3$, Li and Yan~\cite{LiYan2026} establish the discrete staircase $(1 + 2^{-(2k-1)})/3$ (cited prior work, not formalized here). At and below $1/3$, all displayed thresholds are \LeanTag{}: Theorem~\ref{thm:band} classifies the open band $(41/128, 1/3)$ into exactly $\lfloor n/2 \rfloor - 2$ discrete values $(2^n - 2^t)/3$ ($\neg \texttt{High } G\ 3$); every graph with a $3$-check setting obeys $c_0/2^n \le 41/128$ (Theorem~\ref{thm:desert41}); circle graphs obey $5/16$ (Theorem~\ref{thm:circle}); and $4$-check graphs obey $\le 10{,}455/32{,}768$ (Theorem~\ref{thm:cliff2}, with $151/512$ attained at $n = 11$).}
+\label{fig:spectrum}
+\end{figure}
+
+%======================================================================
+\section{Circle-Graph \texorpdfstring{$5/16$}{5/16} Separation and Closed-Adjacency Modulo-\texorpdfstring{$4$}{4} Rules}
+\label{sec:circle}
+%======================================================================
+
+Circle graphs---interlace graphs of double-occurrence chord words---play a distinguished role in interlace polynomial theory because they are closed under local complementation and realize the entire Li--Yan spectrum above $1/3$~\cite{LiYan2026} as well as the entire open band~\eqref{eq:band}~\cite{Crick2026spectrum}. Surprisingly, circle graphs cannot reach the $41/128$ desert threshold.
+
+\begin{theorem}[Circle-Graph $5/16$ Ceiling and Non-Circle Separation \LeanTag{}]
+\label{thm:circle}
+In \nolinkurl{GraphStateRigidity/Solution.lean} (\nolinkurl{circle_separation}, \texttt{circle\_state}, \nolinkurl{sharp_non_circle}):
+\begin{enumerate}[leftmargin=1.6em,itemsep=2pt,topsep=3pt]
+  \item For every circle graph $G$ on $n$ vertices admitting an $\{X, Z\}$ setting with at least three independent parity checks,
+  \[
+    16\, c_0(G) \;\le\; 5 \cdot 2^n \qquad \left(\text{i.e., } c_0(G) \le 40 \cdot 2^{n-7}\right).
+  \]
+  \item Conversely, for every $d \ge 7$, there exists a non-circle graph of order $d$ attaining $c_0 = 41 \cdot 2^{d-7}$ (specifically, the true-twin family of \texttt{sevenA}).
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Formal All-Orders Sharpness of the $5/16$ Circle-Graph Ceiling ($\forall n \ge 7$) \LeanTag{}]
+\label{thm:circle-sharp}
+In the companion package \texttt{CircleSharp} (\nolinkurl{CircleSharp.circle_sharp_seven} and \nolinkurl{CircleSharp.circle_sharp_all}, depending on the unmodified \texttt{v2.0.0} \texttt{GraphStateRigidity} package and type-checked directly against \texttt{circle\_separation} and \texttt{circle\_state}), the $5/16$ circle-graph ceiling is formally sharp at \emph{every} order $n \ge 7$: starting from the $7$-chord diagram with double-occurrence pairs $(0, 3)$, $(1, 5)$, $(2, 9)$, $(4, 11)$, $(6, 10)$, $(7, 12)$, $(8, 13)$ ($c_0 = 40$, attaining $40/128 = 5/16$), iterated true-twin doubling preserves circle-graph structure and yields for every $n \ge 7$ a circle graph $G$ satisfying $\texttt{Circle } G$, $\texttt{High } G\ 3$, and $16\, c_0(G) = 5 \cdot 2^{n(G)}$.
+\end{theorem}
+
+\begin{theorem}[Closed-Adjacency Parity and Modulo-$4$ Rules \LeanTag{}]
+\label{thm:closed}
+In \nolinkurl{GraphStateRigidity/Solution.lean} (\texttt{closed\_parity}, \texttt{closed\_odd}, \texttt{closed\_even}, \texttt{closed\_principal}), let $\ns(G)$ denote the number of nonsingular principal submatrices of $A + I$ over $\Ftwo$ (which correspond to $\{Y, Z\}$ local measurement settings on $|\Psi_G\rangle$ \WrittenTag{}). Then:
+\begin{enumerate}[leftmargin=1.6em,itemsep=1.5pt,topsep=2pt]
+  \item $\ns(G)$ is even if and only if $A$ is singular over $\Ftwo$ (classical via the principal-minor expansion $\det(I + A) = \sum_{S} \det A[S]$);
+  \item $\ns(G)$ is even whenever $n$ is odd;
+  \item whenever $n$ is even, $\ns(G) \not\equiv 2 \pmod 4$.
+\end{enumerate}
+\end{theorem}
+
+%======================================================================
+\section{Binary Delta-Matroid Lift, Second Cliff, and Full \texorpdfstring{$3^n$}{3\^{}n} Stabilizer Rigidity}
+\label{sec:stabilizer}
+%======================================================================
+
+The \texttt{StabilizerRigidity} library extends the simple-graph desert theory along three directions: arbitrary binary symmetric matrices (allowing nonzero diagonal entries, representing binary delta-matroids), the four-check threshold $M_4(n)$, and all $3^n$ local Pauli axes $\{X, Y, Z\}^n$.
+
+\subsection{The Bordering Bijection and \texorpdfstring{$41/64$}{41/64} Binary Delta-Matroid Ceiling}
+
+Given a binary symmetric matrix $M \in \Ftwo^{m \times m}$ with diagonal vector $d = \operatorname{diag}(M) \in \Ftwo^m$, set $B = M + d d^\top$ (zero-diagonal and symmetric) and border $B$ by one vertex to form the $(m + 1)$-vertex simple-graph adjacency matrix
+\begin{equation}
+  A \;=\; \begin{pmatrix} 0 & d^\top \\ d & B \end{pmatrix} \;\longleftrightarrow\; M \;=\; B + d d^\top.
+  \label{eq:border}
+\end{equation}
+For every subset $S \subseteq \{1, \dots, m\}$, either $d_S$ vanishes on $\ker B[S]$ (so $d_S \in \operatorname{im} B[S]$, alternation forces $d_S^\top B[S]^+ d_S = 0$, the rank-one update preserves nullity, and bordering raises nullity by~$1$) or $d_S$ cuts $\ker B[S]$ in half (lowering both nullities by~$1$). In either case, the pair of simple-graph nullities $\{\nul A[S],\, \nul A[\{0\} \cup S]\}$ is exactly $\{j, j+1\}$ where $j = \nul M[S]$.
+
+\begin{theorem}[Binary Symmetric Matrix / Delta-Matroid $41/64$ Ceiling \LeanTag{}]
+\label{thm:deltamatroid}
+In \texttt{StabilizerRigidity} (\texttt{border\_bijection}, \texttt{border\_pair}, \texttt{border\_polynomial}, \texttt{delta\_matroid\_41\_64}, \texttt{delta\_sharp}, \texttt{delta\_\allowbreak open\_\allowbreak band}; stated for Bouchet's binary delta-matroid $D(M)$ with the \emph{empty twist}~\cite{Bouchet1987mp,BouchetDuchamp1991}):
+\begin{enumerate}[leftmargin=1.6em,itemsep=2pt,topsep=3pt]
+  \item Under the bijection~\eqref{eq:border} (whose polynomial identity $q_A(x) = x\,q_M(x)$ appears in Deng--Yan~\cite{DengYan2026}, attributed to Ding--Kim~\cite{DingKim2027}), $c_0(A) = c_0(M)$ and $\max_S \nul A[S] = 1 + \max_S \nul M[S]$.
+  \item Consequently, every binary symmetric matrix $M \in \Ftwo^{m \times m}$ with a principal nullity $\ge 2$ satisfies $64\, c_0(M) \le 41 \cdot 2^m$, sharp for every $m \ge 6$ via contraction of the \texttt{sevenA} true-twin family.
+  \item For $m \ge 6$, the attainable counts $c_0(M)$ strictly between $41 \cdot 2^{m-6}$ and $2^{m+1}/3$ are precisely $(2^{m+1} - 2^t)/3$ with $0 \le t \le m - 5$ and $t \equiv m + 1 \pmod 2$.
+\end{enumerate}
+\end{theorem}
+
+\subsection{The Second Cliff at Four Independent Checks}
+
+Let $M_4(n)$ denote the maximum of $c_0(G)$ over all $n$-vertex simple graphs with $\texttt{High } G\ 4$.
+
+\begin{theorem}[Exact $7$-Site Maximum, Four-Check Ceilings, and Parametric Chain Reduction \LeanTag{}]
+\label{thm:cliff2}
+In \texttt{StabilizerRigidity} (\texttt{Needle}, \texttt{Cliff}, \texttt{Slice}, \texttt{Eleven}) and the separate companion package \texttt{ChainCeiling} (depending on \texttt{StabilizerRigidity} unmodified):
+\begin{enumerate}[leftmargin=1.6em,itemsep=2pt,topsep=3pt]
+  \item \textbf{Exact $7$-Site Maximum (\texttt{seven\_maximum}):} At order $7$, $M_4(7) = 32$ and is attained by the graph with row-mask adjacency list \texttt{[112, 48, 80, 96, 71, 11, 29]}.
+  \item \textbf{All-Order Empty-Face Cliff (\texttt{empty\_face\_cliff}) and $n \ge 15$ Recurrence Bound (\texttt{second\_cliff\_c4}):} For every simple graph $G$ satisfying $\texttt{High } G\ 4$,
+  \begin{equation}
+    32768\, c_0(G) \;\le\; 10455 \cdot 2^n \qquad \left(\frac{c_0(G)}{2^n} \le \frac{41}{128}(1 - 2^{-8}) \approx 0.319061\right),
+    \label{eq:cliff2}
+  \end{equation}
+  while the one-step recurrence $M_4(n) \le M_4(n-1) + 41 \cdot 2^{n-8}$ (\texttt{one\_step\_four}) yields \texttt{second\_cliff\_c4} ($32768\,c_0(G) \le 10487 \cdot 2^n$ for $n \ge 15$).
+  \item \textbf{Order-$11$ Witness (\texttt{witness\_604}):} The explicit $11$-site graph with row-mask list \texttt{[1264, 1888, 960, 368, 1417, 331, 687, 1109, 1598, 1350, 915]} (vertices $0$--$3$ independent, of nullity~$4$) has $c_0 = 604$, certifying $M_4(11)/2^{11} \ge 604/2048 = 151/512 = 9664/32768$.
+  \item \textbf{Parametric Conditional Chain Reduction (\texttt{ChainCeiling}):} \texttt{chain\_ceiling} proves that for any $7 \le n_0 \le 15$, if every $\texttt{High } G\ 4$ graph on $n_0$ vertices obeys $c_0(G) \le M$ (with $128 M \le 41 \cdot 2^{n_0}$), then $32768\,c_0(G) \le b(n_0, M, 15) \cdot 2^n$ for every $\texttt{High } G\ 4$ graph: \nolinkurl{ceiling_from_seven} proves $32768\,c_0(G) \le 10{,}487 \cdot 2^n$ unconditionally at \emph{every} order from \texttt{seven\_maximum}; \nolinkurl{ceiling_from_eleven} proves $(M_4(11) \le 604) \implies 32768\,c_0(G) \le 10{,}444 \cdot 2^n$; \nolinkurl{ceiling_from_twelve} proves $(M_4(12) \le 1{,}208) \implies 32768\,c_0(G) \le 10{,}392 \cdot 2^n$; and \nolinkurl{base_eleven_tight} / \nolinkurl{witness_in_bracket} confirm that $604$ is attained inside $[9{,}664,\, 10{,}444]/32{,}768$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}[Proof architecture]
+On a terminal $d$-dimensional face containing a unique nullity-$4$ point $U$ and meeting nullity~$0$, all $d$ coordinate functionals on $\ker_G(U) \cong \Ftwo^4$ are nonzero and distinct, forcing $d \le 2^4 - 1 = 15$. Every nonzero functional vanishes on $7$ of the $15$ nonzero kernel vectors; by averaging, some nonzero vector $v \in \ker_G(U)$ vanishes on at least $\lceil 7d/15 \rceil$ coordinates. Toggling any subset of those $\ge \lceil 7d/15 \rceil$ coordinates leaves $v$ in the kernel, yielding an entire subface of codimension at most $d - \lceil 7d/15 \rceil \le 8$ containing \emph{zero} nonsingular points. Each peeled complementary half-face retains a point of nullity $\ge 3$ and therefore contributes density at most $41/128$ by Theorem~\ref{thm:desert41}, giving $c_0 / 2^d \le \frac{41}{128}(1 - 2^{-8}) = 10{,}455 / 32{,}768$. Induction handles faces with two or more nullity-$\ge 4$ points. At $d = 7$, the tight case without an all-ones functional yields the square-sum contradiction $64 + 15 \cdot 4 = 124 < 128$ against character orthogonality.
+\end{proof}
+
+\begin{remark}[Exhaustive $11$-Vertex Graph Census and GPU Terminal Computations \EnumTag{}]
+\label{rem:gpu-term4}
+The unconditional formal Lean bracket remains $[9{,}664,\, 10{,}455]/32{,}768$ \LeanTag{} (Theorem~\ref{thm:cliff2}, alongside the unconditional all-order bound $10{,}487/32{,}768$ from \texttt{ceiling\_from\_seven}). Outside Lean \EnumTag{}, an exhaustive census of all $1{,}018{,}997{,}864$ unlabelled graphs on $11$ vertices (OEIS~\texttt{A000088}, partitioned across $16$ disjoint complete \texttt{geng} residue shards; total $\sum c_0 = 444{,}829{,}119{,}851$) determines the exact maxima $M_1\text{--}M_6(11) = (1{,}024,\, 768,\, 656,\, 604,\, 537,\, 404)$ attained by $(1,\, 25,\, 2{,}890,\, 377,\, 97,\, 32)$ isomorphism classes respectively (confirming $M_3(11) = 656 = 41 \cdot 16$, with $0 / 102{,}363$ sampled mismatches against a CPU build of the same core and an independent CPU reference implementation, exact reproduction of the $n = 4\text{--}9$ censuses in every shard and $n = 10$ in the pre-run validation, and planted $1$-bit adjacency corruption detected in every shard). The upper half ($M_4(11) \le 604$) is established outside Lean by this census, discharging the hypothesis of \texttt{ceiling\_from\_eleven}, while the lower half ($604$ attained) is kernel-checked separately (\texttt{witness\_604}, \texttt{base\_eleven\_tight} \LeanTag{}). Consequently: $M_4(11) = 604$ by an exhaustive census of all $1{,}018{,}997{,}864$ graphs on $11$ vertices, outside Lean \EnumTag{}; hence, conditional on this census, $T_4 \le 10{,}444/32{,}768$ via the kernel-checked implication \texttt{ceiling\_from\_eleven} (removing Lemma-R dependence at order $11$ only).
+
+Separately, exhaustive GPU terminal computations outside Lean \EnumTag{} find $\mathrm{Term}_4(11) = 604$ across all $692{,}060{,}160$ labelled $11$-vertex normal terminals ($2{,}704$ maximizers; consistent with the full $11$-vertex census above, which gives $M_4(11) = 604$) and $\mathrm{Term}_4(12) = 1{,}208$ ($151/512$) across all $44{,}291{,}850{,}240$ labelled $12$-vertex terminals ($39$ maximizers, including a $12$-vertex extremal not obtained by twin-doubling \texttt{witness\_604}). Via \texttt{ceiling\_from\_twelve}, $T_4 \le 10{,}392/32{,}768$ still rests on both the written unformalized terminal-reduction lemma (Lemma~R) and the $12$-vertex GPU computation \EnumTag{}.
 \end{remark}
 
-\begin{theorem}[Closed-Adjacency Parity and Modulo-$4$ Rules, \texttt{closed\_parity}, \texttt{closed\_odd}, \texttt{closed\_even}]
-\label{thm:closed}
-Let $\operatorname{ns}(G)$ count the nonsingular principal submatrices of $A + I$ over $\mathbb{F}_2$. Then $\operatorname{ns}(G)$ is even iff $A$ is singular (classical via $\det(I+M)$), $\operatorname{ns}(G)$ is even whenever $n$ is odd, and whenever $n$ is even $\operatorname{ns}(G) \not\equiv 2 \pmod 4$.
+\subsection{Full \texorpdfstring{$3^n$}{3\^{}n} \texorpdfstring{$\{X, Y, Z\}$}{\{X, Y, Z\}} Stabilizer Ceilings and Computer-Assisted Refinements}
+
+Let $Q_0(F) = |\{ b \in \{X, Y, Z\}^n : h(b) = 0 \}|$ count the correlation-free local Pauli settings of a full binary stabilizer frame $F$ on $n$ sites (corresponding to $Q(G, 2)$ in the Aigner--van der Holst convention~\cite{AignerVanDerHolst2004,DanielsenParker2008}). Along every single-site axis line $\{X, Y, Z\}$, the three check dimensions form $\{j, j, j+1\}$ in some order (\texttt{three\_axis\_law}), forcing the ternary identity $\sum_b (-2)^{h(b)} = 0$ (\texttt{signed\_cancellation}) over all $3^n$ settings (\texttt{ternary\_settings}). For graph states, the Aigner--van der Holst vertex-deletion recursion $Q(G) = Q(G \setminus u) + Q(G^{uv} \setminus u) + Q(G * u \setminus u)$ (as stated in~\cite[Def.~6]{DanielsenParker2008} following~\cite{AignerVanDerHolst2004}) underlies the graph cases of the $44/81$ ceiling, the slice-descent reduction (\texttt{ternary\_reduction}), and the $3256/6561$ bound below.
+
+\begin{theorem}[Unconditional $3^n$ Stabilizer Rigidity and Slice Reduction \LeanTag{}]
+\label{thm:ternary}
+In \texttt{StabilizerRigidity} (\texttt{Many.lean}, \texttt{Three.lean}, \texttt{Four.lean}, \texttt{Ceiling.lean}, \texttt{Projection.lean}):
+\begin{enumerate}[leftmargin=1.6em,itemsep=2pt,topsep=3pt]
+  \item \textbf{Ternary Multiplicity:} If some setting $b \in \{X, Y, Z\}^n$ has $h(b) \ge k \ge 1$, then at least $3^{\max(0,\, n + 1 - 2^k)}$ settings satisfy $h \ge k$.
+  \item \textbf{Sharp $44/81$ Uniform Ceiling:} For every full binary stabilizer frame on $n \ge 4$ sites,
+  \[
+    81\, Q_0(F) \;\le\; 44 \cdot 3^n,
+  \]
+  attained with equality by the $4$-vertex path $P_4$ ($Q_0(P_4) = 44$).
+  \item \textbf{Three-Check Tightening (\texttt{three\_check\_cliff}):} For any frame on $n \ge 4$ sites \emph{admitting a setting with at least $3$ independent checks}, $2187\, Q_0(F) \le 1184 \cdot 3^n$ (equivalently $Q_0(F) \le 1184 \cdot 3^{n-7}$ for $n \ge 7$ under that $\ge 3$-check hypothesis; not unconditional).
+  \item \textbf{Slice-Descent Reduction (\texttt{ternary\_reduction}):} For every $1 \le d \le n$ and every $n$-site stabilizer frame $F$, there exists a $d$-site simple graph $G_d$ with $Q_0(G_d) / 3^d \ge Q_0(F) / 3^n$.
+\end{enumerate}
 \end{theorem}
 
-\section{Dual-ISA Verification and Anti-Vacuity Audit}
-\label{sec:verify}
+\begin{theorem}[Kernel-Checked Sub-$1/2$ Half-Law ($\forall n \ge 8$), Optimal Distance, and Equal-Enumerator Pair \LeanTag{}]
+\label{thm:half-law}
+In \texttt{StabilizerHalfLaw.Solution} (third independent Lake package; $9$ audited theorems over the identical binary frame structure \texttt{Frame} and identical $Q_0$ definition, checked via $319$ extension cases and $58$ value rows across $475$ \texttt{decide +kernel} sites in \texttt{Table.lean}; generator untrusted):
+\begin{enumerate}[leftmargin=1.6em,itemsep=2pt,topsep=3pt]
+  \item \textbf{Uniform Sub-$1/2$ Half-Law (\texttt{half\_law}, \texttt{scaled}, \texttt{graph\_bound}):} For every pure binary stabilizer frame $F$ on $n \ge 8$ sites (modulo phases, with no additional hypotheses),
+  \[
+    6561\, Q_0(F) \;\le\; 3256 \cdot 3^n \qquad \text{and} \qquad 2\, Q_0(F) \;<\; 3^n.
+  \]
+  \item \textbf{Sharpness at $n = 8$ (\texttt{sharp}):} Every $8$-site frame obeys $Q_0(F) \le 3{,}256$, and there exists an $8$-site frame attaining $Q_0(F) = 3{,}256$ (consistent with the $n = 8$ census of Riera--Petrides--Parker~\cite[Table~II]{RieraPetridesParker2005} and Danielsen--Parker~\cite{DanielsenParker2008}, and independently cross-checked outside Lean by an exhaustive $2^{28}$ recount of all labelled $8$-vertex graphs: $0$ graphs above $6561/2$, $341{,}880$ maximizers at $3{,}256$, and $1{,}023{,}120$ at the next value $3{,}248$).
+  \item \textbf{Optimal Minimum Distance (\texttt{optimal\_distance}, \texttt{zero\_iff}):} Every $8$-site stabilizer frame admits a nonzero Pauli element of weight $\le 4$ (consistent with~\cite{CRSS1998} and~\cite[Table~II]{RieraPetridesParker2005}).
+  \item \textbf{Equal-Enumerator Distance-$4$ Separation (\texttt{pair}):} There exist two $8$-qubit graph frames, both having optimal minimum distance~$4$ and identical Pauli weight enumerators $[1, 0, 0, 0, 26, 64, 72, 64, 29]$, whose correlation-free counts differ: $Q_0 = 3{,}248$ vs.\ $Q_0 = 3{,}256$ (external desk computation gives their full check histograms as $(3248, 2684, 596, 33)$ and $(3256, 2680, 590, 34, 1)$ \EnumTag{}). Thus optimal minimum distance and full weight enumerator do not determine $Q_0$, answering the ``optimal distance implies optimal count'' direction of~\cite{RieraPetridesParker2005} negatively at $8$ sites (priority unassessed).
+\end{enumerate}
+\end{theorem}
 
-All $28$ unmodified pure-core \texttt{Lean~4.37.0}~\cite{moura2021lean4} modules ($18$ \texttt{InterlaceDesert} + $10$ \texttt{GraphStateRigidity}; $3{,}764$ lines, $283$ theorems) were verified identically on \texttt{x86\_64} and \texttt{aarch64} (Table~\ref{tab:verify}). Running \texttt{python3 -IB repro/verify\_all.py} verifies exact SHA-256 digests of all $28$ modules, static token hygiene, and $3/3$ mandatory failing negative controls; passing \texttt{-{}-lake <path>} executes the live build and \texttt{leanchecker -{}-fresh}.
+\begin{theorem}[Kernel-Checked Nine-Site Ceiling ($\forall n \ge 9$) and Sharpness (\texttt{NineCeiling}) \LeanTag{}]
+\label{thm:nine-ceiling}
+In the companion package \texttt{NineCeiling} ($7$ audited declarations, depending on \texttt{StabilizerHalfLaw} unmodified as a path dependency and using its exact \texttt{Frame} and \texttt{Q0} definitions; cutoffs $c_d = \lfloor 9432 / 3^{9-d} \rfloor$ with $1, 1, 1, 2, 2, 3, 5, 7$ representatives at orders $1$--$8$ and $1{,}792$ order-$9$ extensions, every row kernel-checked by \texttt{decide +kernel}; the generator \nolinkurl{untrusted/generate_nine.py} is untrusted and not part of the proof, and reproduces \texttt{StabilizerHalfLaw}'s \texttt{Table.lean} byte for byte at order~$8$):
+\begin{enumerate}[leftmargin=1.6em,itemsep=2pt,topsep=3pt]
+  \item \textbf{Uniform $n \ge 9$ Ceiling (\texttt{nine\_law}, \texttt{scaled\_nine}, \texttt{graph\_nine}):} For every pure binary stabilizer frame $F$ on $n \ge 9$ sites (propagated from \texttt{graph\_nine} by \texttt{StabilizerHalfLaw}'s \texttt{shrink}, improving $3256/6561$ for $n \ge 9$),
+  \[
+    19{,}683\, Q_0(F) \;\le\; 9{,}432 \cdot 3^n \qquad \Longleftrightarrow \qquad 2{,}187\, Q_0(F) \;\le\; 1{,}048 \cdot 3^n \qquad \left(\frac{Q_0(F)}{3^n} \le \frac{1{,}048}{2{,}187} \approx 0.47920\right).
+  \]
+  \item \textbf{Sharpness and Non-Lowerability at $9$ Sites (\texttt{nine\_sharp}, \texttt{nineValue}, \texttt{nine\_not\_lower}):} Every $9$-site frame satisfies $Q_0(F) \le 9{,}432$, an explicit $9$-site graph frame attains $Q_0 = 9{,}432$ (the value $9{,}432$ for nine variables is due to Riera, Petrides, and Parker~\cite[Table~II]{RieraPetridesParker2005}; priority of this Lean certification unassessed), and the bound cannot be lowered to $9{,}431$ (\texttt{nine\_not\_lower}).
+  \item \textbf{Order-$8$ Consistency Check (\nolinkurl{graph_eight_again}):} The companion's own order-$8$ certificate table independently re-derives $Q_0(G) \le 3{,}256$ for every $8$-vertex graph frame.
+\end{enumerate}
+\end{theorem}
 
 \begin{table}[htbp]
 \centering
-\caption{Dual-ISA \texttt{Lean~4.37.0} kernel verification and specification-mutation audit for \texttt{GraphStateRigidity} \texttt{v2.0.0} ($0$ untriaged falsifying alarms).}
-\label{tab:verify}
+\caption{Exact $3^n$ maxima across local-complementation (LC) orbits through $10$ sites (prior LC-orbit and $\{I, H, N\}^n$ enumerations in~\cite{RieraPetridesParker2005,DanielsenParker2005seta,Danielsen2005thesis,DanielsenParker2008}). By Theorems~\ref{thm:ternary}, \ref{thm:half-law}, and~\ref{thm:nine-ceiling}, $M_4 = 44$, $M_8 = 3{,}256$, $M_9 = 9{,}432$, and the uniform bounds $6561\,Q_0(F) \le 3256 \cdot 3^n$ ($\forall n \ge 8$) and $19{,}683\,Q_0(F) \le 9{,}432 \cdot 3^n$ ($\forall n \ge 9$, including $n = 10$) are \LeanTag{} (with our $2^{28}$ recount as an independent cross-check at $n = 8$). The \EnumTag{} tag attaches to the unformalized census maxima at $n \in \{1, 2, 3, 5, 6, 7\}$ and to the sharper exact maximum $M_{10} = 27{,}744$ ($27744/59049$).}
+\label{tab:ternary-enum}
 \scriptsize
 \setlength{\tabcolsep}{4.5pt}
 \renewcommand{\arraystretch}{1.15}
-\begin{tabularx}{\textwidth}{@{}lrrX@{}}
+\begin{tabularx}{\textwidth}{@{}rrrrr>{\raggedright\arraybackslash}X@{}}
 \toprule
-\textbf{Verification Layer} & \textbf{Scope} & \textbf{Result} & \textbf{Details} \\
+\textbf{Sites $n$} & \textbf{LC Classes} & \textbf{$\max Q_0(G)$} & \textbf{$\max Q_0(G) / 3^n$} & \textbf{Values $> 3^n/2$} & \textbf{Epistemic Basis} \\
 \midrule
-\texttt{lake build} + \texttt{leanchecker} & $28$ mods, $3{,}764$\,L & \texttt{PASS} ($0$/$0$) & Identical on \texttt{x86\_64} \& \texttt{aarch64}; $48/48$ std.\ axioms, $112/112$ verbatim \\
+$1$ & $1$ & $2$ & $0.66667$ & $2$ & Exact finite census \EnumTag{} \\
+$2$ & $2$ & $6$ & $0.66667$ & $6$ & Exact finite census \EnumTag{} \\
+$3$ & $3$ & $16$ & $0.59259$ & $16$ & Exact finite census \EnumTag{} \\
 \rowcolor{RowShade}
-False statement variants & $28$ variants & $28/28$ killed & Deliberately false perturbations across all new theorems \\
-Altered definition variants & $14$ variants & $14/14$ killed & Core stabilizer, circle-graph, and nullity definitions \\
+$4$ & $6$ & $44$ & $44/81 \approx 0.54321$ & $44$ & Sharp Lean ceiling \LeanTag{} +~\cite{RieraPetridesParker2005} \\
+$5$ & $11$ & $132$ & $44/81 \approx 0.54321$ & $132$ & Census \EnumTag{} +~\cite{RieraPetridesParker2005} \\
+$6$ & $26$ & $396$ & $44/81 \approx 0.54321$ & $372, 396$ & Census \EnumTag{} +~\cite{RieraPetridesParker2005} \\
+$7$ & $59$ & $1{,}096$ & $0.50114$ & $1{,}096$ & Census \EnumTag{} +~\cite{RieraPetridesParker2005} \\
 \rowcolor{RowShade}
-Automated mutation sweep & $123$ mutants & $120/123$ killed & $3$ benign survivors alter only an auxiliary helper or unused internal hyp \\
+$8$ & $182$ & $3{,}256$ & $3256/6561 \approx 0.49627$ & none & \textbf{\LeanTag{} (\texttt{half\_law}, \texttt{sharp})}; $2^{28}$ cross-check +~\cite{RieraPetridesParker2005,DanielsenParker2008} \\
+$9$ & $675$ & $9{,}432$ & $1048/2187 \approx 0.47920$ & none & \textbf{\LeanTag{} (\texttt{NineCeiling}: \texttt{nine\_law}, \texttt{nine\_sharp})} +~\cite{RieraPetridesParker2005,DanielsenParker2008} \\
+\rowcolor{RowShade}
+$10$ & not counted & $27{,}744$ & $27744/59049 \approx 0.46985$ & none & Bound $\le 1048/2187$ \LeanTag{}; exact $M_{10}$ \EnumTag{} ($345{,}600$ ext., \texttt{I?@XvRqf\_}) \\
 \bottomrule
 \end{tabularx}
 \end{table}
 
+\subsection{Characteristic-\texorpdfstring{$3$}{3} Principal-Determinant Contrast (\texorpdfstring{\texttt{Extras/Ternary.lean}}{Extras/Ternary.lean})}
+\label{subsec:f3-contrast}
+
+To test whether binary spectral deserts persist over $\mathbb{F}_3$ and how weighted local complementation acts on two-axis counts, the auxiliary verified target \texttt{Extras/Ternary.lean} analyzes principal-determinant nonsingularity counts (including the empty submatrix) for $5 \times 5$ symmetric zero-diagonal matrices over $\mathbb{F}_3$ (strictly a finite matrix-count contrast; \textbf{no qutrit stabilizer-state claim is made}).
+
+\begin{theorem}[$\mathbb{F}_3$ $5 \times 5$ Principal-Determinant Gap, Weight-$2$ Filling, and Weighted-LC Action \LeanTag{}]
+\label{thm:f3-extras}
+In \texttt{StabilizerHalfLaw} (\texttt{Extras/Ternary.lean}: \texttt{binary\_gap}, \texttt{signed\_examples}, \nolinkurl{lc_changes_two_axes}):
+\begin{enumerate}[leftmargin=1.6em,itemsep=1.5pt,topsep=2pt]
+  \item \textbf{Binary-Entry Gap (\texttt{binary\_gap}):} Among $5 \times 5$ symmetric zero-diagonal matrices over $\mathbb{F}_3$ with off-diagonal entries in $\{0, 1\}$, every matrix other than $K_5$ has nonsingular principal-submatrix count $\le 17$, while $K_5$ has count $22$ (counts include the empty submatrix; hence $18, 19, 20, 21$ do not occur).
+  \item \textbf{Weight-$2$ Label Filling (\texttt{signed\_examples}):} Allowing off-diagonal entries in $\{0, 1, 2\} = \mathbb{F}_3$ produces explicit $5 \times 5$ symmetric zero-diagonal witnesses attaining $18, 19, 20, 21$ inside the binary gap (as well as $25$ and $26$).
+  \item \textbf{Weighted-LC Non-Invariance of Two-Axis Count (\nolinkurl{lc_changes_two_axes}):} Parameter-one weighted local complementation at vertex~$0$ maps an explicit $\{0, 1\}$ matrix of count~$3$ to a $\{0, 1\}$ matrix of count~$5$, so this $\mathbb{F}_3$ two-axis count is not invariant under it (just as the binary two-axis count $c_0$ is not LC-invariant either; no $\mathbb{F}_3$ analogue of the three-axis invariance of Theorem~\ref{thm:normal-form} is stated).
+\end{enumerate}
+\end{theorem}
+
+%======================================================================
+\section{Concrete and Random Stabilizer Benchmarks (\texorpdfstring{\EnumTag{}}{External Finite Enum.})}
+\label{sec:benchmarks}
+%======================================================================
+
+\subsection{Structured Code and Graph-State Families}
+\label{subsec:bench-concrete}
+
+To illustrate how standard quantum error-correcting code states and graph-state families sit relative to our kernel-checked ceilings, we evaluated exact $Q_0 / 3^n$ and $c_0 / 2^n$ counts (strictly empirical, outside Lean \EnumTag{}) across $79$ concrete stabilizer and graph states up to $n = 16$ qubits: logical $|0_L\rangle$ and $|+_L\rangle$ codewords of the five-qubit $[[5,1,3]]$, Steane $[[7,1,3]]$, Shor $[[9,1,3]]$, and quantum Hamming $[[15,7,3]]$ codes, alongside paths, rings, stars, complete graphs, and 2D cluster grids up to $4 \times 4$. Brute-force $3^n$ enumeration agrees identically for all $35$ objects with $n \le 8$; $h_{\max}$ is exact for $n \le 12$ and a certified lower bound from witnessed settings for $n \ge 13$.
+
+Every benchmark respects every applicable kernel-checked ceiling ($44/81$, $3256/6561$, $1184/2187$; and $41/128$, $5/16$, $10455/32768$ for graph states). Only the six known $44/81$ equality cases lie on any bound ($P_4 = C_4 = \mathrm{grid}_{2\times 2}$ at $Q_0 = 44/81$, and $C_5$ / five-qubit $|0_L\rangle, |+_L\rangle$ at $Q_0 = 132/243$); no other object comes within $1\%$ of any ceiling. Across these families, the largest observed $Q_0 / 3^n$ drops from $0.54321$ ($n = 4, 5$) through $0.48651$ (Steane, $n = 7$) to $0.33463$ ($4 \times 4$ 2D cluster, $n = 16$), while $[[15, 7, 3]]$ sits at $0.21830$. Logical basis choice matters (Shor $|0_L\rangle$ has $Q_0 = 4{,}864$ vs.\ $|+_L\rangle$ at $4{,}096$), and stars share $Q_0$ with complete graphs (LC-equivalent) while differing in the non-LC-invariant $\{X, Z\}$ count $c_0$ (Table~\ref{tab:bench}).
+
+\begin{table}[htbp]
+\centering
+\caption{\EnumTag{} Representative exact correlation-free counts across $79$ concrete stabilizer and graph states (empirical, outside Lean; $h_{\max}$ exact for $n \le 12$, certified lower bound ``lb'' for $n \ge 13$). All $79$ states satisfy every applicable kernel-checked bound.}
+\label{tab:bench}
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}Xrrrrrrr@{}}
+\toprule
+\textbf{State / Family} & \textbf{$n$} & \textbf{$Q_0$} & \textbf{$Q_0 / 3^n$} & \textbf{$c_0$} & \textbf{$c_0 / 2^n$} & \textbf{$h_{\max}$ (3/2-ax)} & \textbf{Tightest Margin} \\
+\midrule
+Five-qubit $[[5,1,3]]$ ($|0_L\rangle, |+_L\rangle$) & $5$ & $132$ & $0.54321$ & $11$ & $0.34375$ & $2 / 2$ & $44/81$: $0.00\%$ (sharp) \\
+\rowcolor{RowShade}
+Steane $[[7,1,3]]$ ($|0_L\rangle, |+_L\rangle$) & $7$ & $1{,}064$ & $0.48651$ & $28$ & $0.21875$ & $4 / 4$ & $1184/2187$: $+10.14\%$ \\
+Shor $[[9,1,3]]$ $|0_L\rangle$ & $9$ & $4{,}864$ & $0.24712$ & $27$ & $0.05273$ & $7 / 7$ & $3256/6561$: $+50.20\%$ \\
+\rowcolor{RowShade}
+Shor $[[9,1,3]]$ $|+_L\rangle$ & $9$ & $4{,}096$ & $0.20810$ & $27$ & $0.05273$ & $6 / 6$ & $3256/6561$: $+58.07\%$ \\
+Hamming $[[15,7,3]]$ ($|0_L\rangle, |+_L\rangle$) & $15$ & $3{,}132{,}416$ & $0.21830$ & $840$ & $0.02563$ & $11 / 11$ (lb) & $3256/6561$: $+56.01\%$ \\
+\rowcolor{RowShade}
+2D cluster $\mathrm{grid}_{3\times 3}$ & $9$ & $8{,}632$ & $0.43855$ & $81$ & $0.15820$ & $5 / 5$ & $3256/6561$: $+11.63\%$ \\
+2D cluster $\mathrm{grid}_{4\times 4}$ & $16$ & $14{,}404{,}936$ & $0.33463$ & $4{,}160$ & $0.06348$ & $7 / 7$ (lb) & $3256/6561$: $+32.57\%$ \\
+\rowcolor{RowShade}
+Complete $K_{16}$ (LC-equiv.\ to star) & $16$ & $557{,}056$ & $0.01294$ & $32{,}768$ & $0.50000$ & $15 / 1$ (lb) & $3256/6561$: $+97.39\%$ \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Seeded Random Graph-State and Brickwork Clifford Ensembles}
+\label{subsec:bench-random}
+
+To test typical-case behaviour against the kernel-checked ceilings beyond structured families, we evaluated $2{,}800$ deterministically seeded random stabilizer states---$200$ samples per ensemble and qubit count $n \in \{8, 9, \dots, 14\}$---computing exact $Q_0$ over all $3^n$ settings (and exact $c_0$ over all $2^n$ settings for graph states; strictly empirical, outside Lean, sampled (seeded) \EnumTag{}). Two ensembles were sampled:
+\begin{enumerate}[leftmargin=1.6em,itemsep=1.5pt,topsep=2pt]
+  \item \textbf{Erd\H{o}s--R\'enyi random graph states $G(n, 1/2)$:} i.i.d.\ edges with probability $1/2$.
+  \item \textbf{Brickwork random Clifford circuits:} starting from $|0^n\rangle$, applying $D \in \{\lfloor n/2 \rfloor,\, n,\, 2n\}$ alternating two-qubit brickwork layers ($67, 67, 66$ samples per depth at each $n$), where each brick is a random length-$20$ word over $\{H_1, H_2, S_1, S_2, \mathrm{CNOT}_{12}\}$ (phases ignored; $c_0$ is omitted because it is not LC-invariant).
+\end{enumerate}
+The tableau evaluator re-derived all $51$ structured graph-state benchmarks bit-identically in every run, and $95/95$ overlapping $n = 14$ samples produced identical $(Q_0, c_0, D)$ across two independent machines, confirming cross-host seed reproducibility. Each bound was applied only when its hypothesis was certified ($h_{\max}$ lower bound from $200$ random settings plus the all-equal settings; $\{X, Z\}$ bounds restricted to $G(n, 1/2)$).
+
+Every one of the $2{,}800$ samples respects every applicable kernel-checked bound, with minimum relative margins $(\text{bound} - \text{value})/\text{bound}$ of: $0.00\%$ on $3256/6561$ ($2{,}800$ applicable), $0.00\%$ on $41/128$ ($1{,}398$ applicable), $8.33\%$ on $1184/2187$ ($2{,}787$ applicable), $8.64\%$ on $44/81$ ($2{,}800$ applicable), and $15.83\%$ on $10{,}455/32{,}768$ ($868$ applicable, tightest at $n = 10$, $c_0/2^{10} = 0.26855$). Exactly three samples fall within $1\%$ of any bound, all \emph{exact equalities on sharp bounds at $n = 8$}: two $G(8, 1/2)$ draws ($s \in \{70, 160\}$) attain $Q_0 = 3{,}256$ (Lean \texttt{sharp}), and one draw ($s = 36$) attains $c_0 = 82 = 41 \cdot 2$ (Lean \texttt{sharp\_41\_128}). \textbf{Above $n = 8$, no sample comes within $1\%$ of any bound.} Descriptively (Table~\ref{tab:bench-random}), $G(n, 1/2)$ stays concentrated around mean $Q_0/3^n \approx 0.42\text{--}0.43$ (with the observed maximum falling from $0.4963$ at $n = 8$ to $0.4411$ at $n = 14$) and mean $c_0/2^n \approx 0.21\text{--}0.23$, while brickwork circuits rise monotonically with depth---from mean $Q_0/3^n \approx 0.15\text{--}0.21$ at depth $\lfloor n/2 \rfloor$ and $\approx 0.30\text{--}0.33$ at depth $n$, approaching the $G(n, 1/2)$ regime only at depth $2n$ (mean $\approx 0.40\text{--}0.41$).
+
+\begin{table}[htbp]
+\centering
+\caption{\EnumTag{} Exact $Q_0/3^n$ and $c_0/2^n$ statistics across $2{,}800$ seeded random stabilizer states ($200$ per ensemble and $n$; empirical, outside Lean, sampled (seeded)). Brickwork $Q_0/3^n$ means and maxima are split by depth $D \in \{\lfloor n/2 \rfloor, n, 2n\}$ ($67, 67, 66$ samples each). At $n = 8$, two $G(8, 1/2)$ samples have $h_{\max,2} < 3$ (accounting for $\max c_0/2^8 = 0.3359 > 41/128$); all $1{,}398$ samples with $h_{\max,2} \ge 3$ obey $c_0/2^n \le 41/128$.}
+\label{tab:bench-random}
+\scriptsize
+\setlength{\tabcolsep}{4.5pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}rrrrrrr@{}}
+\toprule
+& \textbf{$G(n,1/2)\; Q_0/3^n$} & \textbf{$G(n,1/2)\; c_0/2^n$} & \textbf{Brick $D=\lfloor n/2\rfloor$} & \textbf{Brick $D=n$} & \textbf{Brick $D=2n$} & \textbf{Brick frac.} \\
+\textbf{$n$} & \textbf{mean (med / max)} & \textbf{mean (max)} & \textbf{mean (max)} & \textbf{mean (max)} & \textbf{mean (max)} & \textbf{$h_{\max,3}\!\ge\!3$} \\
+\midrule
+$8$  & $0.4317$ ($0.4469$ / $0.4963$) & $0.2274$ ($0.3359$) & $0.2110$ ($0.4341$) & $0.3089$ ($0.4579$) & $0.4051$ ($0.4816$) & $0.975$ \\
+\rowcolor{RowShade}
+$9$  & $0.4241$ ($0.4331$ / $0.4776$) & $0.2190$ ($0.3047$) & $0.1644$ ($0.3219$) & $0.3040$ ($0.4394$) & $0.4002$ ($0.4780$) & $0.990$ \\
+$10$ & $0.4274$ ($0.4360$ / $0.4680$) & $0.2200$ ($0.2920$) & $0.2035$ ($0.3804$) & $0.3045$ ($0.4449$) & $0.4076$ ($0.4627$) & $0.995$ \\
+\rowcolor{RowShade}
+$11$ & $0.4247$ ($0.4308$ / $0.4616$) & $0.2190$ ($0.2822$) & $0.1678$ ($0.3285$) & $0.3251$ ($0.4371$) & $0.3991$ ($0.4580$) & $0.985$ \\
+$12$ & $0.4207$ ($0.4282$ / $0.4508$) & $0.2164$ ($0.2705$) & $0.1498$ ($0.3324$) & $0.3052$ ($0.4373$) & $0.4107$ ($0.4511$) & $1.000$ \\
+\rowcolor{RowShade}
+$13$ & $0.4204$ ($0.4275$ / $0.4494$) & $0.2144$ ($0.2615$) & $0.1498$ ($0.3236$) & $0.3090$ ($0.4367$) & $0.4104$ ($0.4470$) & $0.995$ \\
+$14$ & $0.4189$ ($0.4237$ / $0.4411$) & $0.2112$ ($0.2590$) & $0.1800$ ($0.3659$) & $0.3046$ ($0.4306$) & $0.4132$ ($0.4383$) & $0.995$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+%======================================================================
+\section{Formal Verification, Anti-Vacuity Audits, and Reproducibility}
+\label{sec:verify}
+%======================================================================
+
+All Lean developments in this unified archive use official \texttt{Lean~4.37.0}~\cite{MouraUllrich2021} (\texttt{Init} only, zero \texttt{Mathlib}, zero \texttt{sorry}, zero \texttt{native\_decide}) and are independently audited across \texttt{x86\_64} and \texttt{aarch64} with fresh kernel replay (\texttt{leanchecker -{}-fresh}) and specification-mutation anti-vacuity sweeps (Table~\ref{tab:verify}).
+
+\begin{table}[htbp]
+\centering
+\caption{Summary of dual-ISA \texttt{Lean~4.37.0} kernel verification and specification-mutation audits across the unified archive.}
+\label{tab:verify}
+\scriptsize
+\setlength{\tabcolsep}{4.5pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\textwidth}{@{}l>{\raggedright\arraybackslash}p{2.9cm}rr>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Library} & \textbf{Scope} & \textbf{Dual-ISA Kernel} & \textbf{Mutation Audit} & \textbf{Status / Notes} \\
+\midrule
+\texttt{InterlaceDesert} (\texttt{v1.0.0}) & $18$ mods, $2{,}219$\,L, $19$ decls & \texttt{PASS} ($0$/$0$) & $21+14+104$ killed ($0$ surv.) & Verified identically on \texttt{x86\_64} \& \texttt{aarch64}; std.\ axioms only \\
+\rowcolor{RowShade}
+\texttt{GraphStateRigidity} (\texttt{v2.0.0}) & $10$ mods, $1{,}545$\,L, $48$ decls & \texttt{PASS} ($0$/$0$) & $28+14+120/123$ killed & $3$ benign internal-helper survivors; $0$ untriaged FA \\
+\texttt{StabilizerRigidity} (\texttt{S26}) & $26$ decls, $42$ mods, $4{,}862$\,L & \texttt{PASS} ($0$/$0$) & $30+14+289/294$ killed & $106/106$ stmt match; $5$ benign surv.\ ($0$ untriaged FA) \\
+\rowcolor{RowShade}
+\texttt{StabilizerHalfLaw} (\texttt{v3.0.0}) & $9$ decls, $49$ mods, $6{,}320$\,L & \texttt{PASS} ($0$/$0$) & $14+8+91/97$ killed & $52/52$ stmt match; $6$ benign surv.\ ($0$ untriaged FA) \\
+\texttt{CircleSharp} (\texttt{r2}) & $2$ decls (on unmod.\ \texttt{v2}) & \texttt{PASS} ($0$/$0$) & $7/7$ ($6$ false, $1$ sem.) & Formal sharpness $\forall n \ge 7$ (\nolinkurl{circle_sharp_all}); ties type-checked \\
+\rowcolor{RowShade}
+\texttt{ChainCeiling} (leaf \texttt{r2}, \texttt{v1.0.0}) & $6$ decls (on unmod.\ \texttt{S26}) & \texttt{PASS} ($0$/$0$) & $12/12$ false/vac.\ killed & Parametric $T_4$ reduction ($M_4(11)\!\le\!604 \Rightarrow 10444$, $M_4(12)\!\le\!1208 \Rightarrow 10392$, conditional); README gate PASS \\
+\texttt{NineCeiling} (leaf \texttt{r2}, \texttt{v1.0.0}) & $7$ decls, $21$ mods (unmod.\ \texttt{HL}) & \texttt{PASS} ($0$/$0$) & $6/6$ false + $1$ true ctrl & Kernel-checked $19{,}683\,Q_0 \le 9{,}432 \cdot 3^n$ ($\forall n \ge 9$, $1{,}792$ ext.; untrusted gen.) \\
+\rowcolor{RowShade}
+\texttt{Extras/Ternary} ($\mathbb{F}_3$) & $3$ decls, $207$\,L & \texttt{PASS} ($0$/$0$) & $8/8$ killed (both ISAs) & $5 \times 5$ $\mathbb{F}_3$ matrix counts only (no qutrit-state claim); $120/120$ joint dual-ISA PASS \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Conclusion and Open Problems}
+\label{sec:conclusion}
+We have established and formalized in pure-core \texttt{Lean~4.37.0} (shipped as six independent, unmodified Lake packages plus the verified \texttt{Extras} target totaling $120$ kernel-checked declarations) a unified rigidity theory linking binary principal nullity, vertex-nullity interlace polynomials, circle graphs, binary delta-matroids (empty twist), local Pauli parity checks on $n$-qubit stabilizer states---including the unconditional kernel-checked sub-$1/2$ half-law $6561\,Q_0(F) \le 3256 \cdot 3^n$ for all $n \ge 8$, the kernel-checked nine-site ceiling $19{,}683\,Q_0(F) \le 9{,}432 \cdot 3^n$ for all $n \ge 9$ (\texttt{NineCeiling}), formal all-orders sharpness ($\forall n \ge 7$) of the $5/16$ circle-graph ceiling, and the parametric conditional four-check reduction \texttt{chain\_ceiling}---and a $5 \times 5$ $\mathbb{F}_3$ principal-determinant contrast. Two concrete directions remain open: (1)~determining the exact four-check threshold $T_4$ inside the unconditional formal bracket $[9{,}664,\, 10{,}455]/32{,}768$ \LeanTag{} (tightened outside Lean, conditional on the exhaustive $11$-vertex census $M_4(11) = 604$ \EnumTag{}, to $T_4 \le 10{,}444/32{,}768$ via the kernel-checked implication \nolinkurl{ceiling_from_eleven}, removing Lemma-R dependence at order $11$ only; and conditionally to $10{,}392/32{,}768$ under the written Lemma~R and the $12$-vertex GPU computation \EnumTag{})---including formalizing $M_4(11) \le 604$ inside Lean and eliminating Lemma~R at $n = 12$; and (2)~formalizing the sharper $n = 10$ exact maximum ($27744/59049$) and extending the full stabilizer framework to qutrit states.
+
+\clearpage
+\appendix
+\section{Claim-to-Artifact Traceability Map}
+\label{app:trace}
+
+\begin{table}[!htbp]
+\centering
+\caption{One-to-one traceability mapping every main paper claim to its exact verified Lean declaration or external computation.}
+\label{tab:trace}
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.14}
+\begin{tabularx}{\textwidth}{@{}l>{\raggedright\arraybackslash}p{2.15cm}>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Paper Claim} & \textbf{Basis} & \textbf{Exact Package \& Declaration / External Source} \\
+\midrule
+Prop.~\ref{prop:identities} (Identities) & \LeanTag & \texttt{InterlaceDesert.Solution}: \texttt{nullity\_counts}, \texttt{signed\_evaluation}, \texttt{parity\_balance}, \texttt{master\_identity}, \texttt{parity\_nullity}, \texttt{true\_twin\_double} \\
+\rowcolor{RowShade}
+Ex.~\ref{ex:sevenA} \& Fig.~\ref{fig:sevenA} (\texttt{sevenA}) & \LeanTag & \texttt{InterlaceDesert.Solution}: \texttt{seven\_vertex}, \texttt{sharp\_41\_128}; \texttt{GraphStateRigidity.Solution}: \texttt{sharp\_non\_circle} \\
+Thm.~\ref{thm:pauli} (Pauli Check Bijection) & \LeanTag & \texttt{GraphStateRigidity.Solution}: \texttt{check\_count}, \nolinkurl{deterministic_iff}, \nolinkurl{independent_iff}, \nolinkurl{correlation_free}, \texttt{free\_iff}, \texttt{free\_eq} \\
+\rowcolor{RowShade}
+\S\ref{sec:quantum} Pauli/Stabilizer Foundations ($28$ decls) & \LeanTag & \texttt{GraphStateRigidity.Solution}: \texttt{mul\_assoc}, \nolinkurl{pauli_group}, \texttt{commutation}, \nolinkurl{gen_commute}, \nolinkurl{gen_square}, \texttt{K\_form}, \texttt{K\_zero}, \texttt{K\_add}, \nolinkurl{K_generator}, \texttt{amplitude}, \nolinkurl{K_stabilizes}, \texttt{stabilizer}, \texttt{faithful}, \texttt{principal}, \nolinkurl{measurable_iff}, \nolinkurl{check_bijection}, \texttt{y\_free}, \nolinkurl{parity_check}, \nolinkurl{outcome_faithful}, \nolinkurl{check_closed}, \texttt{had\_twice}, \nolinkurl{measurement_iff}, \nolinkurl{outcome_exists}, \nolinkurl{expand_support}, \nolinkurl{read_expand}, \nolinkurl{expand_read}, \nolinkurl{settings_complete}, \nolinkurl{interval_rule} \\
+Thm.~\ref{thm:normal-form} (Graph Normal Form) & \LeanTag & \texttt{StabilizerRigidity.Solution}: \nolinkurl{graph_normal_form}, \nolinkurl{local_invariance}, \nolinkurl{local_complementation}, \nolinkurl{graph_state_pauli}, \texttt{frame\_rank} \\
+Lemma~\ref{lem:func} (Kernel Multiplicity) & \LeanTag & \texttt{InterlaceDesert.Solution}: \nolinkurl{kernel_functionals}, \texttt{even\_count}, \texttt{kernel\_mult}, \nolinkurl{exact_multiplicity}, \texttt{four\_triples}; \texttt{GraphStateRigidity.Solution}: \texttt{multiplicity} \\
+\rowcolor{RowShade}
+Thm.~\ref{thm:desert41} \& \ref{thm:band} ($41/128$ + Band) & \LeanTag & \texttt{InterlaceDesert.Solution}: \nolinkurl{spectral_desert_41_128}, \nolinkurl{desert_candidates}, \nolinkurl{desert_attainment}, \nolinkurl{exponential_deficit}, \nolinkurl{second_hole_unconditional}, \texttt{three\_holes}; \texttt{GraphStateRigidity.Solution}: \texttt{ceiling}, \texttt{sharp}, \texttt{seen\_iff}, \texttt{exact\_desert}, \nolinkurl{candidate_formula} \\
+Thm.~\ref{thm:circle} \& \ref{thm:circle-sharp} ($5/16$ Circle + $\forall n \ge 7$) & \LeanTag & \texttt{GraphStateRigidity.Solution}: \nolinkurl{circle_separation}, \texttt{circle\_state}, \nolinkurl{sharp_non_circle}, \texttt{obstruction}; \texttt{CircleSharp}: \nolinkurl{circle_sharp_seven}, \nolinkurl{circle_sharp_all} ($2$ decls, formal $\forall n \ge 7$) \\
+\rowcolor{RowShade}
+Thm.~\ref{thm:closed} ($A+I$ Mod-$4$ Rules) & \LeanTag & \texttt{GraphStateRigidity.Solution}: \texttt{closed\_parity} (classical), \texttt{closed\_odd}, \texttt{closed\_even}, \nolinkurl{closed_principal} ($\{Y,Z\}$ reading \WrittenTag{}) \\
+Thm.~\ref{thm:deltamatroid} ($41/64$ Delta-Matroid) & \LeanTag & \texttt{StabilizerRigidity.Solution}: \nolinkurl{border_bijection}, \texttt{border\_pair}, \nolinkurl{border_polynomial}, \nolinkurl{delta_matroid_41_64}, \texttt{delta\_sharp}, \nolinkurl{delta_open_band} \\
+\rowcolor{RowShade}
+Thm.~\ref{thm:cliff2} ($M_4(7)=32$ + Cliffs) & \LeanTag & \texttt{StabilizerRigidity.Solution}: \texttt{seven\_maximum}, \nolinkurl{empty_face_cliff} ($10455/32768$), \texttt{one\_step\_four}, \nolinkurl{split_above_fifteen}, \texttt{seven\_deficit}, \nolinkurl{second_cliff_c4} ($10487/32768$, $n\ge 15$), \texttt{witness\_604}; \texttt{ChainCeiling} ($6$ decls): \nolinkurl{chain_ceiling}, \nolinkurl{ceiling_from_seven}, \nolinkurl{ceiling_from_eleven}, \nolinkurl{ceiling_from_twelve}, \nolinkurl{base_eleven_tight}, \nolinkurl{witness_in_bracket} \\
+Remark~\ref{rem:gpu-term4} ($n\!=\!11$ Census + \texttt{ceiling\_from\_eleven}) & \LeanTag{} + \EnumTag & Implication \nolinkurl{ceiling_from_eleven} \LeanTag{} + exhaustive $11$-vertex census base \EnumTag{} ($1{,}018{,}997{,}864$ graphs, $M_4(11) = 604$ across $377$ classes, $0/102{,}363$ mismatches $\Rightarrow T_4 \le 10{,}444/32{,}768$, no Lemma-R at $n\!=\!11$); plus $\mathrm{Term}_4(11) = 604$ ($692{,}060{,}160$) and $\mathrm{Term}_4(12) = 1{,}208$ ($44{,}291{,}850{,}240$, $10{,}392/32{,}768$ cond.\ on written Lemma~R) \\
+\S6.3 \& Thm.~\ref{thm:ternary} ($3^n$ Rigidity) & \LeanTag & \texttt{StabilizerRigidity.Solution}: \nolinkurl{three_axis_law}, \nolinkurl{signed_cancellation}, \nolinkurl{ternary_settings}, \nolinkurl{check_multiplicity}, \nolinkurl{ternary_ceiling}, \texttt{ceiling\_sharp}, \nolinkurl{three_check_cliff} ($1184/2187$ under $\ge 3$ checks), \nolinkurl{ternary_reduction} \\
+\rowcolor{RowShade}
+Thm.~\ref{thm:half-law} ($n \ge 8$ Half-Law + Pair) & \LeanTag & \texttt{StabilizerHalfLaw.Solution} ($9$ decls): \texttt{settings}, \nolinkurl{correlation_free}, \nolinkurl{graph_bound}, \texttt{scaled}, \nolinkurl{half_law}, \nolinkurl{zero_iff}, \nolinkurl{optimal_distance}, \texttt{pair}, \texttt{sharp} \\
+Thm.~\ref{thm:nine-ceiling} ($n \ge 9$ Nine-Site Ceiling) & \LeanTag & \texttt{NineCeiling} ($7$ decls, on unmod.\ \texttt{StabilizerHalfLaw}): \texttt{graph\_nine}, \texttt{scaled\_nine}, \texttt{nine\_law}, \texttt{nine\_sharp}, \texttt{nineValue}, \nolinkurl{nine_not_lower}, \nolinkurl{graph_eight_again} (untrusted gen.; $120$ decls total) \\
+\rowcolor{RowShade}
+Thm.~\ref{thm:f3-extras} ($\mathbb{F}_3$ $5 \times 5$ Contrast) & \LeanTag & \texttt{StabilizerHalfLaw} (\texttt{Extras/Ternary.lean}, $3$ decls): \texttt{binary\_gap}, \nolinkurl{signed_examples}, \nolinkurl{lc_changes_two_axes} (no qutrit-state claim) \\
+Table~\ref{tab:ternary-enum} (Census Maxima) & \EnumTag & External finite censuses ($n \in \{1..3,5..7,10\}$; $M_{10} = 27{,}744$) + $2^{28}$ independent $M_8 = 3{,}256$ cross-check (outside Lean; $M_4, M_8, M_9$ are \LeanTag{}) \\
+Table~\ref{tab:bench} \& \S\ref{subsec:bench-concrete} ($79$ States) & \EnumTag & External exact computation across $79$ concrete code and graph states up to $n = 16$ (brute-force matched for $n \le 8$; empirical, outside Lean) \\
+\rowcolor{RowShade}
+Table~\ref{tab:bench-random} \& \S\ref{subsec:bench-random} ($2{,}800$ Random States) & \EnumTag & External exact counts across $2{,}800$ seeded random states ($n = 8\text{--}14$, $G(n, 1/2)$ and brickwork depths $\lfloor n/2 \rfloor, n, 2n$; empirical, outside Lean, sampled (seeded); $95/95$ cross-host bit-identical) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\clearpage
 {\footnotesize
 \bibliographystyle{plain}
 \bibliography{references}

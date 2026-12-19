@@ -1,0 +1,20 @@
+{
+  "challenge_module": "StabilizerHalfLaw.Challenge",
+  "solution_module": "StabilizerHalfLaw.Solution",
+  "theorem_names": [
+    "StabilizerHalfLaw.settings",
+    "StabilizerHalfLaw.correlation_free",
+    "StabilizerHalfLaw.graph_bound",
+    "StabilizerHalfLaw.scaled",
+    "StabilizerHalfLaw.half_law",
+    "StabilizerHalfLaw.zero_iff",
+    "StabilizerHalfLaw.optimal_distance",
+    "StabilizerHalfLaw.pair",
+    "StabilizerHalfLaw.sharp"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

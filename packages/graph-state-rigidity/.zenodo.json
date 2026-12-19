@@ -1,0 +1,24 @@
+{
+  "title": "Graph-state parity checks, circle graphs and closed adjacency",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "description": "Version 2.0.0, superseding version 1.0.0 (doi:10.5281/zenodo.25393743) of concept doi:10.5281/zenodo.25393742; the complete v1.0.0 development is included with all 18 modules byte-identical. Pure-core Lean 4.37.0 formalization (Init only, zero Mathlib, zero sorry, zero native_decide; 28 modules, 3,764 lines, 283 theorems, 48 main declarations) of graph-state parity checks. For the graph state of a simple graph G on n vertices, a local setting measures X on a set S and Z elsewhere; its deterministic parities correspond to the binary principal kernel of the adjacency matrix on S, so a setting has exactly 2^d(S) signed checks and the correlation-free settings are counted by q_N(G;1) = c_0. If some setting supports three independent checks, at most 41 * 2^(n-7) settings are correlation-free, attained at every order n >= 7; for n >= 7 the counts strictly between 41 * 2^(n-7) and 2^n/3 are exactly (2^n - 2^t)/3 with 0 <= t <= n-6 and t of the parity of n, floor(n/2) - 2 values (exact_desert); for circle graphs the ceiling is 40 * 2^(n-7) (5/16), and a graph attaining 41/128 is never a circle graph. Sharpness of 5/16 for circle graphs is computational at n = 7 only (a 7-chord diagram with histogram (40,62,24,2)). Further results: the multiplicity bound 2^max(0, n - (2^k - 1)) for every threshold k, and for the nonsingular principal submatrices of A + I a parity criterion and the exclusion of 2 mod 4 at even order. Prior work: the identification of q_N(G;1) with flat spectra, equivalently correlation-free X/Z settings, is in substance due to C. Riera and M. G. Parker (doi:10.1007/11779360_31; see L. E. Danielsen and M. G. Parker, arXiv:0804.2576); graph-state stabilizers and Pauli measurements follow M. Hein, J. Eisert and H. J. Briegel (arXiv:quant-ph/0307130), Hein et al. (arXiv:quant-ph/0602096) and M. Van den Nest, J. Dehaene and B. De Moor (arXiv:quant-ph/0308151); the interlace polynomial via nullities and isotropic systems is due to M. Aigner and H. van der Holst (doi:10.1016/j.laa.2003.06.010), A. Bouchet (doi:10.1016/S0195-6698(87)80027-6; doi:10.1016/0095-8956(88)90055-x) and J. A. Ellis-Monaghan and I. Sarmiento (arXiv:math/0606641; arXiv:math/0604088); true-twin doubling is Proposition 38 of R. Arratia, B. Bollobas and G. B. Sorkin (arXiv:math/0209045); the spectrum above one third and the rank-dependent gap are due to D. Li and Q. Yan (arXiv:2612.28130v1, Theorems 2 and 4, Corollary 12), and the parity criterion is a corollary of their Lemma 6 and Proposition 7; the evaluation at -1 is due to Balister, Bollobas, Cutler and Pebody (doi:10.1006/eujc.2002.0602); the hole J_n - 2 is in doi:10.5281/zenodo.25390478. The 41/128 ceiling and sharpness in the setting language, the 5/16 circle ceiling and the separation sharp_non_circle, the band classification, the multiplicity bound and closed_even are not stated in arXiv:2612.28130, arXiv:0804.2576 or doi:10.1007/11779360_31; priority unassessed. No prior Lean 4 formalization of the correlation-free Pauli-setting count of graph states, its 41/128 and 5/16 ceilings or the band classification was found in dated searches of GitHub and Palomar (December 18, 2026); absence of a hit does not establish global priority. Verified identically on x86_64 and aarch64 (lake build 0 warnings, leanchecker --fresh exit 0, 48/48 standard axiom reports within {propext, Classical.choice, Quot.sound}, all 112 declarations of a separate statement file matching verbatim) with 28/28 false-statement kills, 14/14 false-definition kills and 120/123 automated mutation kills; the 3 surviving mutations alter only an auxiliary helper or an unused internal hypothesis (0 untriaged falsifying alarms).",
+  "creators": [
+    {
+      "name": "Crick, Keven",
+      "affiliation": "Independent Researcher",
+      "orcid": "0009-0005-1705-5205"
+    }
+  ],
+  "keywords": [
+    "graph states",
+    "stabilizer formalism",
+    "Pauli measurements",
+    "interlace polynomial",
+    "circle graphs",
+    "Lean 4",
+    "formal verification"
+  ],
+  "license": "apache-2.0",
+  "access_right": "open"
+}

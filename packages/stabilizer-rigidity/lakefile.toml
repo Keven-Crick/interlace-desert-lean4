@@ -1,0 +1,8 @@
+name = "StabilizerRigidity"
+version = "1.0.0"
+defaultTargets = ["StabilizerRigidity"]
+
+[[lean_lib]]
+name = "StabilizerRigidity"
+globs = ["StabilizerRigidity.+", "InterlaceDesert.+"]
+roots = ["StabilizerRigidity","InterlaceDesert"]

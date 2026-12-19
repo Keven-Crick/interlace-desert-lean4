@@ -1,0 +1,10 @@
+name = "NineCeiling"
+version = "1.0.0"
+defaultTargets = ["NineCeiling"]
+
+[[require]]
+name = "StabilizerHalfLaw"
+path = "../StabilizerHalfLaw"
+
+[[lean_lib]]
+name = "NineCeiling"

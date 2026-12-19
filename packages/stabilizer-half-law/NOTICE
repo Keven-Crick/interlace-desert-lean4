@@ -1,0 +1,5 @@
+StabilizerHalfLaw
+Copyright 2026 Keven Crick
+Licensed under Apache-2.0.
+Includes portions of StabilizerRigidity by Keven Crick, which includes
+and adapts work from InterlaceDesert and GraphStateRigidity by Keven Crick.

@@ -1,128 +1,78 @@
-# Graph-state parity checks, circle graphs and closed adjacency
+# Principal nullity, graph-state parity checks and local Pauli settings (Lean 4), version 3.0.0
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25394269.svg)](https://doi.org/10.5281/zenodo.25394269) · **Zenodo (PDF + archive):** [10.5281/zenodo.25394269](https://zenodo.org/records/25394269) (Concept DOI: [10.5281/zenodo.25393742](https://doi.org/10.5281/zenodo.25393742)) · **Writeup:** [kevencrick.com/p/interlace-desert-lean4/](https://kevencrick.com/p/interlace-desert-lean4/)
+**Keven Crick** · ORCID 0009-0005-1705-5205
 
-**Keven Crick** · [ORCID 0009-0005-1705-5205](https://orcid.org/0009-0005-1705-5205)
-Lean 4.37.0 · core library only (`Init`) · Apache-2.0 · version 2.0.0
+Version 3.0.0 of concept doi:10.5281/zenodo.25393742 (version 1.0.0: doi:10.5281/zenodo.25393743; version 2.0.0: doi:10.5281/zenodo.25394269). Licensed under Apache-2.0 (see `LICENSE` and the `NOTICE` files of the two stabilizer packages).
 
-**Version 2.0.0 supersedes version 1.0.0 (doi:10.5281/zenodo.25393743) of this concept (doi:10.5281/zenodo.25393742).** It is an expanded Lean project. Its `InterlaceDesert/` library is the complete v1.0.0 development, with all 18 modules byte-identical to v1.0.0, and the new `GraphStateRigidity/` library builds on it. See [CHANGELOG.md](CHANGELOG.md).
+## Contents
 
-## Results
+| Path | Content |
+|---|---|
+| `packages/graph-state-rigidity/` | The version 2.0.0 tree, byte-identical as published: InterlaceDesert (19 declarations) and GraphStateRigidity (48 declarations), with its own README, checksums and metadata |
+| `packages/stabilizer-rigidity/` | StabilizerRigidity (26 declarations): Lean sources, statement file `StabilizerRigidity/Challenge.lean`, `lakefile.toml`, `lake-manifest.json`, `lean-toolchain`, `comparator.json`, `tests/Audit.lean`, the mathematical note `StabilizerRigidity.md`, `LICENSE` and `NOTICE`, each byte-identical to the author's package |
+| `packages/stabilizer-half-law/` | StabilizerHalfLaw (9 declarations): Lean sources, statement file `StabilizerHalfLaw/Challenge.lean`, `Audit.lean`, `lakefile.toml`, `lake-manifest.json`, `lean-toolchain`, `comparator.json`, `LICENSE` and `NOTICE`, each byte-identical to the author's package |
+| `packages/circle-sharp/` | CircleSharp (2 declarations): a companion Lake project that requires `packages/graph-state-rigidity/` unmodified and proves equality in the 5/16 circle-graph bound of version 2.0.0 at seven vertices and at every larger order; with its own README, checksums and `LICENSE` |
+| `packages/chain-ceiling/` | ChainCeiling (6 declarations): a companion Lake project that requires the StabilizerRigidity package unmodified and proves a parametric chain ceiling for graphs with a principal nullity at least four; with its own README, checksums, metadata and `LICENSE` |
+| `packages/nine-ceiling/` | NineCeiling (7 declarations): a companion Lake project that requires the StabilizerHalfLaw package unmodified and proves the nine-site bound 9432/19683 for every n ≥ 9; with its own README, checksums, metadata, `LICENSE` and its untrusted certificate generator under `untrusted/` (not part of the proof) |
+| `packages/stabilizer-half-law/Extras/` | The Extras target of StabilizerHalfLaw (3 declarations, `Ternary.lean` and `Audit.lean`, byte-identical to the author's package): counts of nonsingular principal submatrices over F_3 for five-vertex symmetric matrices; compiled and checked on its own |
+| `repro/verify_all.py` | Check of the three packages and of circle-sharp, each as its own Lake project, and of the Extras target (120 declarations in total) |
+| `repro/challenges/` | The statement files of InterlaceDesert (19), GraphStateRigidity (48), CircleSharp (2; it imports `GraphStateRigidity.Solution`), ChainCeiling (6; it imports `StabilizerRigidity.Solution` and `InterlaceDesert.Solution` and repeats the definition `b` verbatim), NineCeiling (7; it imports modules of StabilizerHalfLaw and StabilizerRigidity and repeats the witness graph `g9` verbatim) and the Extras target (3; self-contained, Init only) |
+| `repro/stabilizer-rigidity.SHA256SUMS`, `repro/stabilizer-half-law.SHA256SUMS` | The author's original checksum lines for the included files of the two stabilizer packages |
 
-Let $G$ be a simple graph on $n$ vertices with binary adjacency matrix $A$. Write $d(S)=\dim\ker A[S]$ over $\mathbb F_2$, $c_j=|\{S:d(S)=j\}|$ and $q_N(G;x)=\sum_S(x-1)^{d(S)}$, so $c_0=q_N(G;1)$. The empty principal matrix counts as nonsingular. Put $r=\dim\ker(I+A)$ and $B(n,r)=(2^n-(-1)^n(-2)^r)/3$.
-
-Consider the graph state $|G\rangle$, whose computational amplitudes are proportional to $(-1)^{e(b)}$, where $e(b)$ is the parity of the number of edges induced by $b$. A **setting** measures $X$ on a vertex set $S$ and $Z$ on the rest. A parity of outcomes is **deterministic** if it is constant on every possible outcome. A setting is **correlation-free** if no nonempty set of outcomes has a deterministic parity.
-
-- **Checks are principal kernels.**
-  - The deterministic parities of the setting $S$ correspond bijectively to $\ker A[S]$. There are exactly $2^{d(S)}$ signed checks, the identity included (`check_count`, `deterministic_iff`, `measurement_iff`).
-  - A setting supports $k$ independent checks iff $k\le d(S)$ (`independent_iff`).
-  - The correlation-free settings are counted by $c_0$ (`free_eq`, `correlation_free`).
-- **Multiplicity.** If some setting supports $k$ independent checks, then at least $2^{\max(0,n-(2^k-1))}$ settings do (`multiplicity`).
-- **Ceiling.** If some setting supports three independent checks, equivalently some principal nullity is at least three, then $128\cdot\#\{\text{correlation-free settings}\}\le41\cdot2^n$ (`ceiling`, `seen_iff`). For every $d\ge7$ there is a graph of order $d$ that attains $41\cdot2^{d-7}$ (`sharp`).
-- **The band below one third.** For $d\ge7$, `exact_desert` states:
-  - `(candidates d).Nodup ∧ (candidates d).length = d/2-2 ∧ ∀ m : Int, m ∈ candidates d ↔ 41*2^d < 128*m ∧ 3*m < 2^d ∧ ∃ G : Graph, n G = d ∧ free G = m`
-  - Here `candidates d` lists $B(d,t)=(2^d-2^t)/3$ for $t\equiv d\pmod 2$, $0\le t\le d-6$ (`candidate_formula`).
-  - So the attainable counts strictly between $41\cdot2^{d-7}$ and $2^d/3$ are exactly these $\lfloor d/2\rfloor-2$ distinct values. In v2.0.0 this count is a formal statement.
-- **Circle graphs.** The package defines circle graphs as interlace graphs of double-occurrence words (`Circle`, `interval_rule`).
-  - **Ceiling:** under the same three-check hypothesis, a circle graph has $16\,c_0\le5\cdot2^n$. For $n\ge7$ this means at most $40\cdot2^{n-7}$ correlation-free settings (`circle_separation`, `circle_state`, `obstruction`).
-  - **Separation:** for every $d\ge7$ there is a graph of order $d$ that attains $41\cdot2^{d-7}$ and is not a circle graph (`sharp_non_circle`).
-  - **Sharpness of 5/16 is computational, not formal.** It rests on the $n=7$ chord diagram with endpoint pairs $(0,3),(1,5),(2,9),(4,11),(6,10),(7,12),(8,13)$, whose interlace graph has histogram $(40,62,24,2)$. This value was checked by the author's enumeration of all 135,135 pairings of 14 points and re-checked by the verifying lab. No sharpness theorem for circle graphs is among the formal statements.
-- **Closed adjacency.** Let $\operatorname{ns}$ be the number of nonsingular principal submatrices of $A+I$.
-  - $\operatorname{ns}$ is even iff $A$ is singular (`closed_parity`), and at odd order $\operatorname{ns}$ is even (`closed_odd`).
-  - At even order $\operatorname{ns}\not\equiv2\pmod 4$ (`closed_even`; see also `closed_principal`).
-- **The Pauli layer.** The package proves:
-  - the Pauli group laws in the normal form $i^k X^xZ^z$ (`mul_assoc`, `pauli_group`, `commutation`);
-  - the generators $K_v=X_v Z^{N(v)}$ (`gen_commute`, `gen_square`, `K_generator`);
-  - the products $K_x=(-1)^{e(x)}X^xZ^{Ax}$ (`K_form`, `K_zero`, `K_add`, `amplitude`);
-  - that the stabilizer of $|G\rangle$ is exactly $\{K_x\}$ (`K_stabilizes`, `stabilizer`, `faithful`);
-  - a measurement semantics through unnormalized Hadamards (`had_twice`, `outcome_exists`).
-
-## Prior work and credits
-
-- **Flat spectra.** The identity "correlation-free {X,Z} settings = $q_N(G;1)$" is in substance due to C. Riera and M. G. Parker, *One and two-variable interlace polynomials: a spectral interpretation*, LNCS 3969 (2006) 397–411, doi:10.1007/11779360_31. As L. E. Danielsen and M. G. Parker, *Interlace polynomials: enumeration, unimodality and connections to codes*, arXiv:0804.2576, put it, $q(G,1)$ counts flat spectra of the graph state with respect to a set of local transforms. `free_eq` is a formal proof of this statement in the {X,Z} setting language.
-- **Graph-state stabilizers and Pauli measurements.** These follow M. Hein, J. Eisert and H. J. Briegel, *Multi-party entanglement in graph states*, arXiv:quant-ph/0307130, and M. Hein, W. Dür, J. Eisert, R. Raussendorf, M. Van den Nest and H.-J. Briegel, *Entanglement in graph states and its applications*, arXiv:quant-ph/0602096. Local Clifford equivalence and local complementation are due to M. Van den Nest, J. Dehaene and B. De Moor, arXiv:quant-ph/0308151.
-- **The interlace polynomial through GF(2) nullities and isotropic systems.** See:
-  - M. Aigner and H. van der Holst, *Interlace polynomials*, Linear Algebra Appl., doi:10.1016/j.laa.2003.06.010;
-  - A. Bouchet, *Isotropic systems*, European J. Combin., doi:10.1016/S0195-6698(87)80027-6, and *Graphic presentations of isotropic systems*, J. Combin. Theory Ser. B, doi:10.1016/0095-8956(88)90055-x;
-  - J. A. Ellis-Monaghan and I. Sarmiento, *Isotropic systems and the interlace polynomial*, arXiv:math/0606641, and *Distance hereditary graphs and the interlace polynomial*, arXiv:math/0604088 (Corollary 4.14).
-- **Interlace polynomial and true twins.** R. Arratia, B. Bollobás and G. B. Sorkin, *The interlace polynomial of a graph*, arXiv:math/0209045. Proposition 38 is the clique-replacement (true-twin) identity used for sharpness.
-- **Values above one third.** D. Li and Q. Yan, *A proof of the Arratia–Bollobás–Sorkin conjecture on the interlace polynomial*, arXiv:2612.28130v1.
-  - Theorems 2 and 4 and Corollary 12 cover the spectrum above one third, the rank-dependent gap and its equality case.
-  - The parity criterion of the inherited v1 library is a corollary of their Lemma 6 and Proposition 7.
-- **The evaluation at −1.** P. N. Balister, B. Bollobás, J. Cutler and L. Pebody, *The interlace polynomial of graphs at −1*, Eur. J. Combin. 23(7) (2002) 761–767, doi:10.1006/eujc.2002.0602.
-- **Earlier records by the author.**
-  - doi:10.5281/zenodo.25393743 (v1.0.0 of this concept), whose 41/128 threshold and band results are reused here.
-  - doi:10.5281/zenodo.25390478 (concept doi:10.5281/zenodo.25390477), for the hole $J_n-2$, $n\ge8$.
-- **Closed adjacency.** The parity statement `closed_parity` follows from the classical expansion of $\det(I+M)$ in principal minors. `closed_odd` is immediate.
-- **What is new here.** The following are not stated in arXiv:2612.28130, arXiv:0804.2576 or doi:10.1007/11779360_31; priority unassessed:
-  - the 41/128 ceiling and its sharpness in the correlation-free-setting language;
-  - the 5/16 ceiling for circle graphs and the separation `sharp_non_circle`;
-  - the classification of the band below one third;
-  - the multiplicity bound;
-  - `closed_even`.
-- **Prior formalizations.** No prior Lean 4 formalization of the correlation-free Pauli-setting count of graph states, its 41/128 and 5/16 ceilings or the band classification was found in dated searches of GitHub and Palomar (December 18, 2026); absence of a hit does not establish global priority.
-
-## Definitions
-
-The definitions are in [InterlaceDesert/Defs.lean](InterlaceDesert/Defs.lean) (graphs, kernels, counts; unchanged from v1.0.0) and [GraphStateRigidity/Model.lean](GraphStateRigidity/Model.lean).
-
-- **Pauli.** A `Pauli` is the normal form $i^{\mathrm{lo}+2\,\mathrm{neg}}X^xZ^z$ with binary masks. `mul` adds the masks and carries the phase $z\cdot x'$.
-- **Generators.** `gen G i` is $X_iZ^{N(i)}$. `K G x` is the product of the generators selected by $x$.
-- **Edge parity and stabilization.** `edges G V b` is the parity of the edges induced by $b$. `stabilizes G p` says that $p$ fixes the unnormalized state $\sum_b(-1)^{e(b)}|b\rangle$.
-- **Checks.** A `Check` for a setting is a stabilizing Pauli that has no $Z$ part at $X$ sites and no $X$ part at $Z$ sites.
-- **Measurement.** `measured` applies an unnormalized Hadamard at each $X$ site to the amplitude table. `Deterministic` asks for a constant parity on its support.
-- **Counts.** `Indep`, `many` and `free` count independent check families and correlation-free settings. `Setting G` is a function on the vertex positions.
-- **Circle graphs.** `Tour` and `Interlaces` describe a double-occurrence word and its interlace graph. `ClosedNS` and `ns` describe the closed system $A+I$.
-
-## Lean statements
-
-There are 48 main declarations, namespace `GraphStateRigidity`:
-
-`mul_assoc`, `pauli_group`, `commutation`, `gen_commute`, `gen_square`, `K_form`, `K_zero`, `K_add`, `K_generator`, `amplitude`, `K_stabilizes`, `stabilizer`, `faithful`, `principal`, `measurable_iff`, `check_bijection`, `y_free`, `parity_check`, `outcome_faithful`, `check_closed`, `had_twice`, `measurement_iff`, `outcome_exists`, `deterministic_iff`, `independent_iff`, `expand_support`, `read_expand`, `expand_read`, `settings_complete`, `seen_iff`, `multiplicity`, `free_iff`, `free_eq`, `ceiling`, `sharp`, `interval_rule`, `circle_separation`, `obstruction`, `closed_odd`, `closed_even`, `candidate_formula`, `exact_desert`, `circle_state`, `sharp_non_circle`, `closed_parity`, `correlation_free`, `check_count`, `closed_principal`.
-
-The development has 28 modules and 3,764 lines: 18 inherited `InterlaceDesert` modules and 10 `GraphStateRigidity` modules, with 283 theorems in total. The only kernel computations are five `decide +kernel` checks on one explicit seven-vertex graph, inherited unchanged from v1.0.0. The 19 v1.0.0 theorems remain available in `InterlaceDesert.Solution`.
-
-## Build and check
-
-Use the pinned toolchain (`leanprover/lean4:v4.37.0`). The package has no Lake dependencies.
-
-```bash
-sha256sum -c SHA256SUMS
-lake build GraphStateRigidity.Solution
-lake env leanchecker --fresh GraphStateRigidity.Solution
-```
+The three packages, circle-sharp, chain-ceiling and nine-ceiling are independent Lake projects, and the Extras target is compiled on its own (Init only). They are built, checked and replayed separately and no two are ever imported into one Lean environment; circle-sharp imports only `packages/graph-state-rigidity/`, chain-ceiling only the StabilizerRigidity package, and nine-ceiling only the StabilizerHalfLaw package, each through its own `lakefile.toml`. The `lakefile.toml` of chain-ceiling requires `../StabilizerRigidity-Lean437` (the directory name of the author's StabilizerRigidity package); it is left unchanged, and `repro/verify_all.py` builds chain-ceiling in a temporary directory next to an unmodified copy of `packages/stabilizer-rigidity/` placed under that name. To build it by hand, do the same: copy `packages/stabilizer-rigidity/` to `StabilizerRigidity-Lean437/` next to a copy of `packages/chain-ceiling/`. In the same way, the `lakefile.toml` of nine-ceiling requires `../StabilizerHalfLaw`; `repro/verify_all.py` builds it next to an unmodified copy of `packages/stabilizer-half-law/` placed under that name. Each contains its own copy of the 18 InterlaceDesert modules. In the two stabilizer packages `InterlaceDesert/Defs.lean` extends the shared definitions with the stabilizer vocabulary, and StabilizerHalfLaw also contains 22 StabilizerRigidity modules byte-identical to those of `packages/stabilizer-rigidity/`; both stabilizer packages define 36 fully qualified GraphStateRigidity names that also occur, with identical definitions and proofs, in `packages/graph-state-rigidity/`. Not included from the author's StabilizerRigidity package: `formalization.yaml`, `README.md`, `verify.sh`, `audit/`, and the finite-census programs and tables under `tests/` (all except `tests/Audit.lean`). Not included from the author's StabilizerHalfLaw package: `formalization.yaml`, `README.md`, `NOTE.md`, `verify.sh`, `verify-extras.sh` and `verification/`.
 
 ## Verification
 
-These sources were checked on 18 December 2026 with the pinned Lean 4.37.0 release on x86_64 and aarch64, in an independent lab run. The run used the original package, which also contains a separate statement file.
+With Lean 4.37.0 and its Lake on Linux, from this directory:
 
-- **Build.** `lake build GraphStateRigidity.Solution` exits 0 with no warnings on both architectures.
-- **Axioms.** `#print axioms` was run for each of the 48 declarations. Each reports only `propext`, `Classical.choice` and `Quot.sound`; seven of them use only `propext` and `Quot.sound`. The sets are identical on both architectures.
-- **Kernel replay.** `lake env leanchecker --fresh GraphStateRigidity.Solution` exits 0 on both architectures.
-- **Statements.** All 112 declarations of the separate statement file, 48 theorem statements and 64 definitions, appear verbatim in these sources.
-- **False statements are rejected.** All 28 deliberately false variants fail to check. Examples:
-  - 40/128 in place of 41/128;
-  - 4/16 in place of 5/16 for circle graphs;
-  - the wrong sign of $K_x$;
-  - the band length $d/2-1$;
-  - the closed counts modulo 2 and 4.
-- **Altered definitions are rejected.** All 14 altered definitions break the proof. Examples:
-  - a generator without its $Z$ part;
-  - a double-counted edge parity;
-  - swapped $X/Z$ roles;
-  - a wrong Hadamard sign;
-  - a tour without the double-occurrence condition;
-  - a closed system without the identity.
-- **Automated mutations.** A further automated run made 123 mutations across the nine `GraphStateRigidity` proof modules (every module except the definitions file `Model.lean`). 120 fail to check. The three that check change only an auxiliary counting helper inside `Circle.lean`, or drop an unused hypothesis of an internal lemma, and change no stated result.
-- **Independent checks of the definitions.** A separate re-implementation by the lab confirmed the definitions on 60 random graphs of order at most 5: $K_x$ fixes the state with sign $(-1)^{e(x)}$ and not with the opposite sign, and the correlation-free count equals $c_0$.
+```sh
+python3 repro/verify_all.py --lean-prefix /path/to/lean-4.37.0
+```
 
-## Licence
+The option `--only graph-state-rigidity,circle-sharp` (any of `graph-state-rigidity`, `stabilizer-rigidity`, `stabilizer-half-law`, `circle-sharp`, `chain-ceiling`, `nine-ceiling`, `extras`) restricts the builds to the named targets; the checksum, content and source checks always run in full. The option `--phases` (any of `build`, `axioms`, `statements`, `leanchecker`) restricts the per-target checks. Every Lean process runs with `LEAN_NUM_THREADS=1`.
 
-Apache-2.0. See [LICENSE](LICENSE).
+It checks all checksums, scans every Lean file for placeholders and unsafe constructs, builds `GraphStateRigidity.Solution`, `StabilizerRigidity.Solution` and `StabilizerHalfLaw.Solution` in three separate temporary copies with separate `lake build` runs, builds `CircleSharp` in a fourth copy beside an unmodified copy of `packages/graph-state-rigidity/`, builds `ChainCeiling` in a fifth copy beside an unmodified copy of `packages/stabilizer-rigidity/`, builds `NineCeiling` in a sixth copy beside an unmodified copy of `packages/stabilizer-half-law/`, compiles `Extras/Ternary.lean` in a seventh copy, prints the axioms of all 120 declarations (only `propext`, `Classical.choice`, `Quot.sound` are accepted), type-checks the ties of `circle_sharp_seven` and `circle_sharp_all` to `circle_separation` and `circle_state`, compares the fully elaborated type (`pp.all`) of every declaration with its statement file, and replays each solution with its own `leanchecker --fresh` run. All proof trees use only Init and local modules.
 
----
+## CircleSharp: scope
 
-## Manuscript & Fail-Closed Verification
+**Proved in Lean, at every order n ≥ 7:** `CircleSharp.circle_sharp_seven` gives a graph G with n G = 7, `Circle G` and `High G 3` and 16 · c G 0 = 5 · 2^7, and `CircleSharp.circle_sharp_all` gives, for every m ≥ 7, a graph G with n G = m, `Circle G`, `High G 3` and 16 · c G 0 = 5 · 2^m. This is equality in `GraphStateRigidity.circle_separation` under exactly its hypotheses, so the bound 5/16 is sharp at every n ≥ 7 (formal). The seven-vertex graph is the interlace graph of the chord diagram (0,3), (1,5), (2,9), (4,11), (6,10), (7,12), (8,13); circle membership is witnessed by an explicit double-occurrence word through the package's own `Tour` and `Interlaces`. The larger orders add true twins of vertex 0 (`InterlaceDesert.true_twin_double`); `CircleSharp.circle_twin` shows that a true twin of a vertex of a circle graph is again a circle graph, by placing an endpoint of the new vertex directly after each endpoint of the old one in the word. CircleSharp is a companion project prepared for this archive; it adds no definitions to version 2.0.0 and depends on it unmodified.
 
-- **Manuscript:** `latex/main.pdf` (sources in `latex/main.tex`, `latex/references.bib`, `latex/main.bbl`, Version `v2.0.0`, Apache-2.0)
-- **Fail-Closed Verification:** `python3 -IB repro/verify_all.py` (add `--lake /path/to/lake` for live build and `leanchecker --fresh`)
+## ChainCeiling: scope
+
+**Proved in Lean** (names as in `repro/challenges/ChainCeiling-Challenge.lean`): the parametric reduction `chain_ceiling`. If 7 ≤ n0 ≤ 15, 0 ≤ M, 128 M ≤ 41 · 2^n0 and every graph of order n0 with `High G 4` has c_0 ≤ M, then every graph G with `High G 4`, of any order, has 32768 · c_0(G) ≤ b(n0, M, 15) · 2^n, where b(n0, M, ·) starts at M at order n0 and adds 41 · 2^(k−7) from order k to k+1 up to order 15. With the base M_4(7) ≤ 32 proved in StabilizerRigidity (`seven_maximum`), `ceiling_from_seven` gives the constant 10487 at every order, matching `second_cliff_c4`. `ceiling_from_eleven` and `ceiling_from_twelve` give 10444 and 10392 **under hypotheses**: that every graph of order 11 (respectively 12) with `High G 4` has c_0 ≤ 604 (respectively 1208). These bases are hypotheses of the theorems, not proved here, so the constants 10444 and 10392 are conditional on computed bases. `base_eleven_tight` shows the order-11 base cannot be lowered to 603 (`witness_604` attains 604), and `witness_in_bracket` places that witness between 9664 and 10444.
+
+## NineCeiling: scope
+
+**Proved in Lean** (names as in `repro/challenges/NineCeiling-Challenge.lean`): for every pure binary stabilizer frame F on n ≥ 9 sites, 19683 · Q_0(F) ≤ 9432 · 3^n, equivalently 2187 · Q_0(F) ≤ 1048 · 3^n (`nine_law`, with `scaled_nine`); every 9-vertex graph frame has Q_0 ≤ 9432 (`graph_nine`); every 9-site frame has Q_0 ≤ 9432 and the graph `g9` attains 9432 (`nine_sharp`, `nineValue`), so the bound cannot be lowered to 9431 (`nine_not_lower`); and, as a consistency instance, the package's own order-8 table gives Q_0 ≤ 3256 for 8-vertex graph frames (`graph_eight_again`). The proof is the StabilizerHalfLaw method one order higher: certificate rows emitted by an untrusted generator (a parametrized copy of the StabilizerHalfLaw generator, which at order 8 reproduces that package's `Table.lean` byte for byte) are each checked by `decide +kernel`. The value 9432 for nine variables is in C. Riera, G. Petrides and M. G. Parker, arXiv:cs/0502050, Table II; here it is certified in Lean and propagated to every n ≥ 9.
+
+## Extras (StabilizerHalfLaw): scope
+
+**Proved in Lean** (names as in `repro/challenges/StabilizerHalfLaw-Extras-Challenge.lean`): F_3 principal-determinant counts for symmetric 5 × 5 matrices with zero diagonal and off-diagonal entries in {0, 1, 2}, where `ternaryCount` counts the subsets S of the five vertices (including the empty set) whose principal determinant is nonzero modulo 3. Six such matrices have counts 18, 19, 20, 21, 25, 26 (`signed_examples`); every 0/1 matrix has count at most 17 except the complete graph K_5, which has count 22 (`binary_gap`); and the parameter-one weighted local complementation at vertex 0 maps a 0/1 matrix of count 3 to a 0/1 matrix of count 5, so these counts are not invariant under it (`lc_changes_two_axes`). These are statements about determinants over F_3 only; no claim about qutrit stabilizer states, qutrit measurement settings or a four-axis count is made.
+
+## StabilizerRigidity: scope
+
+**Proved in Lean** (names as in `StabilizerRigidity/Challenge.lean`):
+
+- Looped symmetric binary matrices M of order m, equivalently the binary delta-matroid D(M) with feasible sets the nonsingular principal subsets (empty twist): the one-vertex lift and its inverse (`border_bijection`), paired nullities (`border_pair`), q_G(x) = x q_M(x) (`border_polynomial`); if some principal nullity is at least 2, at most 41/64 of the 2^m principal submatrices are nonsingular (`delta_matroid_41_64`), with equality at every m ≥ 6 (`delta_sharp`), and the attainable counts in the open band below 2/3 are classified exactly (`delta_open_band`).
+- Simple graphs with some principal nullity at least 4: c_0 ≤ (10455/32768) 2^n at every order (`empty_face_cliff`); c_0 ≤ (10487/32768) 2^n for n ≥ 15 (`second_cliff_c4`); the maximum at order 7 is 32 (`seven_maximum`); c_0 + 9 ≤ 41 · 2^(n−7) for n ≥ 7 (`seven_deficit`); a one-vertex recurrence (`one_step_four`); a doubling step above order 15 (`split_above_fifteen`); an order-11 graph with c_0 = 604 (`witness_604`).
+- Pure binary stabilizer frames and the three local Pauli axes: the 3^n settings (`ternary_settings`); signed graph-state checks (`graph_state_pauli`); check dimension (`frame_rank`); invariance of the full histogram under local axis changes (`local_invariance`), local complementation (`local_complementation`) and graph normal form (`graph_normal_form`); the three-axis law (`three_axis_law`); signed cancellation (`signed_cancellation`); at least 3^max(0, n+1−2^k) settings reach a threshold k ≥ 1 that occurs (`check_multiplicity`); at most 44/81 of the settings are free of nonidentity checks for n ≥ 4 (`ternary_ceiling`), with equality on the four-vertex path (`ceiling_sharp`); at most 1184/2187 when some setting has at least three independent checks (`three_check_cliff`); reduction to a graph of any smaller order (`ternary_reduction`).
+
+**Computer-assisted, outside Lean:** the further constants in Section 4 of `StabilizerRigidity.md` (including the maximum 27744 at 10 sites). The bound for n ≥ 8 described there is kernel-checked in StabilizerHalfLaw (below).
+
+## StabilizerHalfLaw: scope
+
+**Proved in Lean, kernel-checked** (names as in `StabilizerHalfLaw/Challenge.lean`): for every pure binary stabilizer frame F on n ≥ 8 sites, 6561 · Q_0(F) ≤ 3256 · 3^n and 2 · Q_0(F) < 3^n, so strictly fewer than half of the 3^n local X, Y, Z settings are free of nonidentity readable stabilizer elements (`half_law`, with `scaled`); every 8-site frame has Q_0 ≤ 3256 and some 8-site frame attains 3256 (`sharp`, with `graph_bound` for graph frames); the 3^n settings (`settings`) and the meaning of a free setting (`correlation_free`); support weight zero only for the identity (`zero_iff`); every 8-site frame has a nonidentity element of support at most 4 (`optimal_distance`); and two 8-site graph frames of minimum distance 4 with identical weight enumerators 1 + 26t^4 + 64t^5 + 72t^6 + 64t^7 + 29t^8 have Q_0 = 3248 and Q_0 = 3256 (`pair`). The proof checks 319 neighbourhood extensions and 58 value rows inside Lean; no external table or program is trusted. An independent recount of all 2^28 labelled 8-vertex graphs, outside Lean, gives the same maximum 3256.
+
+## Prior work
+
+- The maximum numbers of flat spectra with respect to {I,H,N}^n for 4 to 9 variables (44, 132, 396, 1096, 3256, 9432) are in C. Riera, G. Petrides and M. G. Parker, *Generalised Bent Criteria for Boolean Functions (II)*, arXiv:cs/0502050, Table II.
+- Flatness with respect to {I,H,N}^n as a maximum-rank property of the adjacency matrix with a modified diagonal: C. Riera and M. G. Parker, *Generalised Bent Criteria for Boolean Functions (I)*, IEEE Trans. Inf. Theory 52 (2006) 4142–4159, doi:10.1109/TIT.2006.880069 (arXiv:cs/0502049). Interlace polynomials as flat-spectrum counts: C. Riera and M. G. Parker, doi:10.1007/11779360_31.
+- The interlace polynomial Q and its recursion: M. Aigner and H. van der Holst, *Interlace polynomials*, Linear Algebra Appl. 377 (2004) 11–30, doi:10.1016/j.laa.2003.06.010; L. E. Danielsen and M. G. Parker, arXiv:0804.2576 (Discrete Appl. Math. 158 (2010) 636–648, doi:10.1016/j.dam.2009.11.011), Definition 6. In this convention the free count is Q(G,2). With Table II above, this recursion already gives the graph cases of the 44/81 ceiling, the reduction to smaller orders and the threshold 3256/6561; the Lean theorems here hold for arbitrary pure stabilizer frames, and the threshold is kernel-checked here.
+- Enumeration of {I,H,N}^n spectra and local-complementation orbits: L. E. Danielsen and M. G. Parker, doi:10.1007/11423461_28 (arXiv:cs/0504102); L. E. Danielsen, arXiv:quant-ph/0503236.
+- The one-vertex lift of a looped graph, its inverse, the nullity pair and q(G†;y) = y q(G;y): Q. Deng and Y. Yan, arXiv:2611.05961; the matrix lift is due to C. Ding and D. Kim, European J. Combin. 139 (2027) 104464, doi:10.1016/j.ejc.2026.104464.
+- Riera, Petrides and Parker (arXiv:cs/0502050, before Table II) ask whether the functions with the optimal number of flat spectra are exactly those of optimal distance. The theorem `pair`, with `optimal_distance`, shows that optimal distance 4 and an identical weight enumerator do not determine the count at 8 sites. Optimal distances of these codes: A. R. Calderbank, E. M. Rains, P. W. Shor and N. J. A. Sloane, *Quantum error correction via codes over GF(4)*, IEEE Trans. Inf. Theory 44 (1998) 1369–1387, doi:10.1109/18.681315 (arXiv:quant-ph/9608006).
+- Graph states and local Clifford equivalence: M. Hein, J. Eisert and H. J. Briegel, arXiv:quant-ph/0307130; M. Van den Nest, J. Dehaene and B. De Moor, arXiv:quant-ph/0308151.
+- Delta-matroids: A. Bouchet, *Greedy algorithm and symmetric matroids*, Math. Program. 38 (1987) 147–159, doi:10.1007/BF02604639; A. Bouchet and A. Duchamp, doi:10.1016/0024-3795(91)90020-W; R. Brijder and H. J. Hoogeboom, arXiv:1010.4678.
+- The simple-graph spectrum: R. Arratia, B. Bollobás and G. B. Sorkin, arXiv:math/0209045; D. Li and Q. Yan, arXiv:2612.28130v1. The credits for the InterlaceDesert and GraphStateRigidity results are listed in `packages/graph-state-rigidity/README.md`.
+
+The following are not stated in arXiv:cs/0502050, arXiv:cs/0502049, arXiv:0804.2576, arXiv:cs/0504102, arXiv:quant-ph/0503236, arXiv:2611.05961 or arXiv:2612.28130: the 41/64 ceiling with its sharpness and band classification (a short consequence of the 41/128 ceiling and the one-vertex lift); the 10455/32768 and 10487/32768 bounds; the order-7 maximum 32 and the bound c_0 + 9 ≤ 41 · 2^(n−7); the order-11 count 604; the one-vertex recurrence; the 1184/2187 bound; the multiplicity bound; the computer-assisted maximum 27744 at 10 sites; and the pair of 8-site frames with optimal distance 4 and identical weight enumerators but different free counts (3248 and 3256). A search of arXiv, Crossref, GitHub and the Palomar registry on 18 December 2026 found no statement of these items, and no Lean formalization of them, of the F_3 counts of the Extras target or of formal witnesses for the sharpness of 5/16; priority has not been assessed.

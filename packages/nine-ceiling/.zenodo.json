@@ -1,0 +1,21 @@
+{
+ "title": "NineCeiling: the nine-site bound 9432/19683 for local Pauli settings of stabilizer states",
+ "upload_type": "publication",
+ "publication_type": "preprint",
+ "description": "Lean 4 companion to StabilizerHalfLaw, used unmodified. For every pure binary stabilizer frame on n >= 9 sites, at most 9432/19683 = 1048/2187 of the 3^n local X, Y, Z settings are free of readable nonidentity stabilizer elements; the value 9432 is attained at nine sites and cannot be lowered. The nine-site maximum 9432 appears in C. Riera, G. Petrides and M. G. Parker (arXiv:cs/0502050, Table II); it is certified here by kernel-checked certificate rows and propagated to all n >= 9.",
+ "creators": [
+  {
+   "name": "Crick, Keven",
+   "affiliation": "Independent Researcher",
+   "orcid": "0009-0005-1705-5205"
+  }
+ ],
+ "keywords": [
+  "Lean 4",
+  "stabilizer states",
+  "Pauli measurements",
+  "formal verification"
+ ],
+ "license": "apache-2.0",
+ "access_right": "open"
+}

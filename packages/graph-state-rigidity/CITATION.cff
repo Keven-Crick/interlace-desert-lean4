@@ -1,0 +1,183 @@
+cff-version: 1.2.0
+message: "If you use this manuscript or Lean 4 formalization, please cite it as below, and cite Riera and Parker (2006), Hein, Eisert and Briegel (arXiv:quant-ph/0307130) and Li and Yan (arXiv:2612.28130)."
+type: software
+title: "Graph-state parity checks, circle graphs and closed adjacency"
+version: "2.0.0"
+date-released: "2026-12-18"
+license: Apache-2.0
+authors:
+  - family-names: "Crick"
+    given-names: "Keven"
+    email: "kevencrick@icloud.com"
+    orcid: "https://orcid.org/0009-0005-1705-5205"
+    affiliation: "Independent Researcher"
+keywords:
+  - "graph states"
+  - "stabilizer formalism"
+  - "Pauli measurements"
+  - "interlace polynomial"
+  - "circle graphs"
+  - "Lean 4"
+  - "formal verification"
+references:
+  - type: article
+    title: "One and Two-Variable Interlace Polynomials: A Spectral Interpretation"
+    authors:
+      - family-names: "Riera"
+        given-names: "Constanza"
+      - family-names: "Parker"
+        given-names: "Matthew G."
+    doi: "10.1007/11779360_31"
+    year: 2006
+  - type: article
+    title: "Interlace polynomials: enumeration, unimodality and connections to codes"
+    authors:
+      - family-names: "Danielsen"
+        given-names: "Lars Eirik"
+      - family-names: "Parker"
+        given-names: "Matthew G."
+    identifiers:
+      - type: other
+        value: "arXiv:0804.2576"
+    year: 2008
+  - type: article
+    title: "Multi-party entanglement in graph states"
+    authors:
+      - family-names: "Hein"
+        given-names: "M."
+      - family-names: "Eisert"
+        given-names: "J."
+      - family-names: "Briegel"
+        given-names: "H. J."
+    identifiers:
+      - type: other
+        value: "arXiv:quant-ph/0307130"
+    year: 2003
+  - type: article
+    title: "Entanglement in graph states and its applications"
+    authors:
+      - family-names: "Hein"
+        given-names: "M."
+      - family-names: "Dür"
+        given-names: "W."
+      - family-names: "Eisert"
+        given-names: "J."
+      - family-names: "Raussendorf"
+        given-names: "R."
+      - family-names: "Van den Nest"
+        given-names: "M."
+      - family-names: "Briegel"
+        given-names: "H.-J."
+    identifiers:
+      - type: other
+        value: "arXiv:quant-ph/0602096"
+    year: 2006
+  - type: article
+    title: "Graphical description of the action of local Clifford transformations on graph states"
+    authors:
+      - family-names: "Van den Nest"
+        given-names: "Maarten"
+      - family-names: "Dehaene"
+        given-names: "Jeroen"
+      - family-names: "De Moor"
+        given-names: "Bart"
+    identifiers:
+      - type: other
+        value: "arXiv:quant-ph/0308151"
+    year: 2003
+  - type: article
+    title: "Interlace polynomials"
+    authors:
+      - family-names: "Aigner"
+        given-names: "Martin"
+      - family-names: "van der Holst"
+        given-names: "Hein"
+    doi: "10.1016/j.laa.2003.06.010"
+    year: 2004
+  - type: article
+    title: "Isotropic systems"
+    authors:
+      - family-names: "Bouchet"
+        given-names: "André"
+    doi: "10.1016/S0195-6698(87)80027-6"
+    year: 1987
+  - type: article
+    title: "Graphic presentations of isotropic systems"
+    authors:
+      - family-names: "Bouchet"
+        given-names: "André"
+    doi: "10.1016/0095-8956(88)90055-x"
+    year: 1988
+  - type: article
+    title: "Isotropic systems and the interlace polynomial"
+    authors:
+      - family-names: "Ellis-Monaghan"
+        given-names: "Joanna A."
+      - family-names: "Sarmiento"
+        given-names: "Irasema"
+    identifiers:
+      - type: other
+        value: "arXiv:math/0606641"
+    year: 2006
+  - type: article
+    title: "Distance hereditary graphs and the interlace polynomial"
+    authors:
+      - family-names: "Ellis-Monaghan"
+        given-names: "Joanna A."
+      - family-names: "Sarmiento"
+        given-names: "Irasema"
+    identifiers:
+      - type: other
+        value: "arXiv:math/0604088"
+    year: 2006
+  - type: article
+    title: "The interlace polynomial of a graph"
+    authors:
+      - family-names: "Arratia"
+        given-names: "Richard"
+      - family-names: "Bollobás"
+        given-names: "Béla"
+      - family-names: "Sorkin"
+        given-names: "Gregory B."
+    identifiers:
+      - type: other
+        value: "arXiv:math/0209045"
+    year: 2004
+  - type: article
+    title: "A proof of the Arratia–Bollobás–Sorkin conjecture on the interlace polynomial"
+    authors:
+      - family-names: "Li"
+        given-names: "Dongxu"
+      - family-names: "Yan"
+        given-names: "Qi"
+    identifiers:
+      - type: other
+        value: "arXiv:2612.28130"
+    year: 2026
+  - type: article
+    title: "The interlace polynomial of graphs at −1"
+    authors:
+      - family-names: "Balister"
+        given-names: "P. N."
+      - family-names: "Bollobás"
+        given-names: "B."
+      - family-names: "Cutler"
+        given-names: "J."
+      - family-names: "Pebody"
+        given-names: "L."
+    doi: "10.1006/eujc.2002.0602"
+    year: 2002
+  - type: software
+    title: "A sharp 41/128 threshold for the vertex-nullity interlace polynomial"
+    authors:
+      - family-names: "Crick"
+        given-names: "Keven"
+    doi: "10.5281/zenodo.25393743"
+    year: 2026
+  - type: software
+    title: "The Arratia-Bollobás-Sorkin Interlace Spectrum and the Largest Missing Value Below One Third"
+    authors:
+      - family-names: "Crick"
+        given-names: "Keven"
+    doi: "10.5281/zenodo.25390478"
+    year: 2026

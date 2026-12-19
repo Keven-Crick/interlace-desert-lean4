@@ -1,0 +1,20 @@
+{
+ "title": "ChainCeiling: a parametric chain ceiling for the principal-nullity-four density",
+ "upload_type": "publication",
+ "publication_type": "preprint",
+ "description": "Lean 4 companion to StabilizerRigidity. If every order-n0 graph with a principal nullity at least four has at most M nonsingular principal submatrices, then every such graph of every order satisfies 32768 c0 <= b(n0,M,15) 2^n. Instances: from M4(7)=32 the constant 10487; under the hypothesis M4(11)<=604 the constant 10444; under the hypothesis M4(12)<=1208 the constant 10392.",
+ "creators": [
+  {
+   "name": "Crick, Keven",
+   "orcid": "0009-0005-1705-5205"
+  }
+ ],
+ "keywords": [
+  "Lean 4",
+  "interlace polynomial",
+  "principal nullity",
+  "graph states"
+ ],
+ "license": "apache-2.0",
+ "access_right": "open"
+}

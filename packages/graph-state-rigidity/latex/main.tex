@@ -1,0 +1,82 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\title{Graph-state parity checks, circle graphs and closed adjacency}
+\author{Keven Crick\\ \small ORCID 0009-0005-1705-5205}
+\date{Version 2.0.0, December 2026. Supersedes version 1.0.0 (doi:10.5281/zenodo.25393743) of concept doi:10.5281/zenodo.25393742.}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For the graph state of a simple graph $G$ on $n$ vertices we formalize in Lean~4 the deterministic parities of a local $X/Z$ measurement setting. They are exactly the binary principal kernels of the adjacency matrix, so the correlation-free settings are counted by $q_N(G;1)$. If some setting supports three independent checks, at most $41\cdot2^{n-7}$ settings are correlation-free, and this is sharp at every order $n\ge7$. The counts strictly between this ceiling and $2^n/3$ are classified, and there are $\lfloor n/2\rfloor-2$ of them. Circle graphs obey the ceiling $40\cdot 2^{n-7}$, which is $5/16$ of all settings. Further results are parity and modulo-4 rules for nonsingular principal submatrices of $A+I$.
+\end{abstract}
+
+\section{Relation to version 1.0.0}
+Version 2.0.0 is an expanded Lean project that supersedes version 1.0.0~\cite{R13}. Its library \texttt{InterlaceDesert} is the complete v1.0.0 development, and all 18 modules are byte-identical. The new library \texttt{GraphStateRigidity} adds 10 modules and 48 main declarations.
+
+\section{Results}
+Write $d(S)=\dim\ker A[S]$ over $\mathbb F_2$, $c_j=|\{S:d(S)=j\}|$, $q_N(G;x)=\sum_S(x-1)^{d(S)}$, $r=\dim\ker(I+A)$ and $B(n,r)=(2^n-(-1)^n(-2)^r)/3$. The graph state has amplitudes $(-1)^{e(b)}$ up to normalization, where $e(b)$ is the parity of the edges induced by $b$.
+
+\begin{theorem}[\texttt{check\_count}, \texttt{deterministic\_iff}, \texttt{independent\_iff}, \texttt{free\_eq}]
+In the setting with $X$ on $S$ and $Z$ elsewhere, the signed deterministic parities correspond bijectively to $\ker A[S]$. A setting supports $k$ independent checks iff $k\le d(S)$, and the number of correlation-free settings is $c_0=q_N(G;1)$.
+\end{theorem}
+\begin{remark}
+The identification of $q_N(G;1)$ with flat spectra under local transforms is due to Riera and Parker~\cite{R00}; see also~\cite{R01}. The stabilizer description follows~\cite{R02,R03,R04}.
+\end{remark}
+
+\begin{theorem}[\texttt{multiplicity}, \texttt{ceiling}, \texttt{sharp}]
+If some setting supports $k$ independent checks, at least $2^{\max(0,n-(2^k-1))}$ settings do. If some setting supports three independent checks, at most $41\cdot 2^n/128$ settings are correlation-free. For every $d\ge7$ some graph of order $d$ attains $41\cdot2^{d-7}$.
+\end{theorem}
+
+\begin{theorem}[\texttt{exact\_desert}, \texttt{candidate\_formula}]
+For $d\ge7$ the attainable correlation-free counts strictly between $41\cdot2^{d-7}$ and $2^d/3$ are exactly the $\lfloor d/2\rfloor-2$ distinct values $(2^d-2^t)/3$ with $0\le t\le d-6$ and $t\equiv d\pmod 2$.
+\end{theorem}
+
+\begin{theorem}[\texttt{circle\_separation}, \texttt{circle\_state}, \texttt{sharp\_non\_circle}]
+Let $G$ be a circle graph, i.e.\ the interlace graph of a double-occurrence word. If some setting supports three independent checks, then $16\,c_0\le5\cdot2^n$. For every $d\ge7$ there is a graph of order $d$ that attains $41\cdot2^{d-7}$ and is not a circle graph.
+\end{theorem}
+\begin{remark}
+Sharpness of $5/16$ is computational at $n=7$ only. The chord diagram $(0,3),(1,5),(2,9),(4,11),(6,10),(7,12),(8,13)$ gives the histogram $(40,62,24,2)$. No circle-graph sharpness theorem is among the formal statements.
+\end{remark}
+
+\begin{theorem}[\texttt{closed\_parity}, \texttt{closed\_odd}, \texttt{closed\_even}]
+Let $\operatorname{ns}$ be the number of nonsingular principal submatrices of $A+I$. It is even iff $A$ is singular. It is even at odd order, and at even order it is never $2$ modulo $4$.
+\end{theorem}
+
+\section{Prior work}
+The count of correlation-free settings as $q_N(G;1)$ is in substance due to Riera and Parker~\cite{R00,R01}.
+
+The stabilizer and Pauli-measurement framework is that of Hein, Eisert, Briegel and coauthors~\cite{R02,R03}, together with Van den Nest, Dehaene and De Moor~\cite{R04}.
+
+The nullity form of the interlace polynomial and its isotropic-system background are due to Aigner and van der Holst~\cite{R05}, Bouchet~\cite{R06,R07} and Ellis-Monaghan and Sarmiento~\cite{R08,R09}.
+
+True-twin doubling is~\cite[Proposition~38]{R10}.
+
+The spectrum above $1/3$ and the rank-dependent gap are due to Li and Yan~\cite{R11}, and the inherited parity criterion is a corollary of their Lemma~6 and Proposition~7. The evaluation at $-1$ is due to~\cite{R12}. The hole $J_n-2$ is in~\cite{R14}.
+
+The parity statement for $A+I$ follows from the classical principal-minor expansion of $\det(I+M)$.
+
+The $41/128$ ceiling and sharpness in the setting language, the $5/16$ circle ceiling and the separation, the band classification, the multiplicity bound and \texttt{closed\_even} are not stated in arXiv:2612.28130, arXiv:0804.2576 or doi:10.1007/11779360\_31; priority unassessed. No prior Lean 4 formalization of the correlation-free Pauli-setting count of graph states, its $41/128$ and $5/16$ ceilings or the band classification was found in dated searches of GitHub and Palomar (December 18, 2026); absence of a hit does not establish global priority.
+
+\section{Formalization and verification}
+The development uses Lean~4.37.0 with the core library only. It has 28 modules, 3{,}764 lines and 283 theorems, with no \texttt{sorry}, no added axioms and no native evaluation.
+
+An independent lab run on x86\_64 and aarch64 found:
+\begin{itemize}
+\item the build exits 0 with no warnings;
+\item \texttt{leanchecker --fresh} exits 0;
+\item all 48 declarations depend only on \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound};
+\item all 112 declarations of a separate statement file match verbatim;
+\item all 28 false-statement variants and all 14 false-definition variants are rejected;
+\item 120 of 123 automated mutations are rejected, and the remaining three alter only an auxiliary helper or an unused internal hypothesis.
+\end{itemize}
+
+\bibliographystyle{plain}
+\bibliography{references}
+\end{document}

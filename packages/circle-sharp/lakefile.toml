@@ -1,0 +1,9 @@
+name = "CircleSharp"
+defaultTargets = ["CircleSharp"]
+
+[[require]]
+name = "GraphStateRigidity"
+path = "../graph-state-rigidity"
+
+[[lean_lib]]
+name = "CircleSharp"

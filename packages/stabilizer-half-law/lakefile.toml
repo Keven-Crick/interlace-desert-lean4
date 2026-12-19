@@ -1,0 +1,13 @@
+name = "StabilizerHalfLaw"
+version = "1.0.0"
+defaultTargets = ["StabilizerHalfLaw"]
+[[lean_lib]]
+name = "Prior"
+roots = ["InterlaceDesert","StabilizerRigidity"]
+globs = ["StabilizerRigidity.+","InterlaceDesert.+"]
+[[lean_lib]]
+name = "StabilizerHalfLaw"
+globs = ["StabilizerHalfLaw.Faces","StabilizerHalfLaw.Moves","StabilizerHalfLaw.Search","StabilizerHalfLaw.Table","StabilizerHalfLaw.Bound","StabilizerHalfLaw.Weights","StabilizerHalfLaw.Distance","StabilizerHalfLaw.Witness","StabilizerHalfLaw.Solution"]
+[[lean_lib]]
+name = "Problem"
+roots = ["StabilizerHalfLaw.Challenge"]
